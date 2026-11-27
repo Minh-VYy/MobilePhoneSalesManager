@@ -84,7 +84,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!button) return '';
         if (kind === 'condition') {
             const [type, grade] = selection.condition.split('|');
-            return (type === 'New' ? 'Máy mới' : 'Máy đã dùng') + (grade ? ' · ' + grade : '');
+            const label = type === 'New' ? 'Máy mới' : type === 'Refurbished' ? 'Máy tân trang (CPO)' : 'Máy đã dùng';
+            return label + (grade ? ' · ' + grade : '');
         }
         if (kind === 'storage') return button.textContent.trim();
         if (kind === 'color') return button.querySelector('small')?.textContent.trim() || selection.color;
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setText('[data-variant-color]', product.color);
         setText('[data-current-color]', product.color);
         setText('[data-current-condition]', product.conditionText);
-        setText('[data-current-storage]', product.storage + ' GB');
+        setText('[data-current-storage]', product.storageLabel || product.storage);
         setText('[data-variant-warranty-label]', product.warrantyText);
         setText('[data-variant-condition-description]', product.conditionDescription);
 
@@ -212,6 +213,24 @@ document.addEventListener('DOMContentLoaded', function () {
         const match = variants.find(product => keys.every(key => String(dimension(product, key)) === String(nextSelection[key])));
         if (match) {
             syncVariant(match);
+            return;
+        }
+
+        // Smart fallback: pick the closest real variant matching the clicked option (auto-adjusting warranty/storage/color)
+        const candidates = variants.filter(product => String(dimension(product, kind)) === String(value));
+        if (candidates.length > 0) {
+            const best = candidates
+                .map(product => {
+                    let score = Number(product.stock) > 0 ? 10 : 0;
+                    for (const k of keys) {
+                        if (k !== kind && String(dimension(product, k)) === String(selection[k])) {
+                            score += (k === 'warranty' ? 1 : 2);
+                        }
+                    }
+                    return { product, score };
+                })
+                .sort((a, b) => b.score - a.score || Number(a.product.price) - Number(b.product.price))[0].product;
+            syncVariant(best);
             return;
         }
 

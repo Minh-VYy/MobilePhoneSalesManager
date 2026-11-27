@@ -4,7 +4,7 @@
     var meta = Model.Metadata;
     var variants = Model.BienThe;
     var currentId = phone.MaSP;
-    var currentCondition = meta.ConditionType == "New" ? "Máy mới" : "Máy đã qua sử dụng";
+    var currentCondition = meta.ConditionType == "New" ? "Máy mới" : meta.ConditionType == "Refurbished" ? "Máy tân trang (CPO)" : "Máy đã dùng";
     var conditionText = string.IsNullOrWhiteSpace(meta.ConditionGrade) ? currentCondition : $"{currentCondition} · {meta.ConditionGrade}";
     var warrantyText = meta.WarrantyMonths > 0 ? $"{meta.WarrantyMonths} tháng" : "Liên hệ để xác nhận";
     var galleryImage = string.IsNullOrWhiteSpace(meta.Image) ? phone.HinhAnh : meta.Image;
@@ -62,18 +62,19 @@
                 <div class="phone-option-list">
                     @foreach (var option in variants.GroupBy(x => (x.ConditionType, x.ConditionGrade)).Select(x => x.First()))
                     {
-                        var label = option.ConditionType == "New" ? $"Mới {option.ConditionGrade}" : $"Đã dùng {option.ConditionGrade}";
+                        var label = option.ConditionType == "New" ? $"Mới {option.ConditionGrade}" : option.ConditionType == "Refurbished" ? $"CPO {option.ConditionGrade}" : $"Đã dùng {option.ConditionGrade}";
                         <button type="button" class="phone-option-chip @(option.ConditionType == meta.ConditionType && option.ConditionGrade == meta.ConditionGrade ? "is-selected" : "")" data-select-variant data-variant-id="@option.ProductId" data-variant-kind="condition" data-variant-value="@($"{option.ConditionType}|{option.ConditionGrade}")" aria-pressed="@(option.ConditionType == meta.ConditionType && option.ConditionGrade == meta.ConditionGrade ? "true" : "false")">@label</button>
                     }
                 </div>
             </div>
 
             <div class="phone-option-group">
-                <div class="phone-option-heading"><b>Dung lượng</b><span data-current-storage>@meta.Storage GB</span></div>
+                <div class="phone-option-heading"><b>Dung lượng</b><span data-current-storage>@(meta.Storage.EndsWith("GB", StringComparison.OrdinalIgnoreCase) || meta.Storage.EndsWith("TB", StringComparison.OrdinalIgnoreCase) ? meta.Storage : $"{meta.Storage} GB")</span></div>
                 <div class="phone-option-list">
                     @foreach (var option in variants.GroupBy(x => x.Storage).Select(x => x.First()))
                     {
-                        <button type="button" class="phone-option-chip @(option.Storage == meta.Storage ? "is-selected" : "")" data-select-variant data-variant-id="@option.ProductId" data-variant-kind="storage" data-variant-value="@option.Storage" aria-pressed="@(option.Storage == meta.Storage ? "true" : "false")">@option.Storage GB</button>
+                        var storageDisplay = option.Storage.EndsWith("GB", StringComparison.OrdinalIgnoreCase) || option.Storage.EndsWith("TB", StringComparison.OrdinalIgnoreCase) ? option.Storage : $"{option.Storage} GB";
+                        <button type="button" class="phone-option-chip @(option.Storage == meta.Storage ? "is-selected" : "")" data-select-variant data-variant-id="@option.ProductId" data-variant-kind="storage" data-variant-value="@option.Storage" aria-pressed="@(option.Storage == meta.Storage ? "true" : "false")">@storageDisplay</button>
                     }
                 </div>
             </div>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <DanhSachDienThoai xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="DienThoai.xsd">
   <DienThoai>
     <MaSP>IPH-16PM-100-256-DES</MaSP>
@@ -312,7 +312,7 @@
     <MaHang>XIAOMI</MaHang>
     <TenHang>Xiaomi</TenHang>
     <GiaBan>18990000</GiaBan>
-    <SoLuongTon>16</SoLuongTon>
+    <SoLuongTon>15</SoLuongTon>
     <ThongSoKyThuat>
       <ManHinh>6.36" LTPO OLED 1.5K 120Hz 3000 nits viền siêu mỏng</ManHinh>
       <RAM>12GB</RAM>
@@ -458,5 +458,549 @@
     </ThongSoKyThuat>
     <HinhAnh>/images/products/ACC-CHG-AP20W.png</HinhAnh>
     <MoTa>Củ sạc nhanh chuẩn Power Delivery chính hãng Apple, tối ưu sạc an toàn chống cháy nổ cho iPhone và iPad.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-100-256-BLK</MaSP>
+    <TenSP>iPhone 16 Pro Max 256GB - Titan Đen (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>34990000</GiaBan>
+    <SoLuongTon>19</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-128-BLK.png</HinhAnh>
+    <MoTa>Phiên bản Titan Đen mạnh mẽ, viền mỏng kỷ lục 6.9 inch, chip A18 Pro 3nm và nút Camera Control.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-100-256-WHT</MaSP>
+    <TenSP>iPhone 16 Pro Max 256GB - Titan Trắng (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>34990000</GiaBan>
+    <SoLuongTon>16</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-256-WHT.png</HinhAnh>
+    <MoTa>Sắc Titan Trắng tinh tế sang trọng, bảo hành chính hãng 12 tháng toàn quốc.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-100-1TB-DES</MaSP>
+    <TenSP>iPhone 16 Pro Max 1TB - Titan Sa Mạc (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>46990000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>1TB</BoNhoTrong>
+      <Pin>4685 mAh</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-256-DES.png</HinhAnh>
+    <MoTa>Bộ nhớ cực đại 1TB dành cho nhà sáng tạo nội dung quay video ProRes 4K 120fps.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-99-256-DES</MaSP>
+    <TenSP>iPhone 16 Pro Max 256GB - Titan Sa Mạc (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>30990000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh (Pin zin 99%)</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-256-DES.png</HinhAnh>
+    <MoTa>Máy lướt đẹp 99% không vết xước, tiết kiệm 4 triệu so với máy mới, bao test 1 đổi 1.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-99-256-NAT</MaSP>
+    <TenSP>iPhone 16 Pro Max 256GB - Titan Tự Nhiên (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>30490000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh (Pin zin 98%)</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-512-NAT.png</HinhAnh>
+    <MoTa>Bản Titan Tự Nhiên Likenew 99% nguyên áp suất, ngoại hình hoàn hảo.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16PM-98-256-BLK</MaSP>
+    <TenSP>iPhone 16 Pro Max 256GB - Titan Đen (Cũ 98%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>28990000</GiaBan>
+    <SoLuongTon>5</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh (Pin zin 95%)</Pin>
+      <Chip>Apple A18 Pro (3nm thế hệ 2)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-128-BLK.png</HinhAnh>
+    <MoTa>Lựa chọn tiết kiệm cho iPhone 16 Pro Max, ngoại hình 98% đẹp, nguyên zin chưa sửa chữa.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16P-100-256-DES</MaSP>
+    <TenSP>iPhone 16 Pro 256GB - Titan Sa Mạc (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>31490000</GiaBan>
+    <SoLuongTon>14</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>3582 mAh</Pin>
+      <Chip>Apple A18 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-256-DES.png</HinhAnh>
+    <MoTa>iPhone 16 Pro sắc Titan Sa Mạc mới nhất, nhỏ gọn cầm chắc tay với camera 5x.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16P-100-512-NAT</MaSP>
+    <TenSP>iPhone 16 Pro 512GB - Titan Tự Nhiên (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>37490000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>3582 mAh</Pin>
+      <Chip>Apple A18 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-512-NAT.png</HinhAnh>
+    <MoTa>Dung lượng 512GB rộng rãi kết hợp màu Titan Tự Nhiên bền đẹp.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16P-99-128-BLK</MaSP>
+    <TenSP>iPhone 16 Pro 128GB - Titan Đen (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>24490000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3582 mAh (Pin zin 98%)</Pin>
+      <Chip>Apple A18 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-128-BLK.png</HinhAnh>
+    <MoTa>iPhone 16 Pro Likenew 99% nguyên bản, tiết kiệm đến 4 triệu đồng.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16P-98-256-WHT</MaSP>
+    <TenSP>iPhone 16 Pro 256GB - Titan Trắng (Cũ 98%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>25990000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>3582 mAh (Pin zin 94%)</Pin>
+      <Chip>Apple A18 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-256-WHT.png</HinhAnh>
+    <MoTa>Bản 256GB Titan Trắng cũ 98% nguyên zin, giá tốt nhất phân khúc Pro.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16-100-128-BLK</MaSP>
+    <TenSP>iPhone 16 128GB - Đen Obsidian (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>21990000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3561 mAh</Pin>
+      <Chip>Apple A18 (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15-100-128-BLK.png</HinhAnh>
+    <MoTa>Phiên bản màu Đen tối giản dễ phối phụ kiện, hỗ trợ Apple Intelligence.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16-100-128-WHT</MaSP>
+    <TenSP>iPhone 16 128GB - Trắng Sứ (Chính Hãng VN/A)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>21990000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3561 mAh</Pin>
+      <Chip>Apple A18 (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-256-WHT.png</HinhAnh>
+    <MoTa>Màu Trắng Sứ thanh lịch, mặt lưng kính pha màu chống bám vân tay.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-16-99-128-TEA</MaSP>
+    <TenSP>iPhone 16 128GB - Xanh Mòng Két Teal (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>18490000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3561 mAh (Pin zin 99%)</Pin>
+      <Chip>Apple A18 (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16-100-128-TEA.png</HinhAnh>
+    <MoTa>Máy lướt đẹp như mới, tiết kiệm hơn 3.5 triệu đồng.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15PM-100-512-NAT</MaSP>
+    <TenSP>iPhone 15 Pro Max 512GB - Titan Tự Nhiên (VN/A Mới 100%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>33990000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.7" Super Retina XDR OLED ProMotion 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>4422 mAh</Pin>
+      <Chip>Apple A17 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15PM-100-256-NAT.png</HinhAnh>
+    <MoTa>Bản 512GB khung Titan nhẹ bền, cổng USB-C tốc độ cao 10Gbps.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15PM-CPO-256-NAT</MaSP>
+    <TenSP>iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Apple CPO Refurbished)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>26490000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.7" Super Retina XDR OLED ProMotion 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4422 mAh (Pin mới 100%)</Pin>
+      <Chip>Apple A17 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15PM-100-256-NAT.png</HinhAnh>
+    <MoTa>Hàng tân trang chính hãng Apple CPO, vỏ mới &amp; pin mới 100%, bảo hành đủ 12 tháng.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15PM-99-256-BLU</MaSP>
+    <TenSP>iPhone 15 Pro Max 256GB - Titan Xanh (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>23990000</GiaBan>
+    <SoLuongTon>11</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.7" Super Retina XDR OLED ProMotion 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4422 mAh (Pin zin 94%)</Pin>
+      <Chip>Apple A17 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15P-99-128-BLU.png</HinhAnh>
+    <MoTa>Bản Titan Xanh Likenew 99% bán chạy nhất, nguyên zin áp suất.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15PM-98-256-BLK</MaSP>
+    <TenSP>iPhone 15 Pro Max 256GB - Titan Đen (Cũ 98%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>22490000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.7" Super Retina XDR OLED ProMotion 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4422 mAh (Pin zin 91%)</Pin>
+      <Chip>Apple A17 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16P-100-128-BLK.png</HinhAnh>
+    <MoTa>iPhone 15 Pro Max Titan Đen cũ 98%, hiệu năng A17 Pro mạnh mẽ với mức giá tối ưu.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15PM-95-256-NAT</MaSP>
+    <TenSP>iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Cũ 95%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>20490000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.7" Super Retina XDR OLED ProMotion 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4422 mAh (Pin zin 87%)</Pin>
+      <Chip>Apple A17 Pro (3nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15PM-100-256-NAT.png</HinhAnh>
+    <MoTa>Phiên bản giá rẻ nhất để sở hữu iPhone 15 Pro Max nguyên zin, đeo ốp là đẹp như mới.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15-99-128-BLK</MaSP>
+    <TenSP>iPhone 15 128GB - Đen (Likenew 99%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>15290000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.1" Super Retina XDR OLED Dynamic Island</ManHinh>
+      <RAM>6GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3349 mAh (Pin zin 95%)</Pin>
+      <Chip>Apple A16 Bionic</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15-100-128-BLK.png</HinhAnh>
+    <MoTa>iPhone 15 Likenew 99% có Dynamic Island và cổng sạc USB-C tiện lợi.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>IPH-15-95-128-PNK</MaSP>
+    <TenSP>iPhone 15 128GB - Hồng (Cũ 95%)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>13490000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.1" Super Retina XDR OLED Dynamic Island</ManHinh>
+      <RAM>6GB</RAM>
+      <BoNhoTrong>128GB</BoNhoTrong>
+      <Pin>3349 mAh (Pin zin 88%)</Pin>
+      <Chip>Apple A16 Bionic</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-15-100-256-PNK.png</HinhAnh>
+    <MoTa>Bản cũ 95% màu Hồng cực kỳ tiết kiệm cho sinh viên.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S24U-100-256-BLK</MaSP>
+    <TenSP>Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Galaxy AI)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>26990000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz chống chói Gorilla Armor</ManHinh>
+      <RAM>12GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24P-100-256-BLK.png</HinhAnh>
+    <MoTa>Phiên bản Đen Titan lịch lãm kèm bút S-Pen và trọn bộ tính năng Galaxy AI.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S24U-100-512-GLD</MaSP>
+    <TenSP>Samsung Galaxy S24 Ultra 5G 512GB - Vàng Titan (Galaxy AI)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>30490000</GiaBan>
+    <SoLuongTon>12</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ManHinh>
+      <RAM>12GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24U-100-256-GRY.png</HinhAnh>
+    <MoTa>Màu Vàng Titan nổi bật cùng bộ nhớ 512GB thoải mái lưu trữ.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S24U-100-512-PUR</MaSP>
+    <TenSP>Samsung Galaxy S24 Ultra 5G 512GB - Tím Titan (Galaxy AI)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>30490000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ManHinh>
+      <RAM>12GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24U-100-256-GRY.png</HinhAnh>
+    <MoTa>Tím Titan cá tính, khung viền Titan siêu bền bỉ chuẩn kháng nước IP68.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S24U-99-256-GRY</MaSP>
+    <TenSP>Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Likenew 99%)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>22490000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ManHinh>
+      <RAM>12GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24U-100-256-GRY.png</HinhAnh>
+    <MoTa>Galaxy S24 Ultra Likenew 99% nguyên zin, tiết kiệm 4.5 triệu so với máy mới.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S24U-98-256-BLK</MaSP>
+    <TenSP>Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Cũ 98%)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>20990000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ManHinh>
+      <RAM>12GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24P-100-256-BLK.png</HinhAnh>
+    <MoTa>Lựa chọn tiết kiệm cho siêu phẩm Android Snapdragon 8 Gen 3.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S23U-99-256-BLK</MaSP>
+    <TenSP>Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 99%)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>16990000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 2 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24P-100-256-BLK.png</HinhAnh>
+    <MoTa>Camera zoom quang 10x huyền thoại, ngoại hình 99% cực đẹp.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S23U-97-256-GRN</MaSP>
+    <TenSP>Samsung Galaxy S23 Ultra 5G 256GB - Xanh Botanic (Cũ 97%)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>15290000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 2 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S23U-99-256-GRN.png</HinhAnh>
+    <MoTa>Galaxy S23 Ultra cũ 97% giá cực mềm, đầy đủ S-Pen và Galaxy AI.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>SS-S23U-95-256-BLK</MaSP>
+    <TenSP>Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 95%)</TenSP>
+    <MaHang>SAMSUNG</MaHang>
+    <TenHang>Samsung</TenHang>
+    <GiaBan>13890000</GiaBan>
+    <SoLuongTon>5</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 2 for Galaxy</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/SS-S24P-100-256-BLK.png</HinhAnh>
+    <MoTa>Flagship giá tầm trung cho anh em cần camera zoom 10x và chip Snapdragon 8 Gen 2.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>MI-14U-100-512-WHT</MaSP>
+    <TenSP>Xiaomi 14 Ultra 512GB - Trắng Da Vegan (Mới 100%)</TenSP>
+    <MaHang>XIAOMI</MaHang>
+    <TenHang>Xiaomi</TenHang>
+    <GiaBan>27990000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.73" LTPO AMOLED WQHD+ 120Hz 3000 nits</ManHinh>
+      <RAM>16GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 (4nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/MI-14U-100-512-BLK.png</HinhAnh>
+    <MoTa>Phiên bản Trắng Da Vegan tinh tế, bảo hành chính hãng 18 tháng.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>MI-14U-99-512-BLK</MaSP>
+    <TenSP>Xiaomi 14 Ultra 512GB - Đen Da Vegan (Likenew 99%)</TenSP>
+    <MaHang>XIAOMI</MaHang>
+    <TenHang>Xiaomi</TenHang>
+    <GiaBan>22990000</GiaBan>
+    <SoLuongTon>5</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.73" LTPO AMOLED WQHD+ 120Hz 3000 nits</ManHinh>
+      <RAM>16GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>5000 mAh</Pin>
+      <Chip>Snapdragon 8 Gen 3 (4nm)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/MI-14U-100-512-BLK.png</HinhAnh>
+    <MoTa>Siêu phẩm nhiếp ảnh Leica Likenew 99%, tiết kiệm 5 triệu đồng.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>GG-PX9PXL-100-512-POR</MaSP>
+    <TenSP>Google Pixel 9 Pro XL 512GB - Trắng Sứ Porcelain (Mới 100%)</TenSP>
+    <MaHang>GOOGLE</MaHang>
+    <TenHang>Google</TenHang>
+    <GiaBan>28990000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Super Actua LTPO OLED 120Hz 3000 nits</ManHinh>
+      <RAM>16GB</RAM>
+      <BoNhoTrong>512GB</BoNhoTrong>
+      <Pin>5060 mAh</Pin>
+      <Chip>Google Tensor G4</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/GG-PX9PXL-100-256-BLK.png</HinhAnh>
+    <MoTa>Màu Trắng Sứ Porcelain sang trọng, RAM 16GB tối ưu cho Gemini AI.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>GG-PX9PXL-99-256-BLK</MaSP>
+    <TenSP>Google Pixel 9 Pro XL 256GB - Đen Obsidian (Likenew 99%)</TenSP>
+    <MaHang>GOOGLE</MaHang>
+    <TenHang>Google</TenHang>
+    <GiaBan>21490000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.8" Super Actua LTPO OLED 120Hz 3000 nits</ManHinh>
+      <RAM>16GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>5060 mAh</Pin>
+      <Chip>Google Tensor G4</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/GG-PX9PXL-100-256-BLK.png</HinhAnh>
+    <MoTa>Pixel 9 Pro XL Likenew 99% chụp ảnh đỉnh cao, hỗ trợ cập nhật Android 7 năm.</MoTa>
   </DienThoai>
 </DanhSachDienThoai>

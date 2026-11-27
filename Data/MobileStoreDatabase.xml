@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <MobileStoreDatabase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="MobileStoreDatabase.xsd">
   <Categories>
-    <Category id="CAT-IPHONE" name="Apple iPhone" slug="apple-iphone"/>
-    <Category id="CAT-SAMSUNG" name="Samsung Galaxy" slug="samsung-galaxy"/>
-    <Category id="CAT-XIAOMI" name="Xiaomi Flagship" slug="xiaomi-flagship"/>
-    <Category id="CAT-OPPO" name="OPPO Series" slug="oppo-series"/>
-    <Category id="CAT-GOOGLE" name="Google Pixel" slug="google-pixel"/>
-    <Category id="CAT-GAMING" name="Gaming Phone" slug="gaming-phone"/>
+    <Category id="CAT-IPHONE" name="Apple iPhone" slug="apple-iphone" />
+    <Category id="CAT-SAMSUNG" name="Samsung Galaxy" slug="samsung-galaxy" />
+    <Category id="CAT-XIAOMI" name="Xiaomi Flagship" slug="xiaomi-flagship" />
+    <Category id="CAT-OPPO" name="OPPO Series" slug="oppo-series" />
+    <Category id="CAT-GOOGLE" name="Google Pixel" slug="google-pixel" />
+    <Category id="CAT-GAMING" name="Gaming Phone" slug="gaming-phone" />
   </Categories>
   <Products>
     <Product id="IPH-16PM-100-256-DES" categoryId="CAT-IPHONE">
@@ -22,7 +22,7 @@
         <ColorCode>#cbb59b</ColorCode>
         <PrimaryImage>/images/products/IPH-16PM-100-256-DES.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -68,7 +68,7 @@
         <ColorCode>#9c978f</ColorCode>
         <PrimaryImage>/images/products/IPH-16PM-100-512-NAT.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16PM-100-512-NAT.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 512GB - Titan Tự Nhiên (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16PM-100-512-NAT.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 512GB - Titan Tự Nhiên (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -114,7 +114,7 @@
         <ColorCode>#3b3a39</ColorCode>
         <PrimaryImage>/images/products/IPH-16P-100-128-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -160,7 +160,7 @@
         <ColorCode>#f2f1ed</ColorCode>
         <PrimaryImage>/images/products/IPH-16P-100-256-WHT.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16P-100-256-WHT.png" caption="Ảnh sản phẩm iPhone 16 Pro 256GB - Titan Trắng (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16P-100-256-WHT.png" caption="Ảnh sản phẩm iPhone 16 Pro 256GB - Titan Trắng (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -206,7 +206,7 @@
         <ColorCode>#4a6fa5</ColorCode>
         <PrimaryImage>/images/products/IPH-16PLUS-100-128-BLU.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16PLUS-100-128-BLU.png" caption="Ảnh sản phẩm iPhone 16 Plus 128GB - Xanh Lưu Ly (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16PLUS-100-128-BLU.png" caption="Ảnh sản phẩm iPhone 16 Plus 128GB - Xanh Lưu Ly (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -252,7 +252,7 @@
         <ColorCode>#008080</ColorCode>
         <PrimaryImage>/images/products/IPH-16-100-128-TEA.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16-100-128-TEA.png" caption="Ảnh sản phẩm iPhone 16 128GB - Xanh Mòng Két Teal (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16-100-128-TEA.png" caption="Ảnh sản phẩm iPhone 16 128GB - Xanh Mòng Két Teal (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -298,7 +298,7 @@
         <ColorCode>#f8b9d4</ColorCode>
         <PrimaryImage>/images/products/IPH-16-100-256-PNK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-16-100-256-PNK.png" caption="Ảnh sản phẩm iPhone 16 256GB - Hồng Pastel (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-16-100-256-PNK.png" caption="Ảnh sản phẩm iPhone 16 256GB - Hồng Pastel (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -344,7 +344,7 @@
         <ColorCode>#9c978f</ColorCode>
         <PrimaryImage>/images/products/IPH-15PM-100-256-NAT.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15PM-100-256-NAT.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Tự Nhiên (VN/A Mới 100%)"/>
+          <Image url="/images/products/IPH-15PM-100-256-NAT.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Tự Nhiên (VN/A Mới 100%)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -390,7 +390,7 @@
         <ColorCode>#2f3844</ColorCode>
         <PrimaryImage>/images/products/IPH-15P-99-128-BLU.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15P-99-128-BLU.png" caption="Ảnh sản phẩm iPhone 15 Pro 128GB - Titan Xanh (Likenew 99%)"/>
+          <Image url="/images/products/IPH-15P-99-128-BLU.png" caption="Ảnh sản phẩm iPhone 15 Pro 128GB - Titan Xanh (Likenew 99%)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -436,7 +436,7 @@
         <ColorCode>#1c1d1f</ColorCode>
         <PrimaryImage>/images/products/IPH-15-100-128-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 15 128GB - Đen (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-15-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 15 128GB - Đen (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -482,7 +482,7 @@
         <ColorCode>#fbe2dd</ColorCode>
         <PrimaryImage>/images/products/IPH-15-100-256-PNK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15-100-256-PNK.png" caption="Ảnh sản phẩm iPhone 15 256GB - Hồng (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-15-100-256-PNK.png" caption="Ảnh sản phẩm iPhone 15 256GB - Hồng (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -528,7 +528,7 @@
         <ColorCode>#d4e4d8</ColorCode>
         <PrimaryImage>/images/products/IPH-15-100-128-GRN.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15-100-128-GRN.png" caption="Ảnh sản phẩm iPhone 15 128GB - Xanh Lá (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-15-100-128-GRN.png" caption="Ảnh sản phẩm iPhone 15 128GB - Xanh Lá (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -574,7 +574,7 @@
         <ColorCode>#f8e9bf</ColorCode>
         <PrimaryImage>/images/products/IPH-15-100-128-YEL.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/IPH-15-100-128-YEL.png" caption="Ảnh sản phẩm iPhone 15 128GB - Vàng Nhạt (Chính Hãng VN/A)"/>
+          <Image url="/images/products/IPH-15-100-128-YEL.png" caption="Ảnh sản phẩm iPhone 15 128GB - Vàng Nhạt (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -620,7 +620,7 @@
         <ColorCode>#7f7e7a</ColorCode>
         <PrimaryImage>/images/products/SS-S24U-100-256-GRY.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/SS-S24U-100-256-GRY.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Galaxy AI)"/>
+          <Image url="/images/products/SS-S24U-100-256-GRY.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Galaxy AI)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -666,7 +666,7 @@
         <ColorCode>#222222</ColorCode>
         <PrimaryImage>/images/products/SS-S24P-100-256-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)"/>
+          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -712,7 +712,7 @@
         <ColorCode>#435d50</ColorCode>
         <PrimaryImage>/images/products/SS-S23U-99-256-GRN.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/SS-S23U-99-256-GRN.png" caption="Ảnh sản phẩm Samsung Galaxy S23 Ultra 5G 256GB - Xanh Botanic (Cũ 99%)"/>
+          <Image url="/images/products/SS-S23U-99-256-GRN.png" caption="Ảnh sản phẩm Samsung Galaxy S23 Ultra 5G 256GB - Xanh Botanic (Cũ 99%)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -758,7 +758,7 @@
         <ColorCode>#c8d8ea</ColorCode>
         <PrimaryImage>/images/products/SS-A55-100-128-BLU.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/SS-A55-100-128-BLU.png" caption="Ảnh sản phẩm Samsung Galaxy A55 5G 128GB - Xanh Băng Lilac (Chính Hãng VN/A)"/>
+          <Image url="/images/products/SS-A55-100-128-BLU.png" caption="Ảnh sản phẩm Samsung Galaxy A55 5G 128GB - Xanh Băng Lilac (Chính Hãng VN/A)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -804,7 +804,7 @@
         <ColorCode>#1a1a1a</ColorCode>
         <PrimaryImage>/images/products/MI-14U-100-512-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/MI-14U-100-512-BLK.png" caption="Ảnh sản phẩm Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)"/>
+          <Image url="/images/products/MI-14U-100-512-BLK.png" caption="Ảnh sản phẩm Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -850,7 +850,7 @@
         <ColorCode>#2e6856</ColorCode>
         <PrimaryImage>/images/products/MI-14-100-256-GRN.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/MI-14-100-256-GRN.png" caption="Ảnh sản phẩm Xiaomi 14 256GB - Xanh Ngọc Lục Bảo (Leica Summilux)"/>
+          <Image url="/images/products/MI-14-100-256-GRN.png" caption="Ảnh sản phẩm Xiaomi 14 256GB - Xanh Ngọc Lục Bảo (Leica Summilux)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -896,7 +896,7 @@
         <ColorCode>#b8a9c9</ColorCode>
         <PrimaryImage>/images/products/MI-RN13PP-100-256-PUR.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/MI-RN13PP-100-256-PUR.png" caption="Ảnh sản phẩm Redmi Note 13 Pro+ 5G 256GB - Tím Cực Quang (Camera 200MP)"/>
+          <Image url="/images/products/MI-RN13PP-100-256-PUR.png" caption="Ảnh sản phẩm Redmi Note 13 Pro+ 5G 256GB - Tím Cực Quang (Camera 200MP)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -942,7 +942,7 @@
         <ColorCode>#e5c583</ColorCode>
         <PrimaryImage>/images/products/OP-FN3-100-512-GLD.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/OP-FN3-100-512-GLD.png" caption="Ảnh sản phẩm OPPO Find N3 5G 512GB - Vàng Cổ Điển (Màn Gập Hasselblad)"/>
+          <Image url="/images/products/OP-FN3-100-512-GLD.png" caption="Ảnh sản phẩm OPPO Find N3 5G 512GB - Vàng Cổ Điển (Màn Gập Hasselblad)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -988,7 +988,7 @@
         <ColorCode>#704214</ColorCode>
         <PrimaryImage>/images/products/OP-FX7U-100-256-BRN.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/OP-FX7U-100-256-BRN.png" caption="Ảnh sản phẩm OPPO Find X7 Ultra 256GB - Nâu Da Sepia (Dual Periscope Camera)"/>
+          <Image url="/images/products/OP-FX7U-100-256-BRN.png" caption="Ảnh sản phẩm OPPO Find X7 Ultra 256GB - Nâu Da Sepia (Dual Periscope Camera)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1034,7 +1034,7 @@
         <ColorCode>#dcdde1</ColorCode>
         <PrimaryImage>/images/products/OP-RN12P-100-512-SLV.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/OP-RN12P-100-512-SLV.png" caption="Ảnh sản phẩm OPPO Reno12 Pro 5G 512GB - Bạc Vũ Trụ (OPPO AI)"/>
+          <Image url="/images/products/OP-RN12P-100-512-SLV.png" caption="Ảnh sản phẩm OPPO Reno12 Pro 5G 512GB - Bạc Vũ Trụ (OPPO AI)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1080,7 +1080,7 @@
         <ColorCode>#1e1e1e</ColorCode>
         <PrimaryImage>/images/products/GG-PX9PXL-100-256-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/GG-PX9PXL-100-256-BLK.png" caption="Ảnh sản phẩm Google Pixel 9 Pro XL 256GB - Đen Obsidian (Google Tensor G4)"/>
+          <Image url="/images/products/GG-PX9PXL-100-256-BLK.png" caption="Ảnh sản phẩm Google Pixel 9 Pro XL 256GB - Đen Obsidian (Google Tensor G4)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1126,7 +1126,7 @@
         <ColorCode>#171717</ColorCode>
         <PrimaryImage>/images/products/AS-ROG8P-100-512-BLK.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/AS-ROG8P-100-512-BLK.png" caption="Ảnh sản phẩm ASUS ROG Phone 8 Pro 512GB - Gaming Phone (Màn 165Hz)"/>
+          <Image url="/images/products/AS-ROG8P-100-512-BLK.png" caption="Ảnh sản phẩm ASUS ROG Phone 8 Pro 512GB - Gaming Phone (Màn 165Hz)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1172,7 +1172,7 @@
         <ColorCode>#ffffff</ColorCode>
         <PrimaryImage>/images/products/ACC-AP-PRO2.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/ACC-AP-PRO2.png" caption="Ảnh sản phẩm Tai Nghe Apple AirPods Pro 2 MagSafe (USB-C 2024)"/>
+          <Image url="/images/products/ACC-AP-PRO2.png" caption="Ảnh sản phẩm Tai Nghe Apple AirPods Pro 2 MagSafe (USB-C 2024)" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1218,7 +1218,7 @@
         <ColorCode>#ffffff</ColorCode>
         <PrimaryImage>/images/products/ACC-CHG-AP20W.png</PrimaryImage>
         <Gallery>
-          <Image url="/images/products/ACC-CHG-AP20W.png" caption="Ảnh sản phẩm Củ Sạc Nhanh Apple 20W Type-C Chính Hãng"/>
+          <Image url="/images/products/ACC-CHG-AP20W.png" caption="Ảnh sản phẩm Củ Sạc Nhanh Apple 20W Type-C Chính Hãng" />
         </Gallery>
       </ColorVariant>
       <PricingAndStock>
@@ -1248,6 +1248,1478 @@
         <DesignAndConnectivity>
           <Ports>USB-C</Ports>
           <WeightGrams>80g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-100-256-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 256GB - Titan Đen (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A, chưa kích hoạt</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Đen</ColorName>
+        <ColorCode>#363638</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Đen (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">37990000</OriginalPrice>
+        <SellingPrice currency="VND">34990000</SellingPrice>
+        <StockQuantity>19</StockQuantity>
+        <SKU>IPH-16PM-100-256-BLK</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-100-256-WHT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 256GB - Titan Trắng (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A, chưa kích hoạt</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Trắng</ColorName>
+        <ColorCode>#EFECE6</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-256-WHT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-256-WHT.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Trắng (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">37990000</OriginalPrice>
+        <SellingPrice currency="VND">34990000</SellingPrice>
+        <StockQuantity>16</StockQuantity>
+        <SKU>IPH-16PM-100-256-WHT</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-100-1TB-DES" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 1TB - Titan Sa Mạc (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A, dung lượng 1TB</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Sa Mạc</ColorName>
+        <ColorCode>#cbb59b</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-256-DES.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 1TB - Titan Sa Mạc (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">49990000</OriginalPrice>
+        <SellingPrice currency="VND">46990000</SellingPrice>
+        <StockQuantity>6</StockQuantity>
+        <SKU>IPH-16PM-100-1TB-DES</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>1TB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-99-256-DES" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 256GB - Titan Sa Mạc (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng như mới, pin zin 99%, nguyên bản chưa bung máy</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Sa Mạc</ColorName>
+        <ColorCode>#cbb59b</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-256-DES.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Sa Mạc (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">34990000</OriginalPrice>
+        <SellingPrice currency="VND">30990000</SellingPrice>
+        <StockQuantity>8</StockQuantity>
+        <SKU>IPH-16PM-99-256-DES</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh (Pin zin 99%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-99-256-NAT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 256GB - Titan Tự Nhiên (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng, pin zin 98%, đầy đủ kiểm định 25 bước</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Tự Nhiên</ColorName>
+        <ColorCode>#9c978f</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-512-NAT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-512-NAT.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Tự Nhiên (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">34990000</OriginalPrice>
+        <SellingPrice currency="VND">30490000</SellingPrice>
+        <StockQuantity>7</StockQuantity>
+        <SKU>IPH-16PM-99-256-NAT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh (Pin zin 98%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16PM-98-256-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro Max 256GB - Titan Đen (Cũ 98%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro Max</ModelSeries>
+        <Condition type="Used" grade="98%">Cũ đẹp 98%, trầy xước nhẹ khó thấy ở viền, pin zin 95%, full chức năng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Đen</ColorName>
+        <ColorCode>#363638</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 Pro Max 256GB - Titan Đen (Cũ 98%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">34990000</OriginalPrice>
+        <SellingPrice currency="VND">28990000</SellingPrice>
+        <StockQuantity>5</StockQuantity>
+        <SKU>IPH-16PM-98-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm thế hệ 2)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion OIS + 48MP UltraWide + 12MP Telephoto 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh (Pin zin 95%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh Type-C 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16P-100-256-DES" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro 256GB - Titan Sa Mạc (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Sa Mạc</ColorName>
+        <ColorCode>#cbb59b</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-256-DES.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Ảnh sản phẩm iPhone 16 Pro 256GB - Titan Sa Mạc (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">33990000</OriginalPrice>
+        <SellingPrice currency="VND">31490000</SellingPrice>
+        <StockQuantity>14</StockQuantity>
+        <SKU>IPH-16P-100-256-DES</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ScreenSize>
+          <Resolution>2622 x 1206</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 48MP UltraWide + 12MP Tele 5x Tetraprism</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3582 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>199g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16P-100-512-NAT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro 512GB - Titan Tự Nhiên (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Tự Nhiên</ColorName>
+        <ColorCode>#9c978f</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-512-NAT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-512-NAT.png" caption="Ảnh sản phẩm iPhone 16 Pro 512GB - Titan Tự Nhiên (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">39990000</OriginalPrice>
+        <SellingPrice currency="VND">37490000</SellingPrice>
+        <StockQuantity>9</StockQuantity>
+        <SKU>IPH-16P-100-512-NAT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ScreenSize>
+          <Resolution>2622 x 1206</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 48MP UltraWide + 12MP Tele 5x Tetraprism</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3582 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>199g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16P-99-128-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro 128GB - Titan Đen (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng, pin 98%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Đen</ColorName>
+        <ColorCode>#3b3a39</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 Pro 128GB - Titan Đen (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">28490000</OriginalPrice>
+        <SellingPrice currency="VND">24490000</SellingPrice>
+        <StockQuantity>7</StockQuantity>
+        <SKU>IPH-16P-99-128-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ScreenSize>
+          <Resolution>2622 x 1206</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 48MP UltraWide + 12MP Tele 5x Tetraprism</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3582 mAh (Pin zin 98%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>199g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16P-98-256-WHT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 Pro 256GB - Titan Trắng (Cũ 98%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16 Pro</ModelSeries>
+        <Condition type="Used" grade="98%">Cũ đẹp 98%, xước phẩy nhẹ, pin zin 94%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Trắng</ColorName>
+        <ColorCode>#EFECE6</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-256-WHT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-256-WHT.png" caption="Ảnh sản phẩm iPhone 16 Pro 256GB - Titan Trắng (Cũ 98%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">31490000</OriginalPrice>
+        <SellingPrice currency="VND">25990000</SellingPrice>
+        <StockQuantity>6</StockQuantity>
+        <SKU>IPH-16P-98-256-WHT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.3" Super Retina XDR OLED ProMotion 120Hz 2000 nits</ScreenSize>
+          <Resolution>2622 x 1206</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 48MP UltraWide + 12MP Tele 5x Tetraprism</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3582 mAh (Pin zin 94%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 30W, MagSafe 25W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2 Gen 2</Ports>
+          <WeightGrams>199g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16-100-128-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 128GB - Đen Obsidian (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen</ColorName>
+        <ColorCode>#22252A</ColorCode>
+        <PrimaryImage>/images/products/IPH-15-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 16 128GB - Đen Obsidian (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">22990000</OriginalPrice>
+        <SellingPrice currency="VND">21990000</SellingPrice>
+        <StockQuantity>18</StockQuantity>
+        <SKU>IPH-16-100-128-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2556 x 1179</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3561 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 25W, MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>170g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16-100-128-WHT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 128GB - Trắng Sứ (Chính Hãng VN/A)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Trắng</ColorName>
+        <ColorCode>#F4F5F7</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-256-WHT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-256-WHT.png" caption="Ảnh sản phẩm iPhone 16 128GB - Trắng Sứ (Chính Hãng VN/A)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">22990000</OriginalPrice>
+        <SellingPrice currency="VND">21990000</SellingPrice>
+        <StockQuantity>15</StockQuantity>
+        <SKU>IPH-16-100-128-WHT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2556 x 1179</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3561 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 25W, MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>170g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-16-99-128-TEA" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 16 128GB - Xanh Mòng Két Teal (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 16</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng, pin zin 99%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Xanh Mòng Két</ColorName>
+        <ColorCode>#6DA7A4</ColorCode>
+        <PrimaryImage>/images/products/IPH-16-100-128-TEA.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16-100-128-TEA.png" caption="Ảnh sản phẩm iPhone 16 128GB - Xanh Mòng Két Teal (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">21990000</OriginalPrice>
+        <SellingPrice currency="VND">18490000</SellingPrice>
+        <StockQuantity>9</StockQuantity>
+        <SKU>IPH-16-99-128-TEA</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.1" Super Retina XDR OLED 2000 nits Ceramic Shield</ScreenSize>
+          <Resolution>2556 x 1179</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3561 mAh (Pin zin 99%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 25W, MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>170g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15PM-100-512-NAT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 Pro Max 512GB - Titan Tự Nhiên (VN/A Mới 100%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15 Pro Max</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal hộp chính hãng VN/A</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Tự Nhiên</ColorName>
+        <ColorCode>#9c978f</ColorCode>
+        <PrimaryImage>/images/products/IPH-15PM-100-256-NAT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15PM-100-256-NAT.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 512GB - Titan Tự Nhiên (VN/A Mới 100%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">37990000</OriginalPrice>
+        <SellingPrice currency="VND">33990000</SellingPrice>
+        <StockQuantity>8</StockQuantity>
+        <SKU>IPH-15PM-100-512-NAT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.7" Super Retina XDR OLED ProMotion 120Hz</ScreenSize>
+          <Resolution>2796 x 1290</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A17 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide + 12MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4422 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 27W, MagSafe 15W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15PM-CPO-256-NAT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Apple CPO Refurbished)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15 Pro Max</ModelSeries>
+        <Condition type="Refurbished" grade="CPO 100%">Hàng Apple Certified Pre-Owned (CPO) nguyên seal Apple, pin mới 100%, BH 12 tháng</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Tự Nhiên</ColorName>
+        <ColorCode>#9c978f</ColorCode>
+        <PrimaryImage>/images/products/IPH-15PM-100-256-NAT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15PM-100-256-NAT.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Apple CPO Refurbished)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">28990000</OriginalPrice>
+        <SellingPrice currency="VND">26490000</SellingPrice>
+        <StockQuantity>10</StockQuantity>
+        <SKU>IPH-15PM-CPO-256-NAT</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.7" Super Retina XDR OLED ProMotion 120Hz</ScreenSize>
+          <Resolution>2796 x 1290</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A17 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide + 12MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4422 mAh (Pin mới 100%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 27W, MagSafe 15W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15PM-99-256-BLU" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 Pro Max 256GB - Titan Xanh (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15 Pro Max</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng không trầy, pin zin 94%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Xanh</ColorName>
+        <ColorCode>#394456</ColorCode>
+        <PrimaryImage>/images/products/IPH-15P-99-128-BLU.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15P-99-128-BLU.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Xanh (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">28990000</OriginalPrice>
+        <SellingPrice currency="VND">23990000</SellingPrice>
+        <StockQuantity>11</StockQuantity>
+        <SKU>IPH-15PM-99-256-BLU</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.7" Super Retina XDR OLED ProMotion 120Hz</ScreenSize>
+          <Resolution>2796 x 1290</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A17 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide + 12MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4422 mAh (Pin zin 94%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 27W, MagSafe 15W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15PM-98-256-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 Pro Max 256GB - Titan Đen (Cũ 98%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15 Pro Max</ModelSeries>
+        <Condition type="Used" grade="98%">Cũ đẹp 98%, xước phẩy nhẹ cạnh viền, pin zin 91%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Đen</ColorName>
+        <ColorCode>#323336</ColorCode>
+        <PrimaryImage>/images/products/IPH-16P-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16P-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Đen (Cũ 98%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">28990000</OriginalPrice>
+        <SellingPrice currency="VND">22490000</SellingPrice>
+        <StockQuantity>9</StockQuantity>
+        <SKU>IPH-15PM-98-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.7" Super Retina XDR OLED ProMotion 120Hz</ScreenSize>
+          <Resolution>2796 x 1290</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A17 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide + 12MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4422 mAh (Pin zin 91%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 27W, MagSafe 15W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15PM-95-256-NAT" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Cũ 95%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15 Pro Max</ModelSeries>
+        <Condition type="Used" grade="95%">Cũ 95%, có xước dăm nhẹ vỏ/màn, pin zin 87%, full chức năng, BH 3 tháng</Condition>
+        <WarrantyMonths>3</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Tự Nhiên</ColorName>
+        <ColorCode>#9c978f</ColorCode>
+        <PrimaryImage>/images/products/IPH-15PM-100-256-NAT.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15PM-100-256-NAT.png" caption="Ảnh sản phẩm iPhone 15 Pro Max 256GB - Titan Tự Nhiên (Cũ 95%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">28990000</OriginalPrice>
+        <SellingPrice currency="VND">20490000</SellingPrice>
+        <StockQuantity>6</StockQuantity>
+        <SKU>IPH-15PM-95-256-NAT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.7" Super Retina XDR OLED ProMotion 120Hz</ScreenSize>
+          <Resolution>2796 x 1290</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A17 Pro (3nm)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide + 12MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4422 mAh (Pin zin 87%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 27W, MagSafe 15W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15-99-128-BLK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 128GB - Đen (Likenew 99%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng, pin zin 95%, bảo hành 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen</ColorName>
+        <ColorCode>#22252A</ColorCode>
+        <PrimaryImage>/images/products/IPH-15-100-128-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15-100-128-BLK.png" caption="Ảnh sản phẩm iPhone 15 128GB - Đen (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">18490000</OriginalPrice>
+        <SellingPrice currency="VND">15290000</SellingPrice>
+        <StockQuantity>10</StockQuantity>
+        <SKU>IPH-15-99-128-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.1" Super Retina XDR OLED Dynamic Island</ScreenSize>
+          <Resolution>2556 x 1179</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A16 Bionic</Chipset>
+          <RAM>6GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3349 mAh (Pin zin 95%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 20W, MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>171g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="IPH-15-95-128-PNK" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>iPhone 15 128GB - Hồng (Cũ 95%)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>iPhone 15</ModelSeries>
+        <Condition type="Used" grade="95%">Cũ 95%, trầy nhẹ góc viền, pin zin 88%, bảo hành 3 tháng</Condition>
+        <WarrantyMonths>3</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Hồng</ColorName>
+        <ColorCode>#F2D1D9</ColorCode>
+        <PrimaryImage>/images/products/IPH-15-100-256-PNK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-15-100-256-PNK.png" caption="Ảnh sản phẩm iPhone 15 128GB - Hồng (Cũ 95%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">18490000</OriginalPrice>
+        <SellingPrice currency="VND">13490000</SellingPrice>
+        <StockQuantity>7</StockQuantity>
+        <SKU>IPH-15-95-128-PNK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.1" Super Retina XDR OLED Dynamic Island</ScreenSize>
+          <Resolution>2556 x 1179</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A16 Bionic</Chipset>
+          <RAM>6GB</RAM>
+          <Storage>128GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Chính + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>3349 mAh (Pin zin 88%)</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 20W, MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>171g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S24U-100-256-BLK" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Galaxy AI)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S24 Ultra</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal chính hãng Samsung Việt Nam</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Titan</ColorName>
+        <ColorCode>#2B2D30</ColorCode>
+        <PrimaryImage>/images/products/SS-S24P-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Galaxy AI)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">33990000</OriginalPrice>
+        <SellingPrice currency="VND">26990000</SellingPrice>
+        <StockQuantity>18</StockQuantity>
+        <SKU>SS-S24U-100-256-BLK</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz chống chói Gorilla Armor</ScreenSize>
+          <Resolution>3120 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 for Galaxy</Chipset>
+          <RAM>12GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP OIS + 50MP Tele 5x + 10MP Tele 3x + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc siêu nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>232g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S24U-100-512-GLD" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S24 Ultra 5G 512GB - Vàng Titan (Galaxy AI)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S24 Ultra</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal chính hãng Samsung Việt Nam</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Vàng Titan</ColorName>
+        <ColorCode>#E6D6A8</ColorCode>
+        <PrimaryImage>/images/products/SS-S24U-100-256-GRY.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24U-100-256-GRY.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 512GB - Vàng Titan (Galaxy AI)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">37490000</OriginalPrice>
+        <SellingPrice currency="VND">30490000</SellingPrice>
+        <StockQuantity>12</StockQuantity>
+        <SKU>SS-S24U-100-512-GLD</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ScreenSize>
+          <Resolution>3120 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 for Galaxy</Chipset>
+          <RAM>12GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP OIS + 50MP Tele 5x + 10MP Tele 3x + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc siêu nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>232g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S24U-100-512-PUR" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S24 Ultra 5G 512GB - Tím Titan (Galaxy AI)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S24 Ultra</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal chính hãng Samsung Việt Nam</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Tím Titan</ColorName>
+        <ColorCode>#5B546E</ColorCode>
+        <PrimaryImage>/images/products/SS-S24U-100-256-GRY.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24U-100-256-GRY.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 512GB - Tím Titan (Galaxy AI)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">37490000</OriginalPrice>
+        <SellingPrice currency="VND">30490000</SellingPrice>
+        <StockQuantity>10</StockQuantity>
+        <SKU>SS-S24U-100-512-PUR</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ScreenSize>
+          <Resolution>3120 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 for Galaxy</Chipset>
+          <RAM>12GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP OIS + 50MP Tele 5x + 10MP Tele 3x + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc siêu nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>232g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S24U-99-256-GRY" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Likenew 99%)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S24 Ultra</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng như mới, màn đẹp không ám ố, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Xám Titan</ColorName>
+        <ColorCode>#8E8B82</ColorCode>
+        <PrimaryImage>/images/products/SS-S24U-100-256-GRY.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24U-100-256-GRY.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">26990000</OriginalPrice>
+        <SellingPrice currency="VND">22490000</SellingPrice>
+        <StockQuantity>9</StockQuantity>
+        <SKU>SS-S24U-99-256-GRY</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ScreenSize>
+          <Resolution>3120 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 for Galaxy</Chipset>
+          <RAM>12GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP OIS + 50MP Tele 5x + 10MP Tele 3x + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc siêu nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>232g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S24U-98-256-BLK" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Cũ 98%)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S24 Ultra</ModelSeries>
+        <Condition type="Used" grade="98%">Cũ 98%, xước nhẹ viền khung, bút S-Pen hoạt động hoàn hảo, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Titan</ColorName>
+        <ColorCode>#2B2D30</ColorCode>
+        <PrimaryImage>/images/products/SS-S24P-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S24 Ultra 5G 256GB - Đen Titan (Cũ 98%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">26990000</OriginalPrice>
+        <SellingPrice currency="VND">20990000</SellingPrice>
+        <StockQuantity>6</StockQuantity>
+        <SKU>SS-S24U-98-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz Gorilla Armor</ScreenSize>
+          <Resolution>3120 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 for Galaxy</Chipset>
+          <RAM>12GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP OIS + 50MP Tele 5x + 10MP Tele 3x + 12MP UltraWide</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc siêu nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>232g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S23U-99-256-BLK" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 99%)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S23 Ultra</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp xuất sắc, nguyên zin áp suất, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Phantom</ColorName>
+        <ColorCode>#1E1F22</ColorCode>
+        <PrimaryImage>/images/products/SS-S24P-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">21990000</OriginalPrice>
+        <SellingPrice currency="VND">16990000</SellingPrice>
+        <StockQuantity>8</StockQuantity>
+        <SKU>SS-S23U-99-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ScreenSize>
+          <Resolution>3088 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 2 for Galaxy</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP + Zoom quang 10x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>234g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S23U-97-256-GRN" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S23 Ultra 5G 256GB - Xanh Botanic (Cũ 97%)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S23 Ultra</ModelSeries>
+        <Condition type="Used" grade="97%">Cũ 97%, xước dăm nhẹ viền nhôm, màn sáng đẹp không ám, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Xanh Botanic</ColorName>
+        <ColorCode>#4D5D53</ColorCode>
+        <PrimaryImage>/images/products/SS-S23U-99-256-GRN.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S23U-99-256-GRN.png" caption="Ảnh sản phẩm Samsung Galaxy S23 Ultra 5G 256GB - Xanh Botanic (Cũ 97%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">21990000</OriginalPrice>
+        <SellingPrice currency="VND">15290000</SellingPrice>
+        <StockQuantity>7</StockQuantity>
+        <SKU>SS-S23U-97-256-GRN</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ScreenSize>
+          <Resolution>3088 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 2 for Galaxy</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP + Zoom quang 10x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>234g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="SS-S23U-95-256-BLK" categoryId="CAT-SAMSUNG">
+      <BasicInfo>
+        <Name>Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 95%)</Name>
+        <Brand>Samsung</Brand>
+        <ModelSeries>Samsung Galaxy S23 Ultra</ModelSeries>
+        <Condition type="Used" grade="95%">Cũ 95%, có trầy nhẹ khung và kính lưng, mọi tính năng ổn định, BH 3 tháng</Condition>
+        <WarrantyMonths>3</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Phantom</ColorName>
+        <ColorCode>#1E1F22</ColorCode>
+        <PrimaryImage>/images/products/SS-S24P-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/SS-S24P-100-256-BLK.png" caption="Ảnh sản phẩm Samsung Galaxy S23 Ultra 5G 256GB - Đen Phantom (Cũ 95%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">21990000</OriginalPrice>
+        <SellingPrice currency="VND">13890000</SellingPrice>
+        <StockQuantity>5</StockQuantity>
+        <SKU>SS-S23U-95-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Dynamic AMOLED 2X QHD+ 120Hz</ScreenSize>
+          <Resolution>3088 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 2 for Galaxy</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>200MP + Zoom quang 10x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 45W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>234g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="MI-14U-100-512-WHT" categoryId="CAT-XIAOMI">
+      <BasicInfo>
+        <Name>Xiaomi 14 Ultra 512GB - Trắng Da Vegan (Mới 100%)</Name>
+        <Brand>Xiaomi</Brand>
+        <ModelSeries>Xiaomi 14 Ultra</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal chính hãng Xiaomi Việt Nam</Condition>
+        <WarrantyMonths>18</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Trắng Da Vegan</ColorName>
+        <ColorCode>#F3F4F6</ColorCode>
+        <PrimaryImage>/images/products/MI-14U-100-512-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/MI-14U-100-512-BLK.png" caption="Ảnh sản phẩm Xiaomi 14 Ultra 512GB - Trắng Da Vegan (Mới 100%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">32990000</OriginalPrice>
+        <SellingPrice currency="VND">27990000</SellingPrice>
+        <StockQuantity>9</StockQuantity>
+        <SKU>MI-14U-100-512-WHT</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.73" LTPO AMOLED WQHD+ 120Hz 3000 nits</ScreenSize>
+          <Resolution>3200 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 (4nm)</Chipset>
+          <RAM>16GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>4 Camera Leica 50MP cảm biến 1-inch khẩu độ biến thiên</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>HyperCharge 90W, Không dây 80W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>219g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="MI-14U-99-512-BLK" categoryId="CAT-XIAOMI">
+      <BasicInfo>
+        <Name>Xiaomi 14 Ultra 512GB - Đen Da Vegan (Likenew 99%)</Name>
+        <Brand>Xiaomi</Brand>
+        <ModelSeries>Xiaomi 14 Ultra</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng, đủ hộp sạc 90W zin, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Da Vegan</ColorName>
+        <ColorCode>#1F2024</ColorCode>
+        <PrimaryImage>/images/products/MI-14U-100-512-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/MI-14U-100-512-BLK.png" caption="Ảnh sản phẩm Xiaomi 14 Ultra 512GB - Đen Da Vegan (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">27990000</OriginalPrice>
+        <SellingPrice currency="VND">22990000</SellingPrice>
+        <StockQuantity>5</StockQuantity>
+        <SKU>MI-14U-99-512-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.73" LTPO AMOLED WQHD+ 120Hz 3000 nits</ScreenSize>
+          <Resolution>3200 x 1440</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Snapdragon 8 Gen 3 (4nm)</Chipset>
+          <RAM>16GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>4 Camera Leica 50MP cảm biến 1-inch</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5000 mAh</CapacityMah>
+          <ChargingTechnology>HyperCharge 90W, Không dây 80W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>219g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="GG-PX9PXL-100-512-POR" categoryId="CAT-GOOGLE">
+      <BasicInfo>
+        <Name>Google Pixel 9 Pro XL 512GB - Trắng Sứ Porcelain (Mới 100%)</Name>
+        <Brand>Google</Brand>
+        <ModelSeries>Google Pixel 9 Pro XL</ModelSeries>
+        <Condition type="New" grade="100%">Mới 100% Nguyên seal bản Quốc tế</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Trắng Sứ Porcelain</ColorName>
+        <ColorCode>#EFECE5</ColorCode>
+        <PrimaryImage>/images/products/GG-PX9PXL-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/GG-PX9PXL-100-256-BLK.png" caption="Ảnh sản phẩm Google Pixel 9 Pro XL 512GB - Trắng Sứ Porcelain (Mới 100%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">31990000</OriginalPrice>
+        <SellingPrice currency="VND">28990000</SellingPrice>
+        <StockQuantity>7</StockQuantity>
+        <SKU>GG-PX9PXL-100-512-POR</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Super Actua LTPO OLED 120Hz 3000 nits</ScreenSize>
+          <Resolution>2992 x 1344</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Google Tensor G4</Chipset>
+          <RAM>16GB</RAM>
+          <Storage>512GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>50MP Octa PD + 48MP UltraWide + 48MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5060 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 37W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
+    <Product id="GG-PX9PXL-99-256-BLK" categoryId="CAT-GOOGLE">
+      <BasicInfo>
+        <Name>Google Pixel 9 Pro XL 256GB - Đen Obsidian (Likenew 99%)</Name>
+        <Brand>Google</Brand>
+        <ModelSeries>Google Pixel 9 Pro XL</ModelSeries>
+        <Condition type="Used" grade="99%">Likenew 99% đẹp keng bản Quốc tế 2 SIM, BH 6 tháng</Condition>
+        <WarrantyMonths>6</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Đen Obsidian</ColorName>
+        <ColorCode>#222428</ColorCode>
+        <PrimaryImage>/images/products/GG-PX9PXL-100-256-BLK.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/GG-PX9PXL-100-256-BLK.png" caption="Ảnh sản phẩm Google Pixel 9 Pro XL 256GB - Đen Obsidian (Likenew 99%)" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">25990000</OriginalPrice>
+        <SellingPrice currency="VND">21490000</SellingPrice>
+        <StockQuantity>6</StockQuantity>
+        <SKU>GG-PX9PXL-99-256-BLK</SKU>
+        <IsFeatured>false</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.8" Super Actua LTPO OLED 120Hz 3000 nits</ScreenSize>
+          <Resolution>2992 x 1344</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Google Tensor G4</Chipset>
+          <RAM>16GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>50MP Octa PD + 48MP UltraWide + 48MP Tele 5x</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>5060 mAh</CapacityMah>
+          <ChargingTechnology>Sạc nhanh 37W</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C 3.2</Ports>
+          <WeightGrams>221g</WeightGrams>
         </DesignAndConnectivity>
       </Specifications>
     </Product>

@@ -1,0 +1,273 @@
+/* ==========================================================================
+   PHONESTORE VISUAL POLISH — OBSIDIAN & ELECTRIC SAPPHIRE + 60FPS MOTION
+   ========================================================================== */
+
+/* ── 0. OBSIDIAN & ELECTRIC SAPPHIRE PALETTE TOKENS (STOREFRONT) ── */
+:root,
+:root[data-theme="dark"] {
+  --bg-0: #060913;
+  --bg-1: #0B1120;
+  --bg-2: #111A2E;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+  --primary: #2563EB;
+  --primary-2: #38BDF8;
+  --gold: #E2B75B;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #F43F5E;
+}
+
+:root[data-theme="light"] {
+  --primary: #1677FF;
+  --primary-2: #0EA5E9;
+}
+
+body.storefront-body {
+  background:
+    radial-gradient(1200px 720px at 14% -10%, rgba(37, 99, 235, 0.22), transparent 60%),
+    radial-gradient(900px 620px at 96% 4%, rgba(56, 189, 248, 0.12), transparent 55%),
+    radial-gradient(700px 500px at 50% 100%, rgba(226, 183, 91, 0.06), transparent 60%),
+    var(--bg-0);
+}
+
+/* ── 1. TABULAR NUMBERS FOR ALL PRICES & METRICS ── */
+.price, .p-price, .flash-price, .product-price, .cart-total,
+.overview-metric strong, .admin-nav-count, .admin-notification-count,
+[data-cart-count], .cart-badge {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 2. TITANIUM METALLIC HERO TYPOGRAPHY & AMBIENT GLOW ── */
+.storefront-body .ps-hero__h1 {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #93C5FD 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+.storefront-body .ps-eyebrow {
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.storefront-body .ps-eyebrow__dot {
+  background: #38BDF8;
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+  animation: sapphirePulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes sapphirePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
+  60% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+}
+
+/* Gentle 3D float on active Hero flagship visual */
+.storefront-body .ps-phone-wrap {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.storefront-body .ps-phone-img.is-active {
+  animation: heroFloat 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 28px 48px rgba(37, 99, 235, 0.28));
+}
+
+.storefront-body .ps-phone-glow {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.38) 0%, rgba(56, 189, 248, 0.16) 45%, transparent 72%) !important;
+  animation: glowBreathe 5.5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes glowBreathe {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* ── 3. SPOTLIGHT BORDER & SPECULAR DEPTH ON STOREFRONT CARDS ── */
+.storefront-body .ps-perk-item,
+.storefront-body .product-card,
+.storefront-body .flash-card,
+.storefront-body .news-card,
+.storefront-body .promo-card,
+.storefront-body .p-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(148, 163, 184, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -14px rgba(2, 6, 23, 0.75);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.storefront-body .ps-perk-item::after,
+.storefront-body .product-card::after,
+.storefront-body .flash-card::after,
+.storefront-body .news-card::after,
+.storefront-body .promo-card::after,
+.storefront-body .p-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.13),
+    rgba(37, 99, 235, 0.05) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.storefront-body .ps-perk-item:hover,
+.storefront-body .product-card:hover,
+.storefront-body .flash-card:hover,
+.storefront-body .news-card:hover,
+.storefront-body .promo-card:hover,
+.storefront-body .p-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+              0 18px 40px -16px rgba(37, 99, 235, 0.36);
+}
+
+.storefront-body .ps-perk-item:hover::after,
+.storefront-body .product-card:hover::after,
+.storefront-body .flash-card:hover::after,
+.storefront-body .news-card:hover::after,
+.storefront-body .promo-card:hover::after,
+.storefront-body .p-card:hover::after {
+  opacity: 1;
+}
+
+/* Smooth product image zoom inside cards */
+.storefront-body .product-card img,
+.storefront-body .flash-card img,
+.storefront-body .p-card img,
+.storefront-body .news-card img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.storefront-body .product-card:hover img,
+.storefront-body .flash-card:hover img,
+.storefront-body .p-card:hover img,
+.storefront-body .news-card:hover img {
+  transform: scale(1.045);
+}
+
+/* ── 4. CTA SHEEN SWEEP & TACTILE PRESS FEEDBACK ── */
+.storefront-body .store-action,
+.btn-saas-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              background-color 0.22s ease;
+}
+
+.storefront-body .store-action::before,
+.btn-saas-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.26) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.storefront-body .store-action:hover::before,
+.btn-saas-primary:hover::before {
+  left: 140%;
+}
+
+.storefront-body .store-action:active,
+.btn-saas-primary:active,
+.btn-saas-secondary:active {
+  transform: scale(0.975);
+}
+
+/* ── 5. CART BADGE SPRING BOUNCE ── */
+.is-bouncing {
+  animation: cartBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cartBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+/* ── 6. ADMIN WORKSPACE MICRO-POLISH ── */
+.admin-body .overview-metric {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
+}
+
+.admin-body .overview-metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1677FF, #38BDF8);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.admin-body .overview-metric:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 119, 255, 0.32);
+  box-shadow: 0 10px 24px -10px rgba(22, 119, 255, 0.18);
+}
+
+.admin-body .overview-metric:hover::before {
+  opacity: 1;
+}
+
+.admin-body .admin-nav-item {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.admin-body .admin-nav-item:hover {
+  transform: translateX(2px);
+}
+
+.admin-body .admin-notification-count {
+  animation: sapphirePulse 2.8s ease-in-out infinite;
+}
+
+/* ── 7. ACCESSIBILITY: REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  .storefront-body .ps-phone-img.is-active,
+  .storefront-body .ps-phone-glow,
+  .storefront-body .ps-eyebrow__dot,
+  .admin-body .admin-notification-count,
+  .is-bouncing {
+    animation: none !important;
+  }
+  .storefront-body .store-action::before,
+  .btn-saas-primary::before {
+    display: none !important;
+  }
+}
