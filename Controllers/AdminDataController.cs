@@ -17,7 +17,10 @@ public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService in
                 Inspect("products", "Danh mục sản phẩm", phones.GetXmlPath(), phones.GetXsdPath(), "DienThoai"),
                 Inspect("invoices", "Hóa đơn tại quầy", invoices.GetXmlPath(), invoices.GetXsdPath(), "HoaDon"),
                 Inspect("variants", "Phiên bản & thông số mở rộng", store.PathFor("MobileStoreDatabase.xml"), store.PathFor("MobileStoreDatabase.xsd"), "Product"),
-                Inspect("vouchers", "Mã & thẻ giảm giá", store.PathFor("Vouchers.xml"), store.PathFor("Vouchers.xsd"), "Voucher")
+                Inspect("vouchers", "Mã & thẻ giảm giá", store.PathFor("Vouchers.xml"), store.PathFor("Vouchers.xsd"), "Voucher"),
+                Inspect("orders", "Đơn hàng trực tuyến", store.PathFor("BuyerOrders.xml"), store.PathFor("BuyerOrders.xsd"), "Order"),
+                Inspect("ads", "Banner quảng cáo", store.PathFor("QuangCao.xml"), store.PathFor("QuangCao.xsd"), "QuangCao"),
+                Inspect("news", "Tin tức công nghệ", store.PathFor("TinTuc.xml"), store.PathFor("TinTuc.xsd"), "TinTuc")
             });
         }
     }
@@ -45,6 +48,9 @@ public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService in
         "invoices" => (invoices.GetXmlPath(), invoices.GetXsdPath()),
         "variants" => (store.PathFor("MobileStoreDatabase.xml"), store.PathFor("MobileStoreDatabase.xsd")),
         "vouchers" => (store.PathFor("Vouchers.xml"), store.PathFor("Vouchers.xsd")),
+        "orders" => (store.PathFor("BuyerOrders.xml"), store.PathFor("BuyerOrders.xsd")),
+        "ads" => (store.PathFor("QuangCao.xml"), store.PathFor("QuangCao.xsd")),
+        "news" => (store.PathFor("TinTuc.xml"), store.PathFor("TinTuc.xsd")),
         _ => null
     };
     private DataFileStatus Inspect(string key, string name, string path, string schema, string element)

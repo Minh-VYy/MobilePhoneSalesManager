@@ -6,4 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="Tests\**" />
+    <Content Remove="Tests\**" />
+    <EmbeddedResource Remove="Tests\**" />
+    <None Remove="Tests\**" />
+    <Content Include="Data\*.xsd;Data\DienThoai.xml;Data\MobileStoreDatabase.xml;Data\HoaDon.xml;Data\TinTuc.xml;Data\QuangCao.xml;Data\Vouchers.xml;Data\XPathQueries.xml;XSLT\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

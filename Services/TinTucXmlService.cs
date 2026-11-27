@@ -1,5 +1,5 @@
+using System.Globalization;
 using System.Xml.Linq;
-using System.Xml.XPath;
 using QuanLyBanDienThoai.Models;
 
 namespace QuanLyBanDienThoai.Services
@@ -11,9 +11,14 @@ namespace QuanLyBanDienThoai.Services
         private readonly XmlValidationService _validationService;
 
         public TinTucXmlService(IWebHostEnvironment env, XmlValidationService validationService)
+            : this(Path.Combine(env.ContentRootPath, "Data"), validationService)
         {
-            _xmlPath = Path.Combine(env.ContentRootPath, "Data", "TinTuc.xml");
-            _xsdPath = Path.Combine(env.ContentRootPath, "Data", "TinTuc.xsd");
+        }
+
+        public TinTucXmlService(string dataDirectory, XmlValidationService validationService)
+        {
+            _xmlPath = Path.Combine(dataDirectory, "TinTuc.xml");
+            _xsdPath = Path.Combine(dataDirectory, "TinTuc.xsd");
             _validationService = validationService;
         }
 
@@ -81,6 +86,75 @@ namespace QuanLyBanDienThoai.Services
             return list.OrderByDescending(x => x.NgayDang).ToList();
         }
 
+        public TinTucModel Add(TinTucModel item)
+        {
+            lock (PrivateXmlStore.Gate)
+            {
+                var doc = LoadOrCreateDocument();
+                var root = doc.Root!;
+                item.MaTT = GenerateNextId(root);
+                item.LuotXem = Math.Max(0, item.LuotXem);
+                if (item.NgayDang == default) item.NgayDang = DateTime.Now;
+
+                root.AddFirst(ToXElement(item));
+                ValidateAndSave(doc);
+                return item;
+            }
+        }
+
+        public bool Update(TinTucModel item)
+        {
+            lock (PrivateXmlStore.Gate)
+            {
+                if (!File.Exists(_xmlPath)) return false;
+                var doc = XDocument.Load(_xmlPath);
+                var existing = doc.Root?.Elements("TinTuc")
+                    .FirstOrDefault(x => string.Equals((string?)x.Element("MaTT"), item.MaTT, StringComparison.OrdinalIgnoreCase));
+                if (existing == null) return false;
+
+                var currentViews = int.TryParse(existing.Element("LuotXem")?.Value, out int v) ? v : 0;
+                item.MaTT = existing.Element("MaTT")!.Value;
+                item.LuotXem = Math.Max(0, currentViews);
+                if (item.NgayDang == default) item.NgayDang = DateTime.Now;
+
+                existing.ReplaceWith(ToXElement(item));
+                ValidateAndSave(doc);
+                return true;
+            }
+        }
+
+        public bool SetFeatured(string maTT, bool featured)
+        {
+            lock (PrivateXmlStore.Gate)
+            {
+                if (!File.Exists(_xmlPath)) return false;
+                var doc = XDocument.Load(_xmlPath);
+                var existing = doc.Root?.Elements("TinTuc")
+                    .FirstOrDefault(x => string.Equals((string?)x.Element("MaTT"), maTT, StringComparison.OrdinalIgnoreCase));
+                if (existing == null) return false;
+
+                existing.SetElementValue("NoiBat", featured ? "true" : "false");
+                ValidateAndSave(doc);
+                return true;
+            }
+        }
+
+        public bool Delete(string maTT)
+        {
+            lock (PrivateXmlStore.Gate)
+            {
+                if (!File.Exists(_xmlPath)) return false;
+                var doc = XDocument.Load(_xmlPath);
+                var existing = doc.Root?.Elements("TinTuc")
+                    .FirstOrDefault(x => string.Equals((string?)x.Element("MaTT"), maTT, StringComparison.OrdinalIgnoreCase));
+                if (existing == null) return false;
+
+                existing.Remove();
+                ValidateAndSave(doc);
+                return true;
+            }
+        }
+
         public void IncrementViews(string maTT)
         {
             lock (PrivateXmlStore.Gate)
@@ -100,6 +174,64 @@ namespace QuanLyBanDienThoai.Services
                     }
                 }
             }
+        }
+
+        private XDocument LoadOrCreateDocument()
+        {
+            if (File.Exists(_xmlPath)) return XDocument.Load(_xmlPath);
+            return new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement("DanhSachTinTuc"));
+        }
+
+        private static string GenerateNextId(XElement root)
+        {
+            int max = 0;
+            foreach (var elem in root.Elements("TinTuc"))
+            {
+                var id = (string?)elem.Element("MaTT") ?? "";
+                if (id.StartsWith("TT", StringComparison.OrdinalIgnoreCase) && int.TryParse(id[2..], out int num) && num > max)
+                {
+                    max = num;
+                }
+            }
+            return $"TT{(max + 1):D3}";
+        }
+
+        private static XElement ToXElement(TinTucModel item)
+        {
+            var el = new XElement("TinTuc",
+                new XElement("MaTT", item.MaTT),
+                new XElement("TieuDe", item.TieuDe.Trim()),
+                new XElement("TomTat", item.TomTat.Trim()),
+                new XElement("NoiDung", item.NoiDung.Trim()),
+                new XElement("HinhAnh", item.HinhAnh.Trim()),
+                new XElement("NgayDang", item.NgayDang.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)),
+                new XElement("DanhMuc", item.DanhMuc.Trim()),
+                new XElement("TacGia", item.TacGia.Trim()));
+
+            if (!string.IsNullOrWhiteSpace(item.LienKetGoc))
+            {
+                el.Add(new XElement("LienKetGoc", item.LienKetGoc.Trim()));
+            }
+
+            el.Add(
+                new XElement("LuotXem", Math.Max(0, item.LuotXem)),
+                new XElement("NoiBat", item.NoiBat ? "true" : "false"));
+
+            return el;
+        }
+
+        private void ValidateAndSave(XDocument doc)
+        {
+            if (File.Exists(_xsdPath))
+            {
+                var validation = _validationService.ValidateXmlContent(doc.ToString(), _xsdPath);
+                if (!validation.IsValid)
+                {
+                    var detail = string.Join("; ", validation.Errors.Select(e => e.Message));
+                    throw new InvalidOperationException($"Dữ liệu TinTuc.xml không hợp lệ theo XSD: {detail}");
+                }
+            }
+            PrivateXmlStore.Save(doc, _xmlPath);
         }
 
         private static TinTucModel MapFromXElement(XElement el)

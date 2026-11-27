@@ -277,9 +277,9 @@ Các quy tắc đối chiếu:
 | `MobileStoreDatabase.xml` | Dòng máy, tình trạng, màu, dung lượng, bảo hành, gallery, thông số mở rộng | `MobileStoreDatabase.xsd` |
 | `HoaDon.xml` | Hóa đơn tại quầy, chi tiết, mã máy, phương thức thanh toán, token chống gửi trùng | `HoaDon.xsd` |
 | `TinTuc.xml` | Tin công nghệ và nội dung tham khảo thị trường | `TinTuc.xsd` |
-| `QuangCao.xml` | Nội dung, ảnh, thứ tự và thời gian chạy banner | Chưa có XSD riêng |
+| `QuangCao.xml` | Nội dung, ảnh, thứ tự và thời gian chạy banner | `QuangCao.xsd` |
 | `Accounts.xml` | Tài khoản, vai trò, mật khẩu đã băm, trạng thái xác thực | Chưa có XSD riêng |
-| `BuyerOrders.xml` | Đơn online theo tài khoản và lịch sử trạng thái | Chưa có XSD riêng |
+| `BuyerOrders.xml` | Đơn online theo tài khoản và lịch sử trạng thái | `BuyerOrders.xsd` |
 | `Vouchers.xml` | Mã giảm giá online, phạm vi SKU, thời hạn, giới hạn lượt và quyền lợi | `Vouchers.xsd` |
 | `SupportChats.xml` | Hội thoại, tin nhắn và mốc đã đọc | Chưa có XSD riêng |
 | `StockUnits.xml` | Mã máy duy nhất, mã phụ, trạng thái và giao dịch liên quan | Chưa có XSD riêng |
@@ -289,7 +289,7 @@ Các quy tắc đối chiếu:
 
 Các tệp nghiệp vụ phát sinh được tạo khi cần; không phải mọi tệp trong bảng đều tồn tại ngay sau khi clone.
 
-`Orders.xml`, `Customers.xml`, `CustomerOrderRequests.xml` và `AppConfig.xml` còn trong kho từ các luồng trước. Luồng đặt hàng / tài khoản đang sử dụng `BuyerOrders.xml` và `Accounts.xml`. Không tự chuyển hay gán đơn cũ cho tài khoản mới dựa trên số điện thoại. `Vouchers.xml` đã tích hợp vào checkout online, đọc tương thích các mã cũ; xem [Mã giảm giá và quyền lợi](PROMOTIONS.md) để cấu hình đúng phạm vi trước khi công khai.
+Luồng đặt hàng / tài khoản đang sử dụng `BuyerOrders.xml` và `Accounts.xml`. `Vouchers.xml` đã tích hợp vào checkout online, đọc tương thích các mã cũ; xem [Mã giảm giá và quyền lợi](PROMOTIONS.md) để cấu hình đúng phạm vi trước khi công khai.
 
 ### Vai trò của XSD, XPath và XSLT
 
@@ -383,6 +383,7 @@ Các đường dẫn dưới đây tính từ địa chỉ ứng dụng đang ch
 | `/StockUnits` | Admin: quản lý IMEI/serial |
 | `/Customers`, `/Customers/Details/{id}` | Admin: danh sách / hồ sơ khách |
 | `/QuangCao` | Admin: quản lý banner |
+| `/TinTuc/Manage` | Admin: quản lý tin tức công nghệ (CRUD + kiểm tra XSD) |
 | `/AdminData` | Admin: trạng thái tệp XML, kiểm tra XSD và tải dữ liệu được phép |
 | `/DienThoai/XsltView` | Admin: danh mục kết xuất bằng XSLT |
 | `/DienThoai/ValidateXsd`, `/HoaDon/ValidateXsd` | Admin: kiểm tra XML với XSD |
@@ -405,7 +406,7 @@ Sau khi publish, bảo đảm thư mục triển khai có:
 - Thư mục `XSLT/` với đủ hai stylesheet.
 - `wwwroot/`, bao gồm các ảnh cục bộ được dữ liệu tham chiếu.
 
-Project hiện chưa khai báo quy tắc publish riêng cho `Data/` và `XSLT/`. Cần kiểm tra đầu ra và sao chép các tệp cần thiết nếu chưa có; không ghi đè dữ liệu vận hành bằng dữ liệu trong bản mã nguồn khi cập nhật ứng dụng.
+Project đã khai báo tự động sao chép các tệp `Data/*.xsd`, dữ liệu danh mục/nội dung công khai và `XSLT/**` khi build / publish; không ghi đè dữ liệu vận hành phát sinh (`Accounts.xml`, `BuyerOrders.xml`, `SupportChats.xml`, `StockUnits.xml`) khi cập nhật ứng dụng.
 
 Chạy từ thư mục triển khai để đường dẫn dữ liệu tương đối được giải quyết đúng:
 
@@ -455,7 +456,7 @@ Nếu dùng reverse proxy, cho phép kết nối streaming và tắt buffering c
 - Quét mã phục vụ máy quét dạng bàn phím và nhập thủ công; chưa có luồng quét bằng camera.
 - Tồn cũ chưa đăng ký IMEI vẫn là tồn theo số lượng. Không tự sinh mã máy hoặc suy đoán mã của giao dịch cũ; đơn online có thể chứa máy chưa có mã theo dõi.
 - Chưa có quy trình hoàn hàng / hoàn tiền sau khi đã giao hoặc xuất hóa đơn; các bước này cần bổ sung nghiệp vụ riêng.
-- Tin tức hiện có trang đọc / tìm kiếm; chưa có màn hình quản trị bài viết.
+- Tin tức đã có trang đọc / tìm kiếm cho khách và màn hình quản trị CRUD tại `/TinTuc/Manage` cho Admin.
 - Chưa có hệ quản trị SQL hoặc hạ tầng nhiều instance.
 
 ### Tình trạng kiểm tra

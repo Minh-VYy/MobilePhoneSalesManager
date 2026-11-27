@@ -10,9 +10,13 @@ namespace QuanLyBanDienThoai.Services
     {
         private readonly string _contentRootPath;
 
-        public XsltTransformService(IWebHostEnvironment env)
+        public XsltTransformService(IWebHostEnvironment env) : this(env.ContentRootPath)
         {
-            _contentRootPath = env.ContentRootPath;
+        }
+
+        public XsltTransformService(string contentRootPath)
+        {
+            _contentRootPath = contentRootPath;
         }
 
         public string TransformXmlToHtml(string xmlRelativePath, string xsltRelativePath)
@@ -56,7 +60,8 @@ namespace QuanLyBanDienThoai.Services
             try
             {
                 XDocument doc = XDocument.Load(xmlPath);
-                XElement? elem = doc.XPathSelectElement($"//HoaDon[MaHD='{maHd}']");
+                XElement? elem = doc.Root?.Elements("HoaDon")
+                    .FirstOrDefault(x => string.Equals((string?)x.Element("MaHD"), maHd, StringComparison.OrdinalIgnoreCase));
 
                 if (elem == null)
                 {

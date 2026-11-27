@@ -47,7 +47,7 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public IActionResult Privacy() => View();
+    public IActionResult Privacy() => RedirectToAction(nameof(Policies));
     public IActionResult Policies() => View();
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
