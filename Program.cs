@@ -1,4 +1,4 @@
-﻿using QuanLyBanDienThoai.Services;
+using QuanLyBanDienThoai.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
@@ -53,6 +53,7 @@ builder.Services.AddTransient<CustomerOrderService>();
 
 // Register XML & XSLT Services
 builder.Services.AddSingleton<XmlValidationService>();
+builder.Services.AddSingleton<XmlSqlConverterService>();
 builder.Services.AddTransient<DienThoaiXmlService>();
 builder.Services.AddTransient<HoaDonXmlService>();
 builder.Services.AddTransient<XsltTransformService>();

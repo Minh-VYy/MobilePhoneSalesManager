@@ -4,6 +4,25 @@
     const mobile = matchMedia('(max-width:900px)');
     const backdrop = document.querySelector('.admin-sidebar-backdrop');
     const STORAGE_KEY = 'adminSidebarCollapsed';
+    const SCROLL_KEY = 'adminSidebarScrollTop';
+    const nav = sidebar?.querySelector('.admin-sidebar-nav');
+
+    /* ── Preserve sidebar scroll position across Admin navigations ── */
+    if (nav) {
+        const saveScroll = () => { try { sessionStorage.setItem(SCROLL_KEY, String(nav.scrollTop)); } catch (_) {} };
+        try {
+            const savedScroll = sessionStorage.getItem(SCROLL_KEY);
+            if (savedScroll !== null) {
+                nav.scrollTop = Number(savedScroll) || 0;
+            } else {
+                nav.querySelector('.admin-nav-item.active')?.scrollIntoView({ block: 'nearest' });
+            }
+        } catch (_) {}
+        nav.addEventListener('scroll', saveScroll, { passive: true });
+        nav.querySelectorAll('a.admin-nav-item').forEach(link => {
+            link.addEventListener('click', saveScroll);
+        });
+    }
 
     /* ── Desktop collapse ── */
     function setDesktopCollapsed(collapsed) {

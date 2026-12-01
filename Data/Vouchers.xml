@@ -1,12 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Vouchers>
   <Voucher code="VIPAPPLE500">
-    <Title>Giảm giá mua iPhone cao cấp</Title>
+    <Title>Giảm 500.000₫ cho dòng iPhone cao cấp</Title>
     <DiscountType>FixedAmount</DiscountType>
     <DiscountValue>500000</DiscountValue>
     <MinOrderAmount>15000000</MinOrderAmount>
     <ExpiryDate>2026-12-31</ExpiryDate>
     <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>100</UsageLimit>
+    <PerAccountLimit>2</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Ưu đãi dành riêng cho khách hàng mua sắm trực tuyến đơn từ 15 triệu đồng.</Description>
+    <Benefits>Miễn phí dán cường lực cao cấp;Hỗ trợ cài đặt &amp; chuyển dữ liệu miễn phí</Benefits>
+  </Voucher>
+  <Voucher code="PHONESTORE300">
+    <Title>Giảm ngay 300.000₫ toàn cửa hàng</Title>
+    <DiscountType>FixedAmount</DiscountType>
+    <DiscountValue>300000</DiscountValue>
+    <MinOrderAmount>8000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>200</UsageLimit>
+    <PerAccountLimit>2</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Áp dụng cho toàn bộ điện thoại mới &amp; đã qua sử dụng từ 8 triệu đồng.</Description>
+    <Benefits>Áp dụng cho tất cả thương hiệu;Kiểm tra máy trước khi thanh toán</Benefits>
+  </Voucher>
+  <Voucher code="FLAGSHIP10">
+    <Title>Giảm 10% tối đa 1.500.000₫ cho Flagship</Title>
+    <DiscountType>Percentage</DiscountType>
+    <DiscountValue>10</DiscountValue>
+    <MinOrderAmount>20000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <MaxDiscount>1500000</MaxDiscount>
+    <UsageLimit>50</UsageLimit>
+    <PerAccountLimit>1</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Ưu đãi đặc quyền cho đơn hàng flagship từ 20 triệu đồng trở lên.</Description>
+    <Benefits>Giảm trực tiếp vào tổng đơn;Ưu tiên giao hàng nhanh nội thành</Benefits>
+  </Voucher>
+  <Voucher code="LIKENEW500">
+    <Title>Trợ giá 500.000₫ khi chọn máy Likenew 99%</Title>
+    <DiscountType>FixedAmount</DiscountType>
+    <DiscountValue>500000</DiscountValue>
+    <MinOrderAmount>12000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>80</UsageLimit>
+    <PerAccountLimit>2</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Tiết kiệm thêm khi mua iPhone / Galaxy Likenew 99% nguyên bản.</Description>
+    <Benefits>Bảo hành 1 đổi 1 theo chính sách;Tặng cáp sạc nhanh Type-C</Benefits>
+  </Voucher>
+  <Voucher code="NEWMEMBER200">
+    <Title>Chào thành viên mới — Giảm 200.000₫</Title>
+    <DiscountType>FixedAmount</DiscountType>
+    <DiscountValue>200000</DiscountValue>
+    <MinOrderAmount>4000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>300</UsageLimit>
+    <PerAccountLimit>1</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Mã ưu đãi dành cho đơn hàng đầu tiên từ 4 triệu đồng.</Description>
+    <Benefits>Dễ áp dụng cho cả điện thoại &amp; phụ kiện Apple</Benefits>
   </Voucher>
   <Voucher code="TRIAN200">
     <Title>Tri ân khách hàng thân thiết</Title>

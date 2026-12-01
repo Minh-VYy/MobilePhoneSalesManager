@@ -215,6 +215,40 @@ namespace QuanLyBanDienThoai.Services
             }
         }
 
+        public (bool Success, int NewStock, string Message) Restock(string maSp, int quantityToAdd)
+        {
+            if (quantityToAdd < 1 || quantityToAdd > 1000)
+                return (false, 0, "Số lượng nhập thêm phải từ 1 đến 1.000 máy.");
+
+            lock (PrivateXmlStore.Gate)
+            {
+                if (!File.Exists(_xmlPath)) return (false, 0, "Không tìm thấy tệp dữ liệu sản phẩm.");
+
+                XDocument doc = XDocument.Load(_xmlPath);
+                XElement? elem = doc.Root?.Elements("DienThoai")
+                    .FirstOrDefault(x => string.Equals((string?)x.Element("MaSP"), maSp, StringComparison.OrdinalIgnoreCase));
+                if (elem == null) return (false, 0, $"Không tìm thấy sản phẩm mã {maSp}.");
+
+                var stockElem = elem.Element("SoLuongTon");
+                int currentStock = int.TryParse(stockElem?.Value, out int s) ? s : 0;
+                int newStock = currentStock + quantityToAdd;
+                elem.SetElementValue("SoLuongTon", newStock);
+                PrivateXmlStore.Save(doc, _xmlPath);
+
+                var catalogPath = Path.Combine(Path.GetDirectoryName(_xmlPath)!, "MobileStoreDatabase.xml");
+                if (File.Exists(catalogPath))
+                {
+                    var catDoc = XDocument.Load(catalogPath);
+                    var prod = catDoc.Descendants("Product")
+                        .FirstOrDefault(x => string.Equals((string?)x.Attribute("id"), maSp, StringComparison.OrdinalIgnoreCase));
+                    prod?.Element("PricingAndStock")?.SetElementValue("StockQuantity", newStock);
+                    if (prod != null) PrivateXmlStore.Save(catDoc, catalogPath);
+                }
+
+                return (true, newStock, $"Đã nhập thêm {quantityToAdd} máy cho {maSp} (tồn hiện tại: {newStock} máy).");
+            }
+        }
+
         private DienThoaiModel MapFromXElement(XElement el)
         {
             var thongSo = el.Element("ThongSoKyThuat");

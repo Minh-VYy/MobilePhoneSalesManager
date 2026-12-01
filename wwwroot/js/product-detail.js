@@ -65,16 +65,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateOptionAvailability() {
         if (!selection) return;
-        const keys = ['condition', 'storage', 'color', 'warranty'];
         detail.querySelectorAll('[data-select-variant]').forEach(button => {
             const kind = button.dataset.variantKind;
-            const nextSelection = { ...selection, [kind]: button.dataset.variantValue };
-            const exact = variants.filter(product => keys.every(key => String(dimension(product, key)) === String(nextSelection[key])));
-            const available = exact.length
-                ? exact.some(product => Number(product.stock) > 0)
-                : variants.some(product => String(dimension(product, kind)) === button.dataset.variantValue && Number(product.stock) > 0);
+            const value = button.dataset.variantValue;
+            let matching = [];
+
+            // Strict hierarchy: Condition -> Storage -> Color -> Warranty
+            if (kind === 'condition') {
+                matching = variants.filter(p => String(dimension(p, 'condition')) === String(value));
+            } else if (kind === 'storage') {
+                matching = variants.filter(p =>
+                    String(dimension(p, 'condition')) === String(selection.condition) &&
+                    String(dimension(p, 'storage')) === String(value));
+            } else if (kind === 'color') {
+                matching = variants.filter(p =>
+                    String(dimension(p, 'condition')) === String(selection.condition) &&
+                    String(dimension(p, 'storage')) === String(selection.storage) &&
+                    String(dimension(p, 'color')) === String(value));
+            } else if (kind === 'warranty') {
+                matching = variants.filter(p =>
+                    String(dimension(p, 'condition')) === String(selection.condition) &&
+                    String(dimension(p, 'storage')) === String(selection.storage) &&
+                    String(dimension(p, 'color')) === String(selection.color) &&
+                    String(dimension(p, 'warranty')) === String(value));
+            }
+
+            const totalStock = matching.reduce((sum, p) => sum + Math.max(0, Number(p.stock) || 0), 0);
+            const existsForScope = matching.length > 0;
+            const available = existsForScope && totalStock > 0;
+            const isSelected = String(selection[kind]) === String(value);
+
             button.disabled = !available;
             button.setAttribute('aria-disabled', String(!available));
+            button.classList.toggle('is-out-of-stock', existsForScope && totalStock <= 0);
+            button.classList.toggle('is-unavailable-option', !existsForScope);
+            if (!available && !isSelected) {
+                button.title = existsForScope ? 'Tạm hết hàng' : 'Không có cho phiên bản đang chọn';
+            } else if (kind === 'color') {
+                button.title = available ? `${value} (Còn ${totalStock} máy)` : `${value} (Hết hàng)`;
+            }
         });
     }
 
@@ -110,6 +139,13 @@ document.addEventListener('DOMContentLoaded', function () {
         setText('[data-variant-long-condition]', product.conditionDescription);
         setText('[data-variant-product-code]', product.productId);
         setText('[data-variant-caption-id]', product.productId);
+        const barcodeHost = detail.querySelector('[data-variant-barcode]');
+        if (barcodeHost && window.PhoneStoreBarcode) {
+            barcodeHost.dataset.barcode = product.productId;
+            barcodeHost.dataset.barcodePreview = product.productId;
+            barcodeHost.dataset.barcodeTitle = product.productName || product.modelSeries;
+            window.PhoneStoreBarcode.renderAll(barcodeHost.parentElement || detail);
+        }
         setText('[data-variant-sku]', product.sku);
         setText('[data-variant-color]', product.color);
         setText('[data-current-color]', product.color);
@@ -144,16 +180,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const stock = detail.querySelector('[data-variant-stock]');
         if (stock) {
-            const available = Number(product.stock) > 0;
-            stock.classList.toggle('is-available', available);
+            const qty = Math.max(0, Number(product.stock) || 0);
+            const available = qty > 0;
+            const lowStock = available && qty < 5;
+            stock.classList.toggle('is-available', available && !lowStock);
+            stock.classList.toggle('is-low', lowStock);
             stock.classList.toggle('is-unavailable', !available);
             stock.classList.remove('is-configuration-unavailable');
             const icon = document.createElement('i');
-            icon.className = 'fa-solid ' + (available ? 'fa-circle-check' : 'fa-circle-xmark');
+            icon.className = 'fa-solid ' + (!available ? 'fa-circle-xmark' : lowStock ? 'fa-triangle-exclamation' : 'fa-circle-check');
             icon.setAttribute('aria-hidden', 'true');
-            stock.replaceChildren(icon, document.createTextNode(available
-                ? ' Còn ' + product.stock + ' máy trong kho'
-                : ' Tạm hết hàng'));
+            const label = !available
+                ? ' Tạm hết hàng'
+                : lowStock
+                    ? ` Sắp hết hàng · Còn ${qty} máy trong kho`
+                    : ` Còn ${qty} máy trong kho`;
+            stock.replaceChildren(icon, document.createTextNode(label));
         }
 
         const specs = {
@@ -204,98 +246,77 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function selectVariant(button) {
-        if (!activeProduct || !selection) return;
+        if (!activeProduct || !selection || button.disabled) return;
 
         const kind = button.dataset.variantKind;
         const value = button.dataset.variantValue;
-        const nextSelection = { ...selection, [kind]: value };
         const keys = ['condition', 'storage', 'color', 'warranty'];
-        const match = variants.find(product => keys.every(key => String(dimension(product, key)) === String(nextSelection[key])));
-        if (match) {
-            syncVariant(match);
+        const nextSelection = { ...selection, [kind]: value };
+
+        // 1. Exact 4-dimension match (in-stock preferred)
+        const exactMatch = variants.find(p =>
+            keys.every(k => String(dimension(p, k)) === String(nextSelection[k])) && Number(p.stock) > 0);
+        if (exactMatch) {
+            syncVariant(exactMatch);
             return;
         }
 
-        // Smart fallback: pick the closest real variant matching the clicked option (auto-adjusting warranty/storage/color)
-        const candidates = variants.filter(product => String(dimension(product, kind)) === String(value));
-        if (candidates.length > 0) {
-            const best = candidates
-                .map(product => {
-                    let score = Number(product.stock) > 0 ? 10 : 0;
+        // 2. Hierarchical cascade: never jump parent levels!
+        //    condition -> keep storage/color if possible
+        //    storage   -> lock condition, keep color if possible
+        //    color     -> lock condition + storage
+        //    warranty  -> lock condition + storage + color
+        let scoped = [];
+        if (kind === 'condition') {
+            scoped = variants.filter(p => String(dimension(p, 'condition')) === String(value) && Number(p.stock) > 0);
+        } else if (kind === 'storage') {
+            scoped = variants.filter(p =>
+                String(dimension(p, 'condition')) === String(selection.condition) &&
+                String(dimension(p, 'storage')) === String(value) &&
+                Number(p.stock) > 0);
+        } else if (kind === 'color') {
+            scoped = variants.filter(p =>
+                String(dimension(p, 'condition')) === String(selection.condition) &&
+                String(dimension(p, 'storage')) === String(selection.storage) &&
+                String(dimension(p, 'color')) === String(value) &&
+                Number(p.stock) > 0);
+        } else if (kind === 'warranty') {
+            scoped = variants.filter(p =>
+                String(dimension(p, 'condition')) === String(selection.condition) &&
+                String(dimension(p, 'storage')) === String(selection.storage) &&
+                String(dimension(p, 'color')) === String(selection.color) &&
+                String(dimension(p, 'warranty')) === String(value) &&
+                Number(p.stock) > 0);
+        }
+
+        if (scoped.length > 0) {
+            const best = scoped
+                .map(p => {
+                    let score = 0;
                     for (const k of keys) {
-                        if (k !== kind && String(dimension(product, k)) === String(selection[k])) {
+                        if (k !== kind && String(dimension(p, k)) === String(selection[k])) {
                             score += (k === 'warranty' ? 1 : 2);
                         }
                     }
-                    return { product, score };
+                    return { product: p, score };
                 })
                 .sort((a, b) => b.score - a.score || Number(a.product.price) - Number(b.product.price))[0].product;
             syncVariant(best);
             return;
         }
-
-        selection = nextSelection;
-        detail.dataset.pendingSelection = 'true';
-        updateReviewEligibility(activeProduct.productId, false);
-        updatePromotions(activeProduct.productId, false);
-        markSelectedOptions();
-        updateOptionAvailability();
-        setText('[data-current-condition]', selectedLabel('condition'));
-        setText('[data-current-storage]', selectedLabel('storage'));
-        setText('[data-current-color]', selectedLabel('color'));
-        setText('[data-variant-color]', selectedLabel('color'));
-        setText('[data-variant-warranty-label]', selectedLabel('warranty'));
-        setText('[data-variant-price]', '—');
-        detail.querySelector('[data-variant-price]')?.classList.add('is-variant-unavailable');
-        setText('[data-variant-product-code]', '—');
-        setText('[data-variant-caption-id]', '—');
-        setText('[data-variant-sku]', '—');
-        setText('[data-variant-description]', 'Tổ hợp này chưa có trong danh mục sản phẩm.');
-        setText('[data-variant-full-name]', [activeProduct.modelSeries, selectedLabel('condition'), selectedLabel('storage'), selectedLabel('color')].filter(Boolean).join(' · '));
-        setText('[data-variant-long-description]', 'Tổ hợp này chưa có trong danh mục sản phẩm.');
-        setText('[data-variant-condition-description]', 'Hãy chọn tổ hợp có sẵn để xem giá và thông tin chi tiết.');
-        setText('[data-variant-long-condition]', 'Tổ hợp này chưa có trong danh mục sản phẩm.');
-        setText('[data-variant-spec="storage"]', selectedLabel('storage'));
-        setText('[data-variant-spec="condition"]', selectedLabel('condition'));
-        setText('[data-variant-spec="warranty"]', selectedLabel('warranty'));
-
-        const original = detail.querySelector('[data-variant-original]');
-        const savings = detail.querySelector('[data-variant-savings]');
-        if (original) original.style.display = 'none';
-        if (savings) savings.style.display = 'none';
-        const stock = detail.querySelector('[data-variant-stock]');
-        if (stock) {
-            stock.classList.remove('is-available');
-            stock.classList.add('is-unavailable', 'is-configuration-unavailable');
-            const icon = document.createElement('i');
-            icon.className = 'fa-solid fa-circle-info';
-            icon.setAttribute('aria-hidden', 'true');
-            stock.replaceChildren(icon, document.createTextNode(' Chưa có tổ hợp này. Hãy đổi lựa chọn.'));
-        }
-        const image = detail.querySelector('[data-variant-image]');
-        const fallback = detail.querySelector('.phone-gallery__fallback');
-        if (image) image.style.display = 'none';
-        if (fallback) {
-            fallback.hidden = false;
-            const message = fallback.querySelector('span');
-            if (message) message.textContent = 'Chọn tổ hợp có sẵn để xem hình ảnh.';
-        }
-        const messageLink = detail.querySelector('[data-variant-message]');
-        if (messageLink) {
-            const message = `Tôi muốn tư vấn ${activeProduct.modelSeries}: ${selectedLabel('condition')}, ${selectedLabel('storage')}, ${selectedLabel('color')}, bảo hành ${selectedLabel('warranty')}.`;
-            messageLink.href = activeProduct.supportUrl;
-            messageLink.dataset.supportProduct = activeProduct.productId;
-            messageLink.dataset.supportMessage = message;
-        }
-        detail.querySelectorAll('[data-add-cart], [data-buy-now]').forEach(action => { action.disabled = true; });
     }
 
     document.addEventListener('click', event => {
         const option = event.target.closest('[data-select-variant]');
-        if (!option) return;
+        if (!option || option.disabled) return;
         event.preventDefault();
         selectVariant(option);
     });
+
+    // Apply initial hierarchical availability & stock state immediately on page load
+    if (activeProduct) {
+        syncVariant(activeProduct);
+    }
 
     document.querySelectorAll('[data-add-cart], [data-buy-now]').forEach(button => {
         button.addEventListener('click', function () {

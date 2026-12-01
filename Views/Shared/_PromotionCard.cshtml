@@ -19,5 +19,6 @@
         <details class="promotion-scope"><summary>Xem phiên bản áp dụng</summary><ul>@foreach (var id in Model.ProductIds) { <li><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@id">@(products.GetValueOrDefault(id)?.TenSP ?? id)</a><small>@id</small></li> }</ul></details>
     }
     @if (Model.BenefitLines.Any()) { <ul class="promotion-benefits">@foreach (var benefit in Model.BenefitLines) { <li><i class="fa-solid fa-check" aria-hidden="true"></i>@benefit</li> }</ul> }
+    <div class="barcode-card-strip" data-barcode="@Model.Code" data-barcode-height="38" data-barcode-preview="@Model.Code" data-barcode-title="Voucher @Model.Code · @Model.Title" title="Bấm để phóng to hoặc tải mã vạch"></div>
     <a asp-controller="DienThoai" asp-action="Cart" asp-route-voucher="@Model.Code" class="store-action promotion-use">Dùng mã tại giỏ hàng <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </article>

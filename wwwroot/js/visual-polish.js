@@ -3,15 +3,15 @@
     const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
     if (!reducedMotion && finePointer) {
-        // 1. 60fps pointer-tracking spotlight glow on storefront cards
-        const cardSelector = '.ps-perk-item, .product-card, .flash-card, .news-card, .promo-card, .p-card';
+        // 1. 60fps iOS 26 Liquid Glass specular light refraction following pointer
+        const glassSelector = '.ps-perk-item, .cat-product-card, .product-card, .flash-card, .news-card, .promo-card, .p-card, .phone-gallery, .phone-buy-panel, .phone-related-card';
         let activeCard = null;
         let rafId = 0;
         let lastX = 0;
         let lastY = 0;
 
         document.addEventListener('pointermove', (event) => {
-            const card = event.target instanceof Element ? event.target.closest(cardSelector) : null;
+            const card = event.target instanceof Element ? event.target.closest(glassSelector) : null;
             if (!card) return;
             activeCard = card;
             lastX = event.clientX;
@@ -26,7 +26,7 @@
             });
         }, { passive: true });
 
-        // 2. Subtle 3D tilt on Hero flagship stage
+        // 2. Subtle 3D optical tilt on Hero flagship stage
         const heroStage = document.querySelector('.ps-hero__stage');
         const phoneWrap = heroStage?.querySelector('.ps-phone-wrap');
         if (heroStage && phoneWrap) {
@@ -38,7 +38,7 @@
                     const rect = heroStage.getBoundingClientRect();
                     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
                     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-                    phoneWrap.style.transform = `perspective(900px) rotateY(${(nx * 3.5).toFixed(2)}deg) rotateX(${(-ny * 3.5).toFixed(2)}deg)`;
+                    phoneWrap.style.transform = `perspective(950px) rotateY(${(nx * 3.8).toFixed(2)}deg) rotateX(${(-ny * 3.8).toFixed(2)}deg)`;
                 });
             }, { passive: true });
 
@@ -49,7 +49,7 @@
     }
 
     // 3. Spring bounce animation whenever cart count badge updates
-    const badges = document.querySelectorAll('[data-cart-count], .cart-badge, #cartBadge');
+    const badges = document.querySelectorAll('[data-cart-badge], [data-cart-count], .ps-cart-badge, .cart-badge');
     if (badges.length && 'MutationObserver' in window) {
         badges.forEach((badge) => {
             const observer = new MutationObserver(() => {

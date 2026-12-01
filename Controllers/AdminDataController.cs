@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QuanLyBanDienThoai.Models;
@@ -6,7 +7,12 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService invoices, XmlValidationService validation, PrivateXmlStore store) : Controller
+public class AdminDataController(
+    DienThoaiXmlService phones,
+    HoaDonXmlService invoices,
+    XmlValidationService validation,
+    PrivateXmlStore store,
+    XmlSqlConverterService sqlConverter) : Controller
 {
     public IActionResult Index()
     {
@@ -24,6 +30,7 @@ public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService in
             });
         }
     }
+
     public IActionResult Download(string id)
     {
         var files = Resolve(id);
@@ -36,12 +43,84 @@ public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService in
             return File(System.IO.File.ReadAllBytes(path), "application/xml", Path.GetFileName(path));
         }
     }
+
     public IActionResult Validation(string id)
     {
         var files = Resolve(id);
         if (files == null) return NotFound();
         lock (PrivateXmlStore.Gate) return View(validation.ValidateXml(files.Value.Xml, files.Value.Schema));
     }
+
+    [HttpGet]
+    public IActionResult SqlConverter(string dataset = "products")
+    {
+        var exportResult = sqlConverter.ExportXmlToSql(dataset);
+        ViewBag.Dataset = exportResult.DatasetKey;
+        ViewBag.ExportResult = exportResult;
+        return View();
+    }
+
+    [HttpGet]
+    public IActionResult DownloadSql(string dataset = "products")
+    {
+        var exportResult = sqlConverter.ExportXmlToSql(dataset);
+        if (!exportResult.Success)
+        {
+            TempData["ErrorMessage"] = exportResult.Message;
+            return RedirectToAction(nameof(SqlConverter), new { dataset });
+        }
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(exportResult.SqlScript)).ToArray();
+        return File(bytes, "application/sql; charset=utf-8", $"{exportResult.DatasetKey}_SqlServer.sql");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ImportSqlToXml(string dataset, string? sqlContent, IFormFile? sqlFile, bool applyToSystem = false)
+    {
+        if (sqlFile != null && sqlFile.Length > 0)
+        {
+            using var reader = new StreamReader(sqlFile.OpenReadStream(), Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+            sqlContent = await reader.ReadToEndAsync();
+        }
+
+        var exportResult = sqlConverter.ExportXmlToSql(dataset);
+        var importResult = sqlConverter.ConvertSqlToXml(dataset, sqlContent ?? "");
+
+        if (applyToSystem)
+        {
+            if (importResult.Success)
+            {
+                var (applied, applyMsg) = sqlConverter.ApplyXmlToDataset(dataset, importResult.XmlContent);
+                if (applied)
+                {
+                    TempData["SuccessMessage"] = applyMsg;
+                    exportResult = sqlConverter.ExportXmlToSql(dataset);
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = applyMsg;
+                }
+            }
+            else
+            {
+                TempData["ErrorMessage"] = importResult.Message;
+            }
+        }
+
+        ViewBag.Dataset = exportResult.DatasetKey;
+        ViewBag.ExportResult = exportResult;
+        ViewBag.ImportResult = importResult;
+        ViewBag.SqlInput = sqlContent ?? "";
+        return View("SqlConverter");
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult DownloadConvertedXml(string dataset, string xmlContent)
+    {
+        if (string.IsNullOrWhiteSpace(xmlContent)) return RedirectToAction(nameof(SqlConverter), new { dataset });
+        var bytes = Encoding.UTF8.GetBytes(xmlContent);
+        return File(bytes, "application/xml; charset=utf-8", $"{dataset}_converted.xml");
+    }
+
     private (string Xml, string Schema)? Resolve(string id) => id switch
     {
         "products" => (phones.GetXmlPath(), phones.GetXsdPath()),
@@ -53,6 +132,7 @@ public class AdminDataController(DienThoaiXmlService phones, HoaDonXmlService in
         "news" => (store.PathFor("TinTuc.xml"), store.PathFor("TinTuc.xsd")),
         _ => null
     };
+
     private DataFileStatus Inspect(string key, string name, string path, string schema, string element)
     {
         var file = new FileInfo(path);

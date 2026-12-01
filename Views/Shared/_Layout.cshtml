@@ -1,10 +1,15 @@
 @inject QuanLyBanDienThoai.Services.CustomerOrderService AdminOrders
 @inject QuanLyBanDienThoai.Services.SupportChatService AdminChat
+@inject QuanLyBanDienThoai.Services.DienThoaiXmlService AdminPhones
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
     var pending = AdminOrders.GetAll().Count(x => x.Status == "Pending");
     var unread = AdminChat.Conversations().Sum(x => x.Unread);
+    var allAdminPhones = AdminPhones.GetAll();
+    var outOfStock = allAdminPhones.Count(x => x.SoLuongTon <= 0);
+    var lowStock = allAdminPhones.Count(x => x.SoLuongTon > 0 && x.SoLuongTon < 5);
+    var stockAlerts = outOfStock + lowStock;
     var displayName = User.FindFirst("DisplayName")?.Value ?? User.Identity?.Name ?? "Quản trị viên";
     var avatar = string.IsNullOrWhiteSpace(displayName) ? "P" : displayName.Trim()[..1].ToUpperInvariant();
     var links = new[] {
@@ -12,7 +17,7 @@
         new { Group = "Điều hành", Controller = "Orders", Action = "Manage", Text = "Đơn hàng trực tuyến", Icon = "fa-bag-shopping", Badge = pending },
         new { Group = "Điều hành", Controller = "Support", Action = "Index", Text = "Tin nhắn hỗ trợ", Icon = "fa-comments", Badge = unread },
         new { Group = "Điều hành", Controller = "Customers", Action = "Index", Text = "Khách hàng", Icon = "fa-users", Badge = 0 },
-        new { Group = "Sản phẩm & bán hàng", Controller = "DienThoai", Action = "Manage", Text = "Sản phẩm & tồn kho", Icon = "fa-boxes-stacked", Badge = 0 },
+        new { Group = "Sản phẩm & bán hàng", Controller = "DienThoai", Action = "Manage", Text = "Sản phẩm & tồn kho", Icon = "fa-boxes-stacked", Badge = stockAlerts },
         new { Group = "Sản phẩm & bán hàng", Controller = "StockUnits", Action = "Index", Text = "Mã máy & IMEI", Icon = "fa-barcode", Badge = 0 },
         new { Group = "Sản phẩm & bán hàng", Controller = "DienThoai", Action = "Create", Text = "Thêm sản phẩm", Icon = "fa-plus", Badge = 0 },
         new { Group = "Sản phẩm & bán hàng", Controller = "HoaDon", Action = "Create", Text = "Bán hàng tại quầy", Icon = "fa-cash-register", Badge = 0 },
@@ -53,7 +58,7 @@
                 {
                     var active = controller == link.Controller && (action == link.Action
                         || (controller == "Orders" && link.Action == "Manage")
-                        || (controller is "Customers" or "Support" or "QuangCao" or "Vouchers" && link.Action == "Index")
+                        || (controller is "Customers" or "Support" or "QuangCao" or "Vouchers" or "AdminData" && link.Action == "Index")
                         || (controller == "DienThoai" && action is "Edit" or "VariantSettings" && link.Action == "Manage")
                         || (controller == "TinTuc" && action is "Manage" or "Create" or "Edit" && link.Action == "Manage")
                         || (controller == "HoaDon" && action == "Print" && link.Action == "Index"));
@@ -61,6 +66,7 @@
                 }
             }
         </nav>
+        <script>(function(){try{var n=document.querySelector('.admin-sidebar-nav'),s=sessionStorage.getItem('adminSidebarScrollTop');if(n&&s!==null)n.scrollTop=Number(s)||0;}catch(_){}})();</script>
         <div class="admin-sidebar-footer"><a asp-controller="Account" asp-action="Profile" class="admin-user-cell"><span class="admin-avatar">@avatar</span><span class="admin-user-meta"><b class="admin-user-name">@displayName</b><small class="admin-user-role">Quản trị viên</small></span></a><form asp-controller="Account" asp-action="Logout" method="post" class="nav-logout"><button type="submit" class="admin-icon-btn" aria-label="Đăng xuất"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button></form></div>
     </aside>
     <button class="admin-sidebar-backdrop" type="button" data-admin-close aria-label="Đóng điều hướng" hidden></button>
@@ -74,7 +80,7 @@
                     <button type="submit" class="admin-search-submit" aria-label="Tìm sản phẩm trong kho"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                 </form>
                 <a asp-controller="Home" asp-action="Index" class="admin-storefront-btn"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Xem cửa hàng</span></a>
-                <details class="admin-notifications"><summary class="admin-icon-btn" aria-label="Việc cần xử lý"><i class="fa-regular fa-bell" aria-hidden="true"></i>@if (pending + unread > 0) { <b class="admin-notification-count">@(pending + unread)</b> }</summary><div class="admin-notifications-panel"><h2>Việc cần xử lý</h2><a asp-controller="Orders" asp-action="Manage" asp-route-status="Pending"><span>Đơn chờ xác nhận</span><b>@pending</b></a><a asp-controller="Support" asp-action="Index"><span>Tin nhắn chưa đọc</span><b>@unread</b></a><a asp-controller="DienThoai" asp-action="Manage" asp-route-stock="LOW">Kiểm tra hàng sắp hết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></details>
+                <details class="admin-notifications"><summary class="admin-icon-btn" aria-label="Việc cần xử lý"><i class="fa-regular fa-bell" aria-hidden="true"></i>@if (pending + unread + stockAlerts > 0) { <b class="admin-notification-count">@(pending + unread + stockAlerts)</b> }</summary><div class="admin-notifications-panel"><h2>Việc cần xử lý</h2><a asp-controller="Orders" asp-action="Manage" asp-route-status="Pending"><span>Đơn chờ xác nhận</span><b>@pending</b></a><a asp-controller="Support" asp-action="Index"><span>Tin nhắn chưa đọc</span><b>@unread</b></a><a asp-controller="DienThoai" asp-action="Manage" asp-route-stock="OUT"><span>Sản phẩm đã hết hàng</span><b style="color:#EF4444">@outOfStock</b></a><a asp-controller="DienThoai" asp-action="Manage" asp-route-stock="LOW"><span>Sắp hết hàng (&lt; 5 máy)</span><b style="color:#F59E0B">@lowStock</b></a></div></details>
                 <button type="button" class="admin-icon-btn" id="theme-toggle" aria-label="Đổi giao diện sáng/tối"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
             </div>
         </header>
@@ -85,7 +91,7 @@
         </main>
     </div>
 </div>
-<script src="~/js/account.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script><script src="~/js/admin-workspace.js" asp-append-version="true"></script><script src="~/js/support-chat.js" asp-append-version="true"></script>
+<script src="~/js/account.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script><script src="~/js/admin-workspace.js" asp-append-version="true"></script><script src="~/js/support-chat.js" asp-append-version="true"></script><script src="~/js/camera-scanner.js" asp-append-version="true"></script><script src="~/js/barcode-generator.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

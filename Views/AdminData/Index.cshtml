@@ -18,7 +18,8 @@
         </section>
     }
 </div>
-<section class="admin-card"><header class="overview-section-heading"><div><h2>Công cụ dữ liệu</h2><p>Các màn hình hiện có để đối chiếu hoặc trình bày dữ liệu hệ thống.</p></div></header><div class="admin-function-grid">
+<section class="admin-card"><header class="overview-section-heading"><div><h2>Công cụ dữ liệu</h2><p>Các màn hình hiện có để đối chiếu, chuyển đổi hoặc trình bày dữ liệu hệ thống.</p></div></header><div class="admin-function-grid">
+    <a asp-action="SqlConverter" class="admin-function-link"><i class="fa-solid fa-right-left" aria-hidden="true"></i><span><b>Chuyển đổi XML ⇄ SQL Server</b><small>Xuất XML sang T-SQL (CREATE/INSERT/FOR XML) và chuyển ngược SQL thành XML chuẩn XSD.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     <a asp-controller="DienThoai" asp-action="XsltView" class="admin-function-link"><i class="fa-solid fa-table" aria-hidden="true"></i><span><b>Danh mục sản phẩm</b><small>Xem danh mục sản phẩm theo dạng bảng.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     <a asp-controller="DienThoai" asp-action="XmlApi" class="admin-function-link"><i class="fa-solid fa-code" aria-hidden="true"></i><span><b>Dữ liệu sản phẩm</b><small>Xem dữ liệu sản phẩm thô trong trình duyệt.</small></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div></section>

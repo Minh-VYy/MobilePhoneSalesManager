@@ -1132,7 +1132,7 @@
       <PricingAndStock>
         <OriginalPrice currency="VND">32990000</OriginalPrice>
         <SellingPrice currency="VND">28490000</SellingPrice>
-        <StockQuantity>8</StockQuantity>
+        <StockQuantity>13</StockQuantity>
         <SKU>AS-ROG8P-512-BLK-NEW</SKU>
         <IsFeatured>true</IsFeatured>
       </PricingAndStock>
@@ -1316,7 +1316,7 @@
       <PricingAndStock>
         <OriginalPrice currency="VND">37990000</OriginalPrice>
         <SellingPrice currency="VND">34990000</SellingPrice>
-        <StockQuantity>16</StockQuantity>
+        <StockQuantity>0</StockQuantity>
         <SKU>IPH-16PM-100-256-WHT</SKU>
         <IsFeatured>true</IsFeatured>
       </PricingAndStock>
@@ -1362,7 +1362,7 @@
       <PricingAndStock>
         <OriginalPrice currency="VND">49990000</OriginalPrice>
         <SellingPrice currency="VND">46990000</SellingPrice>
-        <StockQuantity>6</StockQuantity>
+        <StockQuantity>2</StockQuantity>
         <SKU>IPH-16PM-100-1TB-DES</SKU>
         <IsFeatured>false</IsFeatured>
       </PricingAndStock>

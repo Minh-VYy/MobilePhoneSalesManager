@@ -371,6 +371,17 @@ namespace QuanLyBanDienThoai.Controllers
             return View(items);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
+        public IActionResult Restock(string id, int quantity = 5)
+        {
+            var (success, _, message) = _dienThoaiService.Restock(id, quantity);
+            if (success) TempData["SuccessMessage"] = message;
+            else TempData["ErrorMessage"] = message;
+            return RedirectToAction(nameof(Manage));
+        }
+
         [HttpGet]
         [Authorize(Roles = "Admin")]
         public IActionResult Create()

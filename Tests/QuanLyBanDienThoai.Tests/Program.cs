@@ -131,6 +131,21 @@ Run("VoucherService: Normalize accepts valid codes and rejects invalid ones", ()
     Assert(threw, "Expected too-short voucher code to throw.");
 });
 
+// 6. XML <-> SQL Server T-SQL round-trip conversion tests (with XSD verification)
+var converter = new XmlSqlConverterService(dataDir, validator);
+foreach (var key in new[] { "products", "invoices", "news" })
+{
+    Run($"XML <-> SQL Round-Trip ({key}): Export T-SQL -> Reconstruct XML -> XSD Valid", () =>
+    {
+        var exported = converter.ExportXmlToSql(key);
+        Assert(exported.Success && exported.RecordCount > 0 && exported.SqlScript.Contains("INSERT INTO"), $"Export failed for {key}: {exported.Message}");
+
+        var imported = converter.ConvertSqlToXml(key, exported.SqlScript);
+        Assert(imported.Success && imported.Validation.IsValid, $"Reconstructed XML invalid for {key}: {imported.Message}");
+        Assert(imported.RecordCount == exported.RecordCount, $"Record count mismatch for {key}: exported {exported.RecordCount}, imported {imported.RecordCount}");
+    });
+}
+
 Console.WriteLine();
 Console.WriteLine($"Test Summary: {passed} passed, {failed} failed (Total: {passed + failed})");
 return failed == 0 ? 0 : 1;
