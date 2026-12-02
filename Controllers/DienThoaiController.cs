@@ -131,7 +131,12 @@ namespace QuanLyBanDienThoai.Controllers
                     .OfType<PhoneVariantOptionViewModel>()
                     .ToList(),
                 DanhGia = _phoneDetailService.GetReviews(phone.MaSP),
-                Promotions = _vouchers.PublicCards().Where(v => variants.Any(p => v.AppliesTo(p.ProductId))).ToList(),
+                Promotions = _vouchers.PublicCards()
+                    .Where(v => variants.Any(p => v.AppliesTo(p.ProductId)) && phone.GiaBan >= v.MinOrderAmount)
+                    .OrderByDescending(v => v.ProductIds.Count > 0)
+                    .ThenByDescending(v => v.DiscountValue)
+                    .Take(2)
+                    .ToList(),
                 ReviewableProductIds = User.IsInRole("User")
                     ? _orders.PurchasedProductIds(User.FindFirstValue(ClaimTypes.NameIdentifier)!)
                         .Where(productId => variants.Any(x => string.Equals(x.ProductId, productId, StringComparison.OrdinalIgnoreCase)))

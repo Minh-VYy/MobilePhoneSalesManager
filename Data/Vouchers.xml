@@ -1,90 +1,110 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Vouchers>
   <Voucher code="VIPAPPLE500">
-    <Title>Giảm 500.000₫ cho dòng iPhone cao cấp</Title>
+    <Title>Giảm 500.000₫ cho iPhone Pro / Pro Max mới</Title>
     <DiscountType>FixedAmount</DiscountType>
     <DiscountValue>500000</DiscountValue>
+    <MinOrderAmount>25000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>50</UsageLimit>
+    <PerAccountLimit>1</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Chỉ áp dụng cho iPhone mới nguyên seal từ 25 triệu đồng.</Description>
+    <Benefits>Miễn phí dán cường lực cao cấp;Chuyển dữ liệu miễn phí tại quầy</Benefits>
+    <ProductIds>
+      <Id>IPH-16PM-100-256-DES</Id>
+      <Id>IPH-16PM-100-512-NAT</Id>
+      <Id>IPH-16P-100-128-BLK</Id>
+      <Id>IPH-16P-100-256-WHT</Id>
+      <Id>IPH-16PLUS-100-128-BLU</Id>
+      <Id>IPH-15PM-100-256-NAT</Id>
+      <Id>IPH-16PM-100-256-BLK</Id>
+      <Id>IPH-16PM-100-256-WHT</Id>
+      <Id>IPH-16PM-100-1TB-DES</Id>
+      <Id>IPH-16P-100-256-DES</Id>
+      <Id>IPH-16P-100-512-NAT</Id>
+      <Id>IPH-15PM-100-512-NAT</Id>
+    </ProductIds>
+  </Voucher>
+  <Voucher code="ANDROID300">
+    <Title>Giảm 300.000₫ cho Flagship Android mới</Title>
+    <DiscountType>FixedAmount</DiscountType>
+    <DiscountValue>300000</DiscountValue>
+    <MinOrderAmount>18000000</MinOrderAmount>
+    <ExpiryDate>2026-12-31</ExpiryDate>
+    <Status>unused</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>50</UsageLimit>
+    <PerAccountLimit>1</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Chỉ áp dụng cho Samsung Galaxy S, Xiaomi Ultra, Pixel, OPPO cao cấp mới 100%.</Description>
+    <Benefits>Tặng gói cài đặt &amp; tối ưu máy;Ưu tiên giao hàng nội thành</Benefits>
+    <ProductIds>
+      <Id>SS-S24U-100-256-GRY</Id>
+      <Id>SS-S24P-100-256-BLK</Id>
+      <Id>MI-14U-100-512-BLK</Id>
+      <Id>MI-14-100-256-GRN</Id>
+      <Id>OP-FN3-100-512-GLD</Id>
+      <Id>OP-FX7U-100-256-BRN</Id>
+      <Id>GG-PX9PXL-100-256-BLK</Id>
+      <Id>AS-ROG8P-100-512-BLK</Id>
+      <Id>SS-S24U-100-256-BLK</Id>
+      <Id>SS-S24U-100-512-GLD</Id>
+      <Id>SS-S24U-100-512-PUR</Id>
+      <Id>MI-14U-100-512-WHT</Id>
+      <Id>GG-PX9PXL-100-512-POR</Id>
+    </ProductIds>
+  </Voucher>
+  <Voucher code="LIKENEW300">
+    <Title>Trợ giá 300.000₫ cho máy Likenew 99% &amp; Cũ tuyển chọn</Title>
+    <DiscountType>FixedAmount</DiscountType>
+    <DiscountValue>300000</DiscountValue>
     <MinOrderAmount>15000000</MinOrderAmount>
     <ExpiryDate>2026-12-31</ExpiryDate>
     <Status>unused</Status>
     <StartDate>2026-01-01</StartDate>
-    <UsageLimit>100</UsageLimit>
-    <PerAccountLimit>2</PerAccountLimit>
-    <Public>true</Public>
-    <Description>Ưu đãi dành riêng cho khách hàng mua sắm trực tuyến đơn từ 15 triệu đồng.</Description>
-    <Benefits>Miễn phí dán cường lực cao cấp;Hỗ trợ cài đặt &amp; chuyển dữ liệu miễn phí</Benefits>
-  </Voucher>
-  <Voucher code="PHONESTORE300">
-    <Title>Giảm ngay 300.000₫ toàn cửa hàng</Title>
-    <DiscountType>FixedAmount</DiscountType>
-    <DiscountValue>300000</DiscountValue>
-    <MinOrderAmount>8000000</MinOrderAmount>
-    <ExpiryDate>2026-12-31</ExpiryDate>
-    <Status>unused</Status>
-    <StartDate>2026-01-01</StartDate>
-    <UsageLimit>200</UsageLimit>
-    <PerAccountLimit>2</PerAccountLimit>
-    <Public>true</Public>
-    <Description>Áp dụng cho toàn bộ điện thoại mới &amp; đã qua sử dụng từ 8 triệu đồng.</Description>
-    <Benefits>Áp dụng cho tất cả thương hiệu;Kiểm tra máy trước khi thanh toán</Benefits>
-  </Voucher>
-  <Voucher code="FLAGSHIP10">
-    <Title>Giảm 10% tối đa 1.500.000₫ cho Flagship</Title>
-    <DiscountType>Percentage</DiscountType>
-    <DiscountValue>10</DiscountValue>
-    <MinOrderAmount>20000000</MinOrderAmount>
-    <ExpiryDate>2026-12-31</ExpiryDate>
-    <Status>unused</Status>
-    <StartDate>2026-01-01</StartDate>
-    <MaxDiscount>1500000</MaxDiscount>
-    <UsageLimit>50</UsageLimit>
+    <UsageLimit>40</UsageLimit>
     <PerAccountLimit>1</PerAccountLimit>
     <Public>true</Public>
-    <Description>Ưu đãi đặc quyền cho đơn hàng flagship từ 20 triệu đồng trở lên.</Description>
-    <Benefits>Giảm trực tiếp vào tổng đơn;Ưu tiên giao hàng nhanh nội thành</Benefits>
+    <Description>Chỉ áp dụng cho các phiên bản máy đã qua sử dụng (99% / 98% / 97% / 95%) từ 15 triệu.</Description>
+    <Benefits>Kiểm định 25 bước trước khi giao;Bảo hành 1 đổi 1 theo chính sách</Benefits>
+    <ProductIds>
+      <Id>IPH-15P-99-128-BLU</Id>
+      <Id>SS-S23U-99-256-GRN</Id>
+      <Id>IPH-16PM-99-256-DES</Id>
+      <Id>IPH-16PM-99-256-NAT</Id>
+      <Id>IPH-16PM-98-256-BLK</Id>
+      <Id>IPH-16P-99-128-BLK</Id>
+      <Id>IPH-16P-98-256-WHT</Id>
+      <Id>IPH-16-99-128-TEA</Id>
+      <Id>IPH-15PM-99-256-BLU</Id>
+      <Id>IPH-15PM-98-256-BLK</Id>
+      <Id>IPH-15PM-95-256-NAT</Id>
+      <Id>IPH-15-99-128-BLK</Id>
+      <Id>IPH-15-95-128-PNK</Id>
+      <Id>SS-S24U-99-256-GRY</Id>
+      <Id>SS-S24U-98-256-BLK</Id>
+      <Id>SS-S23U-99-256-BLK</Id>
+      <Id>SS-S23U-97-256-GRN</Id>
+      <Id>SS-S23U-95-256-BLK</Id>
+      <Id>MI-14U-99-512-BLK</Id>
+      <Id>GG-PX9PXL-99-256-BLK</Id>
+    </ProductIds>
   </Voucher>
-  <Voucher code="LIKENEW500">
-    <Title>Trợ giá 500.000₫ khi chọn máy Likenew 99%</Title>
+  <Voucher code="WELCOME150">
+    <Title>Ưu đãi đơn online — Giảm 150.000₫</Title>
     <DiscountType>FixedAmount</DiscountType>
-    <DiscountValue>500000</DiscountValue>
-    <MinOrderAmount>12000000</MinOrderAmount>
-    <ExpiryDate>2026-12-31</ExpiryDate>
-    <Status>unused</Status>
-    <StartDate>2026-01-01</StartDate>
-    <UsageLimit>80</UsageLimit>
-    <PerAccountLimit>2</PerAccountLimit>
-    <Public>true</Public>
-    <Description>Tiết kiệm thêm khi mua iPhone / Galaxy Likenew 99% nguyên bản.</Description>
-    <Benefits>Bảo hành 1 đổi 1 theo chính sách;Tặng cáp sạc nhanh Type-C</Benefits>
-  </Voucher>
-  <Voucher code="NEWMEMBER200">
-    <Title>Chào thành viên mới — Giảm 200.000₫</Title>
-    <DiscountType>FixedAmount</DiscountType>
-    <DiscountValue>200000</DiscountValue>
-    <MinOrderAmount>4000000</MinOrderAmount>
-    <ExpiryDate>2026-12-31</ExpiryDate>
-    <Status>unused</Status>
-    <StartDate>2026-01-01</StartDate>
-    <UsageLimit>300</UsageLimit>
-    <PerAccountLimit>1</PerAccountLimit>
-    <Public>true</Public>
-    <Description>Mã ưu đãi dành cho đơn hàng đầu tiên từ 4 triệu đồng.</Description>
-    <Benefits>Dễ áp dụng cho cả điện thoại &amp; phụ kiện Apple</Benefits>
-  </Voucher>
-  <Voucher code="TRIAN200">
-    <Title>Tri ân khách hàng thân thiết</Title>
-    <DiscountType>FixedAmount</DiscountType>
-    <DiscountValue>200000</DiscountValue>
+    <DiscountValue>150000</DiscountValue>
     <MinOrderAmount>5000000</MinOrderAmount>
-    <ExpiryDate>2026-10-30</ExpiryDate>
+    <ExpiryDate>2026-12-31</ExpiryDate>
     <Status>unused</Status>
-  </Voucher>
-  <Voucher code="SALE100K">
-    <Title>Mã giảm giá đơn hàng phụ kiện hoặc máy cũ</Title>
-    <DiscountType>FixedAmount</DiscountType>
-    <DiscountValue>100000</DiscountValue>
-    <MinOrderAmount>3000000</MinOrderAmount>
-    <ExpiryDate>2026-08-15</ExpiryDate>
-    <Status>used</Status>
+    <StartDate>2026-01-01</StartDate>
+    <UsageLimit>100</UsageLimit>
+    <PerAccountLimit>1</PerAccountLimit>
+    <Public>true</Public>
+    <Description>Áp dụng cho mọi đơn hàng điện thoại từ 5 triệu đồng (1 lượt / tài khoản).</Description>
+    <Benefits>Áp dụng toàn danh mục từ 5 triệu;Kiểm tra máy trước khi thanh toán</Benefits>
   </Voucher>
 </Vouchers>

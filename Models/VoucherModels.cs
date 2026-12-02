@@ -30,7 +30,7 @@ public sealed class VoucherDefinition : VoucherInput
     public bool Available => Enabled && StartDate <= Today && ExpiryDate >= Today && Remaining > 0;
     public string StatusLabel => !Enabled ? "Đã tắt" : StartDate > Today ? "Chưa bắt đầu" : ExpiryDate < Today ? "Đã kết thúc" : Remaining == 0 ? "Hết lượt" : "Đang áp dụng";
     public string DiscountLabel => DiscountType == "Percentage" ? $"Giảm {DiscountValue:0.##}%" : $"Giảm {DiscountValue.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))} ₫";
-    public IEnumerable<string> BenefitLines => (Benefits ?? "").Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    public IEnumerable<string> BenefitLines => (Benefits ?? "").Split(['\r', '\n', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     public bool AppliesTo(string productId) => ProductIds.Count == 0 || ProductIds.Contains(productId, StringComparer.OrdinalIgnoreCase);
 }
 

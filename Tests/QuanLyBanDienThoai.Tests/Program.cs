@@ -2,7 +2,9 @@ using System.Xml.Linq;
 using QuanLyBanDienThoai.Models;
 using QuanLyBanDienThoai.Services;
 
-var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+var dir = new DirectoryInfo(AppContext.BaseDirectory);
+while (dir != null && !File.Exists(Path.Combine(dir.FullName, "QuanLyBanDienThoai.csproj"))) dir = dir.Parent;
+var root = dir?.FullName ?? Directory.GetCurrentDirectory();
 var dataDir = Path.Combine(root, "Data");
 var validator = new XmlValidationService();
 var xslt = new XsltTransformService(root);
@@ -145,6 +147,47 @@ foreach (var key in new[] { "products", "invoices", "news" })
         Assert(imported.RecordCount == exported.RecordCount, $"Record count mismatch for {key}: exported {exported.RecordCount}, imported {imported.RecordCount}");
     });
 }
+
+// 7. Practical Business Logic Tests (Sale schedule, Voucher scoping, Anti-inflation)
+Run("Business Logic: Voucher StartDate / ExpiryDate UTC+7 scheduling works accurately", () =>
+{
+    var today = VoucherDefinition.Today;
+    var future = new VoucherDefinition { Enabled = true, StartDate = today.AddDays(3), ExpiryDate = today.AddDays(10), UsageLimit = 10 };
+    Assert(!future.Available && future.StatusLabel == "Chưa bắt đầu", $"Expected future voucher unavailable, got {future.StatusLabel}");
+
+    var expired = new VoucherDefinition { Enabled = true, StartDate = today.AddDays(-10), ExpiryDate = today.AddDays(-1), UsageLimit = 10 };
+    Assert(!expired.Available && expired.StatusLabel == "Đã kết thúc", $"Expected expired voucher unavailable, got {expired.StatusLabel}");
+
+    var soldOut = new VoucherDefinition { Enabled = true, StartDate = today.AddDays(-1), ExpiryDate = today.AddDays(5), UsageLimit = 5, UsedCount = 5 };
+    Assert(!soldOut.Available && soldOut.StatusLabel == "Hết lượt", $"Expected sold-out voucher unavailable, got {soldOut.StatusLabel}");
+
+    var active = new VoucherDefinition { Enabled = true, StartDate = today, ExpiryDate = today.AddDays(5), UsageLimit = 10, UsedCount = 2 };
+    Assert(active.Available && active.Remaining == 8 && active.StatusLabel == "Đang áp dụng", "Expected active voucher available.");
+});
+
+Run("Business Logic: Scoped Vouchers.xml enforces product category & Likenew eligibility", () =>
+{
+    var vDoc = XDocument.Load(Path.Combine(dataDir, "Vouchers.xml"));
+    var vipApple = vDoc.Root!.Elements("Voucher").First(x => (string?)x.Attribute("code") == "VIPAPPLE500");
+    var appleIds = vipApple.Element("ProductIds")!.Elements("Id").Select(x => x.Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    Assert(appleIds.Contains("IPH-16PM-100-256-DES"), "VIPAPPLE500 must apply to iPhone 16 Pro Max New.");
+    Assert(!appleIds.Contains("SS-S24U-100-256-GRY"), "VIPAPPLE500 must NOT apply to Samsung.");
+
+    var likenew = vDoc.Root!.Elements("Voucher").First(x => (string?)x.Attribute("code") == "LIKENEW300");
+    var likenewIds = likenew.Element("ProductIds")!.Elements("Id").Select(x => x.Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    Assert(likenewIds.Contains("IPH-16PM-99-256-DES"), "LIKENEW300 must apply to Likenew 99%.");
+    Assert(!likenewIds.Contains("IPH-16PM-100-256-DES"), "LIKENEW300 must NOT apply to New 100%.");
+
+    var benefits = new VoucherDefinition { Benefits = (string?)vipApple.Element("Benefits") }.BenefitLines.ToList();
+    Assert(benefits.Count >= 2, $"Expected multiple parsed benefit lines, got {benefits.Count}");
+});
+
+Run("Business Logic: Order status state-machine prevents invalid transitions", () =>
+{
+    Assert(BuyerOrder.NextStatuses("Pending").Contains("Confirmed") && BuyerOrder.NextStatuses("Pending").Contains("Cancelled"), "Pending transitions invalid.");
+    Assert(!BuyerOrder.NextStatuses("Delivered").Any(), "Delivered must be terminal.");
+    Assert(!BuyerOrder.NextStatuses("Cancelled").Any(), "Cancelled must be terminal.");
+});
 
 Console.WriteLine();
 Console.WriteLine($"Test Summary: {passed} passed, {failed} failed (Total: {passed + failed})");

@@ -22,18 +22,21 @@
 
     <div class="phone-detail-top">
         <section class="phone-gallery glass" aria-label="Hình ảnh sản phẩm">
-            <div class="phone-gallery__edition"><span>PRODUCT FOLIO</span><span data-variant-sku>@meta.Sku</span></div>
+            <div class="phone-gallery__edition"><span>PRODUCT FOLIO</span>@if (User.IsInRole("Admin")) { <span data-variant-sku>@meta.Sku</span> }</div>
             <div class="phone-gallery__image">
                 <span class="phone-gallery__badge" data-variant-color>@meta.ColorName</span>
                 <img data-variant-image src="@galleryImage" alt="@phone.TenSP" onerror="this.style.display='none';this.nextElementSibling.hidden=false" />
                 <div class="phone-gallery__fallback" hidden><i class="fa-solid fa-mobile-screen-button"></i><span>Ảnh sản phẩm đang được cập nhật</span></div>
             </div>
-            <div class="phone-gallery__caption"><span>@meta.ModelSeries</span><span>Mã sản phẩm · <span data-variant-caption-id>@phone.MaSP</span></span></div>
-            <div class="barcode-card-strip" data-variant-barcode data-barcode="@phone.MaSP" data-barcode-height="36" data-barcode-preview="@phone.MaSP" data-barcode-title="@phone.TenSP" title="Bấm để phóng to hoặc tải mã vạch sản phẩm"></div>
+            <div class="phone-gallery__caption"><span>@meta.ModelSeries</span>@if (User.IsInRole("Admin")) { <span>Mã sản phẩm · <span data-variant-caption-id>@phone.MaSP</span></span> }</div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="barcode-card-strip" data-variant-barcode data-barcode="@phone.MaSP" data-barcode-height="36" data-barcode-preview="@phone.MaSP" data-barcode-title="@phone.TenSP" title="Bấm để phóng to hoặc tải mã vạch sản phẩm"></div>
+            }
         </section>
 
         <section class="phone-buy-panel glass" id="product-options">
-            <div class="phone-detail-eyebrow"><span></span>@phone.TenHang <span class="phone-detail-code" data-variant-product-code>@phone.MaSP</span></div>
+            <div class="phone-detail-eyebrow"><span></span>@phone.TenHang @if (User.IsInRole("Admin")) { <span class="phone-detail-code" data-variant-product-code>@phone.MaSP</span> }</div>
             <h1 data-variant-name>@meta.ModelSeries</h1>
             <p class="phone-detail-lede" data-variant-description>@phone.MoTa</p>
             <div class="phone-detail-rating" aria-label="Đánh giá sản phẩm">

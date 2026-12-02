@@ -26,8 +26,12 @@ public sealed class VoucherService(PrivateXmlStore store, DienThoaiXmlService ph
         if (string.IsNullOrWhiteSpace(input.Title) || input.Title.Length > 120 || input.Description?.Length > 400 || input.Benefits?.Length > 1200)
             throw new InvalidOperationException("Kiểm tra tiêu đề, mô tả và quyền lợi của thẻ giảm giá.");
         if (input.DiscountType is not ("FixedAmount" or "Percentage") || input.DiscountValue <= 0 || input.DiscountValue > 1000000000 ||
-            (input.DiscountType == "Percentage" && input.DiscountValue > 100) || (input.DiscountType == "FixedAmount" && decimal.Truncate(input.DiscountValue) != input.DiscountValue))
-            throw new InvalidOperationException("Số tiền giảm phải là số nguyên dương; phần trăm giảm phải lớn hơn 0 và không vượt quá 100%.");
+            (input.DiscountType == "Percentage" && input.DiscountValue > 15) || (input.DiscountType == "FixedAmount" && decimal.Truncate(input.DiscountValue) != input.DiscountValue))
+            throw new InvalidOperationException("Số tiền giảm phải là số nguyên dương; mã giảm theo phần trăm tối đa 15% để tránh lạm phát ưu đãi.");
+        if (input.DiscountType == "Percentage" && (input.MaxDiscount == null || input.MaxDiscount > 2000000))
+            throw new InvalidOperationException("Mã giảm theo phần trăm bắt buộc có mức giảm tối đa (không vượt quá 2.000.000 ₫).");
+        if (input.DiscountType == "FixedAmount" && input.MinOrderAmount > 0 && input.DiscountValue > Math.Floor(input.MinOrderAmount * 0.20m))
+            throw new InvalidOperationException("Mức giảm cố định không được vượt quá 20% giá trị đơn hàng tối thiểu.");
         if (input.StartDate == null || input.ExpiryDate == null || input.StartDate > input.ExpiryDate || input.MinOrderAmount < 0 || input.MinOrderAmount > 1000000000000 ||
             input.MaxDiscount is <= 0 or > 1000000000 || input.UsageLimit is < 1 or > 1000000 || input.PerAccountLimit < 1 || input.PerAccountLimit > input.UsageLimit)
             throw new InvalidOperationException("Kiểm tra thời hạn, số tiền tối thiểu, mức giảm tối đa và giới hạn lượt dùng.");
