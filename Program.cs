@@ -1,8 +1,15 @@
+using QuanLyBanDienThoai;
 using QuanLyBanDienThoai.Services;
+using QuanLyBanDienThoai.Services.Payments;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = AppCulture.Data;
+CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = AppCulture.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -63,6 +70,12 @@ builder.Services.AddTransient<StockUnitService>();
 builder.Services.AddTransient<VoucherService>();
 builder.Services.AddTransient<TinTucXmlService>();
 
+// Thanh toán online VNPay (TmnCode/HashSecret lấy từ user-secrets, không lưu trong appsettings.json)
+builder.Services.Configure<VnPayOptions>(builder.Configuration.GetSection(VnPayOptions.SectionName));
+builder.Services.AddSingleton<IPaymentGateway, VnPayGateway>();
+builder.Services.AddTransient<PaymentService>();
+builder.Services.AddHostedService<PaymentExpiryWorker>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -73,6 +86,13 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(AppCulture.Data),
+    SupportedCultures = [AppCulture.Data],
+    SupportedUICultures = [AppCulture.Data],
+    RequestCultureProviders = []
+});
 app.UseStaticFiles();
 
 app.UseRouting();

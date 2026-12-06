@@ -1,5 +1,6 @@
 @model BuyerOrder
-@{ var admin = User.IsInRole("Admin"); ViewData["Title"] = "Đơn hàng " + Model.Id; Layout = admin ? "_Layout" : "_LayoutUser"; }
+@using System.Globalization
+@{ var admin = User.IsInRole("Admin"); ViewData["Title"] = "Đơn hàng " + Model.Id; Layout = admin ? "_Layout" : "_LayoutUser"; var vi = CultureInfo.GetCultureInfo("vi-VN"); var payment = Model.Payment; var canPay = Model.CanPayOnline(DateTimeOffset.UtcNow); }
 @if (admin) { <partial name="_AdminOrderDetails" model="Model" /> }
 else
 {
@@ -13,12 +14,28 @@ else
                 <article class="order-item"><img src="@item.Image" alt="@item.Name" loading="lazy" /><div><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a><p>@item.Options</p><small>@item.Quantity × @item.UnitPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</small>@if (item.DiscountAmount > 0) { <p class="order-line-discount">Giảm @item.DiscountAmount.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫ · Còn @item.Total.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</p> }@if (Model.Status == "Delivered") { <p><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId" asp-fragment="reviews">Đánh giá sản phẩm đã mua</a></p> }</div></article>
             }
             <partial name="_OrderTotals" model="Model" />
-            <p class="phone-cart-note">Thanh toán khi nhận hàng (COD). Phí giao hàng được cửa hàng xác nhận trước khi gửi.</p>
+            <p class="phone-cart-note">@payment.MethodDescription. Phí giao hàng được cửa hàng xác nhận trước khi gửi.</p>
         </section>
-        <aside class="order-card glass"><h2>Thông tin nhận hàng</h2><p><b>@Model.CustomerName</b><br />@Model.Phone<br />@Model.Address</p>@if (!string.IsNullOrWhiteSpace(Model.Note)) { <p>Ghi chú: @Model.Note</p> }
+        <aside class="order-card glass">
+            <section class="order-payment" data-payment-status="@payment.Status">
+                <h2>Thanh toán</h2>
+                <p><span class="order-payment-badge" data-payment-status="@payment.Status">@payment.StatusLabel</span> · @payment.MethodLabel</p>
+                @if (payment.SuccessfulAttempt is { } paid)
+                {
+                    <p>Đã thanh toán @payment.Amount.ToString("N0", vi) ₫ lúc @payment.PaidAt?.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm dd/MM/yyyy")<br /><small>Mã giao dịch VNPay: @paid.TransactionNo@(string.IsNullOrEmpty(paid.BankCode) ? "" : $" · {paid.BankCode}")</small></p>
+                }
+                @if (canPay)
+                {
+                    <p>Cần thanh toán <b>@payment.Amount.ToString("N0", vi) ₫</b> trước <b>@payment.ExpiresAt?.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm dd/MM/yyyy")</b>. Quá hạn đơn sẽ tự hủy.</p>
+                    <form asp-controller="Payment" asp-action="Start" asp-route-id="@Model.Id" method="post"><button type="submit" class="store-action btn"><i class="fa-solid fa-credit-card" aria-hidden="true"></i> @(payment.Attempts.Count == 0 ? "Thanh toán ngay" : "Thanh toán lại")</button></form>
+                }
+                @if (Model.IsPaidAwaitingStock) { <p>Cửa hàng đang kiểm tra tồn kho và sẽ xác nhận đơn sớm.</p> }
+                @if (payment.Status == PaymentStatuses.PaidLate) { <p>Thanh toán đến sau khi đơn đã hủy. Vui lòng nhắn hỗ trợ để cửa hàng xử lý.</p> }
+            </section>
+            <h2>Thông tin nhận hàng</h2><p><b>@Model.CustomerName</b><br />@Model.Phone<br />@Model.Address</p>@if (!string.IsNullOrWhiteSpace(Model.Note)) { <p>Ghi chú: @Model.Note</p> }
             <ol class="order-timeline">@foreach (var entry in Model.History) { <li><b>@BuyerOrder.StatusName(entry.Status)</b><time>@entry.At.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</time></li> }</ol>
                 <a asp-controller="Support" asp-action="Index" asp-route-orderId="@(Model.IsInProgress ? Model.Id : null)" class="store-action btn" data-support-open data-support-order="@(Model.IsInProgress ? Model.Id : null)">Nhắn tin về đơn hàng này</a>
-                @if (Model.Status == "Pending") { <form asp-action="Cancel" method="post" data-confirm="Bạn muốn hủy đơn hàng này?"><input type="hidden" name="id" value="@Model.Id" /><button type="submit" class="store-action btn">Hủy đơn hàng</button></form> }
+                @if (Model.CanCustomerCancel) { <form asp-action="Cancel" method="post" data-confirm="Bạn muốn hủy đơn hàng này?"><input type="hidden" name="id" value="@Model.Id" /><button type="submit" class="store-action btn">Hủy đơn hàng</button></form> }
         </aside>
     </div>
 </section>

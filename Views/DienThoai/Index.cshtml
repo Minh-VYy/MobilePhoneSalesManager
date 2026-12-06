@@ -150,7 +150,7 @@ else
                     <span class="spec-tag">@phone.ThongSo.Chip</span>
                 </div>
                 <div class="price-row">
-                    <span class="price">@(phone.VariantCount > 1 ? "Từ " : "")@phone.GiaBan.ToString("#,##0")đ</span>
+                    <span class="price">@(phone.VariantCount > 1 ? "Từ " : "")@phone.GiaBan.ToString("#,##0", AppCulture.Display)đ</span>
                     <span class="stock-tag @(phone.SoLuongTon > 0 ? "in-stock" : "out-of-stock")">@(phone.SoLuongTon > 0 ? $"Còn {phone.SoLuongTon} máy" : "Hết hàng")</span>
                 </div>
                 <span class="product-detail-cta">Xem sản phẩm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>

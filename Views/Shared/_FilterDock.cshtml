@@ -89,7 +89,7 @@
                             <span class="fd-top-img"><img src="@p.HinhAnh" alt="@p.TenSP" onerror="this.style.display='none'" /></span>
                             <span>
                                 <div class="fd-top-name">@p.TenSP</div>
-                                <div class="fd-top-price">@p.GiaBan.ToString("#,##0") ₫</div>
+                                <div class="fd-top-price">@p.GiaBan.ToString("#,##0", AppCulture.Display) ₫</div>
                             </span>
                         </a>
                     }

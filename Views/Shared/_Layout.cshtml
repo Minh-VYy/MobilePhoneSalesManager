@@ -4,7 +4,7 @@
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
-    var pending = AdminOrders.GetAll().Count(x => x.Status == "Pending");
+    var pending = AdminOrders.GetAll().Count(x => x.NeedsAdminAction);
     var unread = AdminChat.Conversations().Sum(x => x.Unread);
     var allAdminPhones = AdminPhones.GetAll();
     var outOfStock = allAdminPhones.Count(x => x.SoLuongTon <= 0);

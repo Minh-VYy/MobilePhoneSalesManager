@@ -52,9 +52,9 @@
             </div>
 
             <div class="phone-price-line">
-                <strong class="phone-detail-price" data-variant-price>@phone.GiaBan.ToString("#,##0") ₫</strong>
-                <del data-variant-original style="@(meta.OriginalPrice > phone.GiaBan ? "" : "display:none")">@meta.OriginalPrice.ToString("#,##0") ₫</del>
-                <span class="phone-price-save" data-variant-savings style="@(meta.OriginalPrice > phone.GiaBan ? "" : "display:none")">Tiết kiệm @((meta.OriginalPrice - phone.GiaBan).ToString("#,##0")) ₫</span>
+                <strong class="phone-detail-price" data-variant-price>@phone.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
+                <del data-variant-original style="@(meta.OriginalPrice > phone.GiaBan ? "" : "display:none")">@meta.OriginalPrice.ToString("#,##0", AppCulture.Display) ₫</del>
+                <span class="phone-price-save" data-variant-savings style="@(meta.OriginalPrice > phone.GiaBan ? "" : "display:none")">Tiết kiệm @((meta.OriginalPrice - phone.GiaBan).ToString("#,##0", AppCulture.Display)) ₫</span>
             </div>
             <div class="phone-detail-stock @(phone.SoLuongTon > 0 ? "is-available" : "is-unavailable")" data-variant-stock>
                 <i class="fa-solid @(phone.SoLuongTon > 0 ? "fa-circle-check" : "fa-circle-xmark")"></i>
@@ -219,7 +219,7 @@
                 {
                     <a asp-action="Details" asp-route-id="@item.MaSP" class="glass phone-related-card">
                         <div class="phone-related-card__image"><img src="@item.HinhAnh" alt="@item.TenSP" loading="lazy" onerror="this.style.display='none'" /></div>
-                        <span class="phone-related-card__brand">@item.TenHang</span><h3>@item.TenSP</h3><strong>@item.GiaBan.ToString("#,##0") ₫</strong>
+                        <span class="phone-related-card__brand">@item.TenHang</span><h3>@item.TenSP</h3><strong>@item.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
                     </a>
                 }
             </div>

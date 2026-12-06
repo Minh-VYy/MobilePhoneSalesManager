@@ -9,9 +9,9 @@ public class VoucherInput
     [Required, StringLength(120)] public string Title { get; set; } = "";
     [StringLength(400)] public string? Description { get; set; }
     [Required, RegularExpression("FixedAmount|Percentage")] public string DiscountType { get; set; } = "FixedAmount";
-    [Range(typeof(decimal), "0.01", "1000000000")] public decimal DiscountValue { get; set; }
-    [Range(typeof(decimal), "1", "1000000000")] public decimal? MaxDiscount { get; set; }
-    [Range(typeof(decimal), "0", "1000000000000")] public decimal MinOrderAmount { get; set; }
+    [Range(typeof(decimal), "0.01", "1000000000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)] public decimal DiscountValue { get; set; }
+    [Range(typeof(decimal), "1", "1000000000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)] public decimal? MaxDiscount { get; set; }
+    [Range(typeof(decimal), "0", "1000000000000", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)] public decimal MinOrderAmount { get; set; }
     [Required] public DateOnly? StartDate { get; set; } = VoucherDefinition.Today;
     [Required] public DateOnly? ExpiryDate { get; set; } = VoucherDefinition.Today.AddDays(30);
     [Range(1, 1000000)] public int UsageLimit { get; set; } = 100;

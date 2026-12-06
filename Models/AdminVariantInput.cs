@@ -13,7 +13,7 @@ public sealed class AdminVariantInput
     [Required(ErrorMessage = "Nhập tên màu sắc."), StringLength(60)] public string ColorName { get; set; } = "";
     [Required, RegularExpression("#[0-9a-fA-F]{6}", ErrorMessage = "Màu cần đúng mã hex, ví dụ #9ca3af.")] public string ColorCode { get; set; } = "#9ca3af";
     [Range(1, 4096, ErrorMessage = "Dung lượng cần từ 1 đến 4096 GB.")] public int StorageGB { get; set; } = 128;
-    [Range(typeof(decimal), "0", "79228162514264337593543950335")] public decimal OriginalPrice { get; set; }
+    [Range(typeof(decimal), "0", "79228162514264337593543950335", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)] public decimal OriginalPrice { get; set; }
     [StringLength(100)] public string? Sku { get; set; }
     [StringLength(500), RegularExpression(@"^(?:https?://|/(?!/)|~/).+", ErrorMessage = "Dùng đường dẫn /images/… hoặc URL http/https.")] public string? ImageUrl { get; set; }
     [StringLength(250)] public string? Camera { get; set; }

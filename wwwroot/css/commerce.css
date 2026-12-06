@@ -229,3 +229,32 @@
     .buyer-nav a { min-height:44px; }
     .account-form input,.account-form textarea,.chat-compose textarea,.phone-cart-summary input,.phone-cart-summary textarea { font-size:16px; }
 }
+
+/* ── Thanh toán online (VNPay) ── */
+.cart-payment { display:grid; gap:8px; margin:0; padding:0; border:0; }
+.cart-payment legend { margin-bottom:6px; color:var(--text-muted); font-size:11px; }
+.phone-cart-summary label.cart-payment-option { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--glass-strong); color:var(--text); font-size:12px; cursor:pointer; }
+.cart-payment-option:has(input:checked) { border-color:var(--primary-2); box-shadow:0 0 0 1px var(--primary-2) inset; }
+.cart-payment-option input { margin-top:2px; accent-color:var(--primary-2); }
+.cart-payment-option span { display:grid; gap:3px; }
+.cart-payment-option small { color:var(--text-faint); font-size:10px; line-height:1.5; }
+.order-payment { display:grid; gap:8px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.order-payment p { margin:0; line-height:1.6; }
+.order-payment form { margin:0; }
+.order-payment-badge { display:inline-flex; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:550; color:var(--text-muted); background:var(--glass-strong); border:1px solid var(--border); }
+.order-payment-badge[data-payment-status="Paid"] { color:var(--success); }
+.order-payment-badge[data-payment-status="Unpaid"] { color:var(--warning); }
+.order-payment-badge[data-payment-status="Expired"],.order-payment-badge[data-payment-status="Cancelled"],.order-payment-badge[data-payment-status="PaidLate"] { color:var(--danger); }
+.admin-order-banner .order-payment-badge { margin-left:8px; }
+.admin-data-table td small .order-payment-badge { margin-top:4px; }
+.overview-chart-summary small { color:var(--text-muted); font-size:11px; }
+.payment-result { max-width:620px; margin:32px auto; display:grid; gap:16px; text-align:center; }
+.payment-result > i { font-size:44px; }
+.payment-result[data-result="success"] > i { color:var(--success); }
+.payment-result[data-result="pending"] > i { color:var(--warning); }
+.payment-result[data-result="error"] > i { color:var(--danger); }
+.payment-result dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0; text-align:left; }
+.payment-result dt { color:var(--text-muted); }
+.payment-result dd { margin:0; font-weight:550; }
+.payment-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.payment-result-actions form { margin:0; }

@@ -1,9 +1,12 @@
 using System.Xml.Linq;
+using Microsoft.Extensions.Options;
 using QuanLyBanDienThoai.Models;
+using QuanLyBanDienThoai.Services.Payments;
 
 namespace QuanLyBanDienThoai.Services;
 
-public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlService phones, PhoneDetailXmlService details, SupportChatService chat, VoucherService vouchers)
+public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlService phones, PhoneDetailXmlService details, SupportChatService chat,
+    VoucherService vouchers, IOptions<VnPayOptions> vnPay)
 {
     public List<BuyerOrder> GetAll(string? accountId = null) => store.Read("BuyerOrders.xml", "Orders", root => root.Elements("Order")
         .Where(x => accountId == null || (string?)x.Attribute("accountId") == accountId).Select(Map).OrderByDescending(x => x.CreatedAt).ToList());
@@ -13,10 +16,16 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
     public BuyerOrder? DeliveredPurchase(string accountId, string productId) => GetAll(accountId)
         .FirstOrDefault(x => x.Status == "Delivered" && x.Items.Any(i => i.Quantity > 0 && string.Equals(i.ProductId, productId, StringComparison.OrdinalIgnoreCase)));
 
+    public bool IsOnlinePaymentAvailable => vnPay.Value.IsConfigured;
+
     public BuyerOrder Create(string accountId, CustomerOrderRequestModel input)
     {
         if (!Guid.TryParse(input.CheckoutToken, out _) || input.Items.Count is < 1 or > 20 || input.Items.Any(x => x.Quantity is < 1 or > 20))
             throw new InvalidOperationException("Giỏ hàng chưa hợp lệ. Mỗi đơn có tối đa 20 mẫu, mỗi mẫu tối đa 20 máy.");
+        if (!PaymentMethods.IsValid(input.PaymentMethod))
+            throw new InvalidOperationException("Chọn phương thức thanh toán hợp lệ.");
+        if (input.PaymentMethod == PaymentMethods.VnPay && !IsOnlinePaymentAvailable)
+            throw new InvalidOperationException("Thanh toán VNPay hiện chưa sẵn sàng. Vui lòng chọn thanh toán khi nhận hàng (COD).");
         lock (PrivateXmlStore.Gate)
         {
             var createdOrder = store.Update("BuyerOrders.xml", "Orders", root =>
@@ -33,7 +42,8 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
                     new XElement("CustomerName", input.CustomerName.Trim()), new XElement("Phone", input.Phone), new XElement("Address", input.Address.Trim()),
                     new XElement("Note", input.Note?.Trim() ?? ""), new XElement("Status", "Pending"), new XElement("Items", items),
                     new XElement("VoucherCode", quote.VoucherCode), new XElement("VoucherTitle", quote.VoucherTitle),
-                    new XElement("History", new XElement("Event", new XAttribute("status", "Pending"), new XAttribute("at", now.ToString("O")))));
+                    new XElement("History", new XElement("Event", new XAttribute("status", "Pending"), new XAttribute("at", now.ToString("O")))),
+                    OrderPaymentXml.ToElement(NewPayment(input.PaymentMethod, quote.Lines.Sum(x => x.Total), now)));
                 root.Add(order);
                 return Map(order);
             });
@@ -62,6 +72,7 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
         }
     }
 
+    /// <summary>Đổi trạng thái đơn. <paramref name="ownerId"/> khác null nghĩa là khách tự thao tác (chỉ được hủy).</summary>
     public void ChangeStatus(string id, string next, string? ownerId = null)
     {
         var accountId = "";
@@ -71,50 +82,89 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
             if (element == null || (ownerId != null && (string?)element.Attribute("accountId") != ownerId)) throw new InvalidOperationException("Không tìm thấy đơn hàng.");
             var order = Map(element);
             accountId = order.AccountId;
-            if (ownerId != null && (order.Status != "Pending" || next != "Cancelled")) throw new InvalidOperationException("Chỉ có thể hủy đơn đang chờ xác nhận. Hãy nhắn hỗ trợ nếu cần thay đổi đơn đã xác nhận.");
+            if (ownerId != null) EnsureCustomerCanCancel(order, next);
             if (!BuyerOrder.NextStatuses(order.Status).Contains(next)) throw new InvalidOperationException("Trạng thái đơn hàng đã thay đổi. Vui lòng tải lại để xem thông tin mới.");
-            if (next == "Confirmed" || (order.Status == "Confirmed" && next == "Cancelled"))
-            {
-                foreach (var item in order.Items)
-                {
-                    var product = products.Elements("DienThoai").FirstOrDefault(x => (string?)x.Element("MaSP") == item.ProductId);
-                    if (product == null) throw new InvalidOperationException("Sản phẩm trong đơn không còn tồn tại.");
-                    var stock = (int?)product.Element("SoLuongTon") ?? 0;
-                    var remaining = checked(stock - (next == "Confirmed" ? item.Quantity : -item.Quantity));
-                    if (remaining < 0) throw new InvalidOperationException("Kho không đủ hàng để xác nhận đơn. Hãy kiểm tra lại tồn kho.");
-                    product.SetElementValue("SoLuongTon", remaining);
-                    if (next == "Confirmed") StockUnitService.ReserveForOrder(units, item.ProductId, item.Quantity, order.Id);
-                }
-            }
-            StockUnitService.UpdateOrderUnits(units, order, next);
-            element.SetElementValue("Status", next);
-            element.Element("History")!.Add(new XElement("Event", new XAttribute("status", next), new XAttribute("at", DateTimeOffset.UtcNow.ToString("O"))));
+            if (ownerId == null) EnsureAdminCanApply(order, next);
+
+            OrderFulfillment.Apply(element, order, next, products, units);
+            if (next == "Cancelled" && order.Payment.IsAwaiting) OrderPaymentXml.SetStatus(element, PaymentStatuses.Cancelled);
         });
         chat.NotifyChanged(accountId);
     }
 
-    private static BuyerOrder Map(XElement x) => new()
+    /// <summary>
+    /// Tự hủy các đơn VNPay quá hạn mà chưa thanh toán (để trả lại lượt voucher).
+    /// Chỉ ghi file khi thật sự có đơn quá hạn. Trả về số đơn đã hủy.
+    /// </summary>
+    public int ExpireOverdueOnlinePayments(DateTimeOffset now)
     {
-        Id = (string)x.Attribute("id")!,
-        AccountId = (string)x.Attribute("accountId")!,
-        CreatedAt = DateTimeOffset.Parse((string)x.Attribute("createdAt")!),
-        Status = (string?)x.Element("Status") ?? "Pending",
-        CustomerName = (string?)x.Element("CustomerName") ?? "",
-        Phone = (string?)x.Element("Phone") ?? "",
-        Address = (string?)x.Element("Address") ?? "",
-        Note = (string?)x.Element("Note") ?? "",
-        VoucherCode = (string?)x.Element("VoucherCode") ?? "",
-        VoucherTitle = (string?)x.Element("VoucherTitle") ?? "",
-        Items = x.Element("Items")!.Elements("Item").Select(i => new BuyerOrderItem
+        var cutoff = now - TimeSpan.FromMinutes(Math.Max(0, vnPay.Value.ExpiryGraceMinutes));
+        bool IsOverdue(XElement element) => (string?)element.Element("Status") == "Pending"
+            && OrderPaymentXml.Read(element, 0) is { IsOnline: true, IsAwaiting: true, ExpiresAt: { } expiresAt } && expiresAt <= cutoff;
+
+        if (!store.Read("BuyerOrders.xml", "Orders", root => root.Elements("Order").Any(IsOverdue))) return 0;
+
+        var accountIds = store.Update("BuyerOrders.xml", "Orders", root =>
         {
-            ProductId = (string)i.Attribute("productId")!,
-            Name = (string)i.Element("Name")!,
-            Image = (string?)i.Element("Image") ?? "",
-            Options = (string?)i.Element("Options") ?? "",
-            UnitPrice = (decimal)i.Element("UnitPrice")!,
-            Quantity = (int)i.Element("Quantity")!,
-            DiscountAmount = (decimal?)i.Element("DiscountAmount") ?? 0
-        }).ToList(),
-        History = x.Element("History")!.Elements("Event").Select(e => new OrderEvent((string)e.Attribute("status")!, DateTimeOffset.Parse((string)e.Attribute("at")!))).ToList()
-    };
+            var expired = root.Elements("Order").Where(IsOverdue).ToList();
+            foreach (var element in expired)
+            {
+                OrderFulfillment.AppendStatus(element, "Cancelled");
+                OrderPaymentXml.SetStatus(element, PaymentStatuses.Expired);
+            }
+            return expired.Select(x => (string)x.Attribute("accountId")!).ToList();
+        });
+        foreach (var accountId in accountIds.Distinct()) chat.NotifyChanged(accountId);
+        return accountIds.Count;
+    }
+
+    private OrderPayment NewPayment(string method, decimal amount, DateTimeOffset now) => method == PaymentMethods.VnPay
+        ? new OrderPayment { Method = PaymentMethods.VnPay, Status = PaymentStatuses.Unpaid, Amount = amount, ExpiresAt = now.AddMinutes(Math.Max(1, vnPay.Value.ExpireMinutes)) }
+        : OrderPayment.CodFor(amount);
+
+    private static void EnsureCustomerCanCancel(BuyerOrder order, string next)
+    {
+        if (order.Status != "Pending" || next != "Cancelled")
+            throw new InvalidOperationException("Chỉ có thể hủy đơn đang chờ xác nhận. Hãy nhắn hỗ trợ nếu cần thay đổi đơn đã xác nhận.");
+        if (!order.CanCustomerCancel)
+            throw new InvalidOperationException("Đơn đã thanh toán online nên không thể tự hủy. Hãy nhắn hỗ trợ để được xử lý.");
+    }
+
+    private static void EnsureAdminCanApply(BuyerOrder order, string next)
+    {
+        if (order.AdminNextStatuses.Contains(next)) return;
+        throw new InvalidOperationException(next == "Confirmed"
+            ? "Đơn VNPay chưa được thanh toán. Hệ thống sẽ tự xác nhận khi khách thanh toán thành công."
+            : "Đơn đã thanh toán online. Chức năng hủy và hoàn tiền chưa được hỗ trợ.");
+    }
+
+    internal static BuyerOrder Map(XElement x)
+    {
+        var order = new BuyerOrder
+        {
+            Id = (string)x.Attribute("id")!,
+            AccountId = (string)x.Attribute("accountId")!,
+            CreatedAt = DateTimeOffset.Parse((string)x.Attribute("createdAt")!),
+            Status = (string?)x.Element("Status") ?? "Pending",
+            CustomerName = (string?)x.Element("CustomerName") ?? "",
+            Phone = (string?)x.Element("Phone") ?? "",
+            Address = (string?)x.Element("Address") ?? "",
+            Note = (string?)x.Element("Note") ?? "",
+            VoucherCode = (string?)x.Element("VoucherCode") ?? "",
+            VoucherTitle = (string?)x.Element("VoucherTitle") ?? "",
+            Items = x.Element("Items")!.Elements("Item").Select(i => new BuyerOrderItem
+            {
+                ProductId = (string)i.Attribute("productId")!,
+                Name = (string)i.Element("Name")!,
+                Image = (string?)i.Element("Image") ?? "",
+                Options = (string?)i.Element("Options") ?? "",
+                UnitPrice = (decimal)i.Element("UnitPrice")!,
+                Quantity = (int)i.Element("Quantity")!,
+                DiscountAmount = (decimal?)i.Element("DiscountAmount") ?? 0
+            }).ToList(),
+            History = x.Element("History")!.Elements("Event").Select(e => new OrderEvent((string)e.Attribute("status")!, DateTimeOffset.Parse((string)e.Attribute("at")!))).ToList()
+        };
+        order.Payment = OrderPaymentXml.Read(x, order.Total);
+        return order;
+    }
 }

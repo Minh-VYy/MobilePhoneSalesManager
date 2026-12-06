@@ -62,7 +62,7 @@
         </header>
         <div class="overview-chart-summary">
             <div><span><i class="overview-dot overview-dot--pos" aria-hidden="true"></i> Tại quầy kỳ này</span><b>@Money(Model.DoanhThuPos)</b></div>
-            <div><span><i class="overview-dot overview-dot--online" aria-hidden="true"></i> Online đã giao kỳ này</span><b>@Money(Model.DoanhThuOnline)</b></div>
+            <div><span><i class="overview-dot overview-dot--online" aria-hidden="true"></i> Online đã giao kỳ này</span><b>@Money(Model.DoanhThuOnline)</b><small>COD @Money(Model.DoanhThuOnline - Model.DoanhThuOnlineVnPay) · VNPay @Money(Model.DoanhThuOnlineVnPay)</small></div>
         </div>
         <div class="overview-chart-frame overview-chart-frame--main" data-chart-frame hidden><canvas id="overview-revenue-chart" aria-label="Doanh thu theo thời gian so sánh hai kỳ hoặc hai kênh; dùng bộ chọn điểm dữ liệu bên dưới để đọc chi tiết." role="img"></canvas></div>
         <div class="overview-inspector" id="overview-inspector" hidden><label for="overview-inspect">Xem chi tiết mốc thời gian</label><select id="overview-inspect"></select><dl id="overview-inspect-values" aria-live="polite"></dl></div>

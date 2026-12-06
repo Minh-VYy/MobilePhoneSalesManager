@@ -14,7 +14,7 @@ namespace QuanLyBanDienThoai.Models
         public string MaHang { get; set; } = string.Empty;
         [ValidateNever]
         public string TenHang { get; set; } = string.Empty;
-        [Range(typeof(decimal), "0", "79228162514264337593543950335", ErrorMessage = "Giá bán không được âm.")]
+        [Range(typeof(decimal), "0", "79228162514264337593543950335", ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = "Giá bán không được âm.")]
         public decimal GiaBan { get; set; }
         [Range(0, int.MaxValue, ErrorMessage = "Số lượng tồn kho không được âm.")]
         public int SoLuongTon { get; set; }
