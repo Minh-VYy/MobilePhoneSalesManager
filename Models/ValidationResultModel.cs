@@ -42,6 +42,8 @@ namespace QuanLyBanDienThoai.Models
         public int SoTinChuaDoc { get; set; }
         public decimal DoanhThuPos { get; set; }
         public decimal DoanhThuOnline { get; set; }
+        /// <summary>Phần doanh thu online (đã giao) của các đơn thanh toán qua VNPay; phần còn lại là COD.</summary>
+        public decimal DoanhThuOnlineVnPay { get; set; }
         public int SoDonDaGiao { get; set; }
         public int SoMayDaBan { get; set; }
         public int SoGiaoDich => TongSoHoaDon + SoDonDaGiao;

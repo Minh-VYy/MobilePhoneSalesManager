@@ -90,13 +90,14 @@ public class ThongKeController(DienThoaiXmlService phones, HoaDonXmlService invo
             SoSanPhamSapHetHang = products.Count(x => x.SoLuongTon is > 0 and < 5),
             SanPhamSapHetHang = products.Where(x => x.SoLuongTon < 5).OrderBy(x => x.SoLuongTon).ThenBy(x => x.TenSP).Take(8).ToList(),
             SoDonTrongKy = periodOrders.Count,
-            SoDonChoXacNhan = allOrders.Count(x => x.Status == "Pending"),
-            DonChoXacNhan = allOrders.Where(x => x.Status == "Pending").Take(5).ToList(),
+            SoDonChoXacNhan = allOrders.Count(x => x.NeedsAdminAction),
+            DonChoXacNhan = allOrders.Where(x => x.NeedsAdminAction).Take(5).ToList(),
             DonGanNhat = allOrders.Take(8).ToList(),
             HoiThoaiChuaDoc = messages.Take(4).ToList(),
             SoTinChuaDoc = messages.Sum(x => x.Unread),
             DoanhThuPos = periodInvoices.Sum(Revenue),
             DoanhThuOnline = periodDelivered.Sum(x => x.Total),
+            DoanhThuOnlineVnPay = periodDelivered.Where(x => x.Payment.IsOnline).Sum(x => x.Total),
             TheoNgay = Enumerable.Range(0, days).Select(offset =>
             {
                 var date = start.AddDays(offset);

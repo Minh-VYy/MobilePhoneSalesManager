@@ -1,13 +1,15 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using QuanLyBanDienThoai.Models;
 using QuanLyBanDienThoai.Services;
+using QuanLyBanDienThoai.Services.Payments;
 
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class OrdersController(CustomerOrderService orders) : Controller
+public class OrdersController(CustomerOrderService orders, PaymentService payments, IOptions<VnPayOptions> vnPay) : Controller
 {
     private string AccountId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
     [Authorize(Roles = "User")]
@@ -36,7 +38,9 @@ public class OrdersController(CustomerOrderService orders) : Controller
             {
                 var order = orders.Create(AccountId, input);
                 TempData["OrderCreated"] = order.Id;
-                return RedirectToAction(nameof(Details), new { id = order.Id });
+                return order.Payment.IsOnline && order.CanPayOnline(DateTimeOffset.UtcNow)
+                    ? RedirectToPaymentGateway(order.Id)
+                    : RedirectToAction(nameof(Details), new { id = order.Id });
             }
             catch (InvalidOperationException ex) { ModelState.AddModelError("", ex.Message); }
         }
@@ -55,5 +59,16 @@ public class OrdersController(CustomerOrderService orders) : Controller
         try { orders.ChangeStatus(id, status); TempData["SuccessMessage"] = "Đã cập nhật đơn hàng."; }
         catch (InvalidOperationException ex) { TempData["ErrorMessage"] = ex.Message; }
         return RedirectToAction(nameof(Details), new { id });
+    }
+
+    /// <summary>Chuyển khách sang VNPay ngay sau khi đặt đơn; nếu không tạo được giao dịch thì về trang đơn để thanh toán lại.</summary>
+    private IActionResult RedirectToPaymentGateway(string orderId)
+    {
+        try { return Redirect(payments.StartPayment(orderId, AccountId, HttpContext.GetClientIp(), Url.VnPayReturnUrl(Request, vnPay.Value))); }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+            return RedirectToAction(nameof(Details), new { id = orderId });
+        }
     }
 }

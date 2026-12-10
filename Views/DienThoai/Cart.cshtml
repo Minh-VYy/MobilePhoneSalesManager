@@ -1,5 +1,7 @@
 @model CustomerOrderRequestModel
-@{ ViewData["Title"] = "Giỏ hàng"; Layout = "_LayoutUser"; }
+@inject QuanLyBanDienThoai.Services.CustomerOrderService Orders
+@inject Microsoft.Extensions.Options.IOptions<QuanLyBanDienThoai.Services.Payments.VnPayOptions> VnPay
+@{ ViewData["Title"] = "Giỏ hàng"; Layout = "_LayoutUser"; var onlinePayment = Orders.IsOnlinePaymentAvailable; var paymentMethod = onlinePayment && Model.PaymentMethod == PaymentMethods.VnPay ? PaymentMethods.VnPay : PaymentMethods.Cod; }
 <section class="phone-cart-page" data-cart-page data-catalog-base="@Url.Content("~/DienThoai/")" data-quote-url="@Url.Action("Quote", "Orders")" data-cart-user="@User.IsInRole("User").ToString().ToLowerInvariant()">
     <nav class="phone-detail-breadcrumb" aria-label="Điều hướng"><a asp-controller="Home" asp-action="Index">Trang chủ</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>Giỏ hàng</span></nav>
     <header class="phone-cart-heading"><h1>Giỏ hàng</h1><p>Kiểm tra phiên bản, số lượng và thông tin nhận hàng.</p></header>
@@ -21,7 +23,14 @@
                 <label asp-for="Phone">Số điện thoại<input asp-for="Phone" inputmode="tel" pattern="0[35789][0-9]{8}" maxlength="10" autocomplete="tel" required /></label>
                 <label asp-for="Address">Địa chỉ nhận hàng<textarea asp-for="Address" maxlength="250" autocomplete="street-address" required rows="3"></textarea></label>
                 <label asp-for="Note">Ghi chú <small>(không bắt buộc)</small><textarea asp-for="Note" maxlength="500" rows="2"></textarea></label>
-                <p class="phone-cart-note">Thanh toán khi nhận hàng (COD). Cửa hàng liên hệ xác nhận đơn và chi phí giao hàng trước khi gửi.</p>
+                <fieldset class="cart-payment">
+                    <legend>Phương thức thanh toán</legend>
+                    <label class="cart-payment-option"><input type="radio" name="PaymentMethod" value="@PaymentMethods.Cod" checked="@(paymentMethod == PaymentMethods.Cod)" /><span><b>Thanh toán khi nhận hàng (COD)</b><small>Cửa hàng liên hệ xác nhận đơn và chi phí giao hàng trước khi gửi.</small></span></label>
+                    @if (onlinePayment)
+                    {
+                        <label class="cart-payment-option"><input type="radio" name="PaymentMethod" value="@PaymentMethods.VnPay" checked="@(paymentMethod == PaymentMethods.VnPay)" /><span><b>Thanh toán online qua VNPay</b><small>Thẻ ATM nội địa, thẻ quốc tế hoặc QR. Thanh toán trong @VnPay.Value.ExpireMinutes phút; đơn đã thanh toán được xác nhận ngay.</small></span></label>
+                    }
+                </fieldset>
                 <div class="cart-coupon"><label for="cart-coupon-code">Mã giảm giá</label><div class="cart-coupon-input"><input id="cart-coupon-code" value="@Model.VoucherCode" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Nhập mã giảm giá" data-coupon-code /><button type="button" data-coupon-apply>Áp dụng</button><button type="button" data-coupon-remove hidden>Bỏ mã</button></div><p data-coupon-message role="status">Mỗi đơn online áp dụng một mã. <a asp-controller="Promotions" asp-action="Index">Xem thẻ giảm giá</a></p></div>
                 <div class="cart-money-row"><span>Tạm tính sản phẩm</span><strong data-cart-subtotal>0 ₫</strong></div>
                 <div class="cart-money-row cart-money-row--discount" data-cart-discount-row hidden><span>Giảm giá <b data-cart-voucher-label></b></span><strong data-cart-discount>0 ₫</strong></div>

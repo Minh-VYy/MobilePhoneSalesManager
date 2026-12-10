@@ -1,0 +1,46 @@
+@model QuanLyBanDienThoai.Services.Payments.PaymentCallbackResult
+@using System.Globalization
+@using QuanLyBanDienThoai.Services.Payments
+@{
+    Layout = "_LayoutUser";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var (tone, icon, title, message) = Model.Outcome switch
+    {
+        PaymentOutcome.Confirmed => ("success", "fa-circle-check", "Thanh toán thành công", "Đơn hàng đã được xác nhận. Cửa hàng sẽ chuẩn bị và giao hàng cho bạn."),
+        PaymentOutcome.PaidAwaitingStock => ("success", "fa-circle-check", "Thanh toán thành công", "Cửa hàng đang kiểm tra tồn kho và sẽ xác nhận đơn hàng sớm."),
+        PaymentOutcome.PaidLate => ("pending", "fa-circle-exclamation", "Đã nhận thanh toán", "Thanh toán đến sau khi đơn đã hủy hoặc hết hạn. Vui lòng nhắn hỗ trợ để cửa hàng xử lý."),
+        PaymentOutcome.Failed => ("pending", "fa-circle-xmark", "Thanh toán chưa thành công", "Đơn hàng vẫn được giữ trong thời hạn thanh toán. Bạn có thể thanh toán lại từ trang chi tiết đơn."),
+        PaymentOutcome.InvalidSignature => ("error", "fa-shield-halved", "Không xác minh được giao dịch", "Dữ liệu trả về không hợp lệ nên không được ghi nhận. Nếu tài khoản đã bị trừ tiền, vui lòng nhắn hỗ trợ."),
+        PaymentOutcome.InvalidAmount => ("error", "fa-triangle-exclamation", "Số tiền không khớp", "Số tiền giao dịch không khớp với đơn hàng nên không được ghi nhận. Vui lòng nhắn hỗ trợ."),
+        PaymentOutcome.OrderNotFound => ("error", "fa-magnifying-glass", "Không tìm thấy đơn hàng", "Không tìm thấy đơn hàng tương ứng với giao dịch này."),
+        _ => ("error", "fa-triangle-exclamation", "Chưa xử lý được kết quả thanh toán", "Đã có lỗi khi ghi nhận kết quả. Vui lòng kiểm tra lại đơn hàng hoặc nhắn hỗ trợ.")
+    };
+    ViewData["Title"] = title;
+}
+<section class="customer-page">
+    <div class="payment-result account-card glass" data-result="@tone" role="status" data-clear-cart="@(Model.OrderId != null && (string?)TempData.Peek("OrderCreated") == Model.OrderId ? "" : null)">
+        <i class="fa-solid @icon" aria-hidden="true"></i>
+        <h1>@title</h1>
+        <p>@message</p>
+        @if (Model.OrderId != null)
+        {
+            <dl>
+                <dt>Mã đơn hàng</dt><dd>@Model.OrderId</dd>
+                @if (Model.Amount is { } amount) { <dt>Số tiền</dt><dd>@amount.ToString("N0", vi) ₫</dd> }
+                @if (!string.IsNullOrEmpty(Model.TransactionNo) && Model.TransactionNo != "0") { <dt>Mã giao dịch VNPay</dt><dd>@Model.TransactionNo</dd> }
+                @if (!Model.IsPaid && !string.IsNullOrEmpty(Model.ResponseDescription)) { <dt>Kết quả từ VNPay</dt><dd>@Model.ResponseDescription</dd> }
+            </dl>
+        }
+        <div class="payment-result-actions">
+            @if (Model.OrderId != null)
+            {
+                <a asp-controller="Orders" asp-action="Details" asp-route-id="@Model.OrderId" class="store-action btn">Xem đơn hàng</a>
+            }
+            else
+            {
+                <a asp-controller="Orders" asp-action="Index" class="store-action btn">Đơn hàng của tôi</a>
+            }
+            <a asp-controller="Support" asp-action="Index" asp-route-orderId="@Model.OrderId" class="store-action btn">Nhắn hỗ trợ</a>
+        </div>
+    </div>
+</section>

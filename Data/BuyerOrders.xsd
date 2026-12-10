@@ -10,6 +10,66 @@
     </xs:restriction>
   </xs:simpleType>
 
+  <xs:simpleType name="PaymentMethodType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="COD"/>
+      <xs:enumeration value="VNPAY"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PaymentStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Cod"/>
+      <xs:enumeration value="Unpaid"/>
+      <xs:enumeration value="Paid"/>
+      <xs:enumeration value="Expired"/>
+      <xs:enumeration value="Cancelled"/>
+      <xs:enumeration value="PaidLate"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="AttemptType">
+    <xs:attribute name="txnRef" type="xs:string" use="required"/>
+    <xs:attribute name="createdAt" type="xs:dateTime" use="required"/>
+    <xs:attribute name="responseCode" type="xs:string"/>
+    <xs:attribute name="transactionStatus" type="xs:string"/>
+    <xs:attribute name="transactionNo" type="xs:string"/>
+    <xs:attribute name="bankCode" type="xs:string"/>
+    <xs:attribute name="payDate" type="xs:string"/>
+    <xs:attribute name="source">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Return"/>
+          <xs:enumeration value="Ipn"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="processedAt" type="xs:dateTime"/>
+  </xs:complexType>
+
+  <xs:complexType name="PaymentType">
+    <xs:sequence>
+      <xs:element name="Amount">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="ExpiresAt" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="PaidAt" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="Attempts">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Attempt" type="AttemptType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="method" type="PaymentMethodType" use="required"/>
+    <xs:attribute name="status" type="PaymentStatusType" use="required"/>
+  </xs:complexType>
+
   <xs:element name="Orders">
     <xs:complexType>
       <xs:sequence>
@@ -60,6 +120,7 @@
                   </xs:sequence>
                 </xs:complexType>
               </xs:element>
+              <xs:element name="Payment" type="PaymentType" minOccurs="0"/>
             </xs:sequence>
             <xs:attribute name="id" type="xs:string" use="required"/>
             <xs:attribute name="accountId" type="xs:string" use="required"/>
@@ -72,6 +133,10 @@
     <xs:unique name="UniqueBuyerOrderId">
       <xs:selector xpath="Order"/>
       <xs:field xpath="@id"/>
+    </xs:unique>
+    <xs:unique name="UniqueTxnRef">
+      <xs:selector xpath="Order/Payment/Attempts/Attempt"/>
+      <xs:field xpath="@txnRef"/>
     </xs:unique>
   </xs:element>
 </xs:schema>
