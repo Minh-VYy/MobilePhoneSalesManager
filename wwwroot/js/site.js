@@ -63,37 +63,39 @@ function showToast(message) {
 // Scroll Reveal & Dynamic Interactions (Kage Architecture Engine)
 document.addEventListener('DOMContentLoaded', function () {
     if (document.body.classList.contains('admin-body')) return;
-    // 1. Custom Animated Cursor Dot
-    const cursor = document.createElement('div');
-    cursor.className = 'cur-dot';
-    document.body.appendChild(cursor);
+    // 1. Custom Animated Cursor Dot (desktop fine pointer only; pauses rAF when settled)
+    const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (finePointer && !prefersReduced) {
+        const cursor = document.createElement('div');
+        cursor.className = 'cur-dot';
+        document.body.appendChild(cursor);
 
-    let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
-    document.addEventListener('mousemove', e => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
+        let mouseX = 0, mouseY = 0, curX = 0, curY = 0, cursorRaf = 0;
+        function animateCursor() {
+            curX += (mouseX - curX) * 0.18;
+            curY += (mouseY - curY) * 0.18;
+            cursor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+            if (Math.abs(mouseX - curX) > 0.15 || Math.abs(mouseY - curY) > 0.15) {
+                cursorRaf = requestAnimationFrame(animateCursor);
+            } else {
+                cursorRaf = 0;
+            }
+        }
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor);
+        }, { passive: true });
 
-    function animateCursor() {
-        curX += (mouseX - curX) * 0.15;
-        curY += (mouseY - curY) * 0.15;
-        cursor.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-        requestAnimationFrame(animateCursor);
+        const hoverTargets = 'a, button, input, select, .product-card-3d, .spec-box, .swatch-btn, .chip';
+        document.addEventListener('mouseover', e => {
+            if (e.target instanceof Element && e.target.closest(hoverTargets)) cursor.classList.add('act');
+        }, { passive: true });
+        document.addEventListener('mouseout', e => {
+            if (e.target instanceof Element && e.target.closest(hoverTargets)) cursor.classList.remove('act');
+        }, { passive: true });
     }
-    animateCursor();
-
-    // Hover expansion for interactive elements
-    const hoverTargets = 'a, button, input, select, .product-card-3d, .spec-box, .swatch-btn, .chip';
-    document.addEventListener('mouseover', e => {
-        if (e.target.closest(hoverTargets)) {
-            cursor.classList.add('act');
-        }
-    });
-    document.addEventListener('mouseout', e => {
-        if (e.target.closest(hoverTargets)) {
-            cursor.classList.remove('act');
-        }
-    });
 
     // 2. Interactive Canvas Background Particle Engine (#gl-tech)
     const canvas = document.getElementById('gl-tech');
@@ -233,8 +235,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 6. Animated Top Dock Proximity Spring Physics Engine (ThreeUI Spec)
     const dockContainer = document.querySelector('.atd-modern__dock');
-    if (dockContainer) {
-        const items = Array.from(dockContainer.querySelectorAll('.atd-modern__item'));
+    const dockItems = dockContainer ? Array.from(dockContainer.querySelectorAll('.atd-modern__item')) : [];
+    if (dockContainer && dockItems.length) {
+        const items = dockItems;
         const PROXIMITY = 120;
         const MAX_SCALE = 1.15;
         let animFrame = null;
@@ -548,23 +551,38 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
-    // Database driven hero advertising carousel: copy and image advance together.
+    // Database driven hero advertising carousel: copy, image, counter, and progress sync together.
     const heroCarousel = document.querySelector('[data-carousel]');
     if (heroCarousel) {
         const slides = Array.from(heroCarousel.querySelectorAll('.ps-phone-img'));
         const dots = Array.from(heroCarousel.querySelectorAll('[data-slide-to]'));
         const copies = Array.from(document.querySelectorAll('[data-ad-copy]'));
         const toggle = heroCarousel.querySelector('[data-carousel-toggle]');
+        const prevBtn = heroCarousel.querySelector('[data-carousel-prev]');
+        const nextBtn = heroCarousel.querySelector('[data-carousel-next]');
+        const counterEl = heroCarousel.querySelector('[data-slide-counter]');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let activeSlide = 0;
         let paused = reducedMotion.matches;
+        let hoveredOrFocused = false;
         let timer;
         let touchStartX = null;
+
+        const syncPausedState = () => {
+            heroCarousel.classList.toggle('is-paused', paused || hoveredOrFocused || document.hidden || reducedMotion.matches);
+        };
 
         const showSlide = (index) => {
             if (!slides.length) return;
             activeSlide = (index + slides.length) % slides.length;
-            slides.forEach((slide, i) => slide.classList.toggle('is-active', i === activeSlide));
+            slides.forEach((slide, i) => {
+                const active = i === activeSlide;
+                slide.classList.remove('is-active');
+                if (active) {
+                    void slide.offsetWidth;
+                    slide.classList.add('is-active');
+                }
+            });
             copies.forEach((copy, i) => {
                 const active = i === activeSlide;
                 copy.classList.toggle('is-active', active);
@@ -572,14 +590,24 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             dots.forEach((dot, i) => {
                 const active = i === activeSlide;
-                dot.classList.toggle('is-active', active);
+                dot.classList.remove('is-active');
+                if (active) {
+                    void dot.offsetWidth;
+                    dot.classList.add('is-active');
+                }
                 dot.setAttribute('aria-pressed', String(active));
             });
+            if (counterEl) {
+                const cur = String(activeSlide + 1).padStart(2, '0');
+                const tot = String(slides.length).padStart(2, '0');
+                counterEl.textContent = `${cur} / ${tot}`;
+            }
         };
-        const stopTimer = () => window.clearTimeout(timer);
+        const stopTimer = () => { window.clearTimeout(timer); syncPausedState(); };
         const startTimer = () => {
-            stopTimer();
-            if (!paused && !document.hidden && !reducedMotion.matches && slides.length > 1) {
+            window.clearTimeout(timer);
+            syncPausedState();
+            if (!paused && !hoveredOrFocused && !document.hidden && !reducedMotion.matches && slides.length > 1) {
                 const seconds = Number(slides[activeSlide]?.dataset.duration) || 6;
                 timer = window.setTimeout(() => { showSlide(activeSlide + 1); startTimer(); }, seconds * 1000);
             }
@@ -596,11 +624,17 @@ document.addEventListener('DOMContentLoaded', function () {
         };
 
         dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); startTimer(); }));
+        prevBtn?.addEventListener('click', () => { showSlide(activeSlide - 1); startTimer(); });
+        nextBtn?.addEventListener('click', () => { showSlide(activeSlide + 1); startTimer(); });
         toggle?.addEventListener('click', () => setPaused(!paused));
-        heroCarousel.addEventListener('mouseenter', stopTimer);
-        heroCarousel.addEventListener('mouseleave', startTimer);
-        heroCarousel.addEventListener('focusin', stopTimer);
-        heroCarousel.addEventListener('focusout', startTimer);
+        heroCarousel.addEventListener('mouseenter', () => { hoveredOrFocused = true; stopTimer(); });
+        heroCarousel.addEventListener('mouseleave', () => { hoveredOrFocused = false; startTimer(); });
+        heroCarousel.addEventListener('focusin', () => { hoveredOrFocused = true; stopTimer(); });
+        heroCarousel.addEventListener('focusout', () => { hoveredOrFocused = false; startTimer(); });
+        heroCarousel.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') { showSlide(activeSlide - 1); startTimer(); }
+            if (event.key === 'ArrowRight') { showSlide(activeSlide + 1); startTimer(); }
+        });
         heroCarousel.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0]?.clientX ?? null; }, { passive: true });
         heroCarousel.addEventListener('touchend', event => {
             if (touchStartX === null) return;

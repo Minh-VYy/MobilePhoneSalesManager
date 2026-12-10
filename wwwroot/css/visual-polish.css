@@ -324,42 +324,136 @@ body.storefront-body {
   transform: translateY(-2px);
 }
 
-/* ── 3. TITANIUM HERO TYPOGRAPHY & CONTROLS ── */
-.storefront-body .ps-hero__h1 {
-  font-family: var(--font-head);
-  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 58%, #E7D0A0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-}
-
-:root[data-theme="light"] .storefront-body .ps-hero__h1 {
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #2563EB 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.storefront-body .ps-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
+/* ── 3. EDITORIAL FLAGSHIP HERO BANNER & CINEMA CAROUSEL STAGE ── */
+.storefront-body .ps-hero--flagship {
+  min-height: auto !important;
+  padding: calc(var(--header-h, 82px) + clamp(18px, 3vh, 34px)) var(--ps-pad) 24px !important;
+  display: flex !important;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
 }
 
-.storefront-body .ps-eyebrow,
-.storefront-body .ps-carousel-controls {
-  background: var(--lg-surface) !important;
-  backdrop-filter: var(--lg-blur) !important;
-  -webkit-backdrop-filter: var(--lg-blur) !important;
+.storefront-body .ps-hero-banner {
+  position: relative;
+  width: min(100%, 1380px);
+  border-radius: 34px;
+  padding: clamp(28px, 4.2vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(16, 24, 46, 0.90) 0%, rgba(8, 13, 26, 0.95) 56%, rgba(15, 23, 42, 0.90) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 34px 74px -30px rgba(2, 6, 23, 0.85);
+}
+
+:root[data-theme="light"] .storefront-body .ps-hero-banner {
+  background: linear-gradient(138deg, #FFFFFF 0%, #F7FAFF 52%, #EDF3FC 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 28px 64px -28px rgba(15, 23, 42, 0.16),
+    0 4px 16px -4px rgba(15, 23, 42, 0.05);
+}
+
+/* Subtle architectural micro-grid + directional studio aurora inside the banner */
+.storefront-body .ps-hero-banner__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(640px 420px at 8% 12%, rgba(59, 130, 246, 0.16), transparent 64%),
+    radial-gradient(520px 380px at 86% 84%, rgba(217, 179, 108, 0.13), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 50%, transparent 100%);
+}
+
+:root[data-theme="light"] .storefront-body .ps-hero-banner__ambient {
+  background:
+    radial-gradient(620px 420px at 10% 10%, rgba(37, 99, 235, 0.08), transparent 64%),
+    radial-gradient(520px 380px at 88% 86%, rgba(217, 179, 108, 0.12), transparent 62%),
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+
+.storefront-body .ps-hero-banner__left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.storefront-body .ps-hero__copy {
+  display: grid;
+}
+
+.storefront-body .ps-ad-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 520ms var(--lg-spring),
+              transform 620ms var(--lg-spring),
+              visibility 520ms;
+}
+
+.storefront-body .ps-ad-copy.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.storefront-body .ps-eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.storefront-body .ps-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0 !important;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   border: 1px solid var(--border-strong) !important;
-  box-shadow: var(--lg-rim), 0 10px 26px -14px rgba(2, 6, 23, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
   border-radius: 999px !important;
 }
 
+:root[data-theme="light"] .storefront-body .ps-eyebrow {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
 .storefront-body .ps-eyebrow__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 0 0 rgba(217, 179, 108, 0.55);
   animation: sapphirePulse 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -370,29 +464,415 @@ body.storefront-body {
   60% { box-shadow: 0 0 0 8px rgba(217, 179, 108, 0); }
 }
 
-.storefront-body .ps-phone-wrap {
-  transition: transform 0.38s var(--lg-spring);
+.storefront-body .ps-slide-index {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.storefront-body .ps-hero__h1 {
+  margin: 0 0 18px !important;
+  font-family: var(--font-head) !important;
+  font-size: clamp(32px, 3.8vw, 54px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.038em !important;
+  line-height: 1.09 !important;
+  text-shadow: none !important;
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 58%, #E7D0A0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme="light"] .storefront-body .ps-hero__h1 {
+  background: linear-gradient(130deg, #0F172A 0%, #1E293B 54%, #2563EB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.storefront-body .ps-hero__sub {
+  margin: 0 0 28px !important;
+  font-size: clamp(14.5px, 1.05vw, 16.5px) !important;
+  line-height: 1.7 !important;
+  color: var(--text-muted) !important;
+  max-width: 46ch !important;
+  text-shadow: none !important;
+}
+
+.storefront-body .ps-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Flagship Trust Pillars beneath Hero CTAs */
+.storefront-body .ps-hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.storefront-body .ps-hero-pillar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.storefront-body .ps-hero-pillar__icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  color: var(--gold);
+  background: rgba(217, 179, 108, 0.10);
+  border: 1px solid rgba(217, 179, 108, 0.22);
+}
+
+:root[data-theme="light"] .storefront-body .ps-hero-pillar__icon {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+.storefront-body .ps-hero-pillar b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.storefront-body .ps-hero-pillar small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Right Sculptural Cinema Stage */
+.storefront-body .ps-hero--flagship .ps-hero__stage {
+  position: relative;
+  z-index: 2;
+  min-height: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.storefront-body .ps-hero--flagship .ps-phone-wrap {
+  position: relative;
+  width: min(100%, 500px) !important;
+  animation: none !important;
+  transition: transform 0.42s var(--lg-spring);
   will-change: transform;
 }
 
-.storefront-body .ps-phone-img.is-active {
-  animation: heroFloat 6.8s ease-in-out infinite;
-  filter: drop-shadow(0 28px 46px rgba(2, 6, 23, 0.55));
+.storefront-body .ps-hero--flagship .ps-phone-glow {
+  position: absolute;
+  inset: -12% -10% !important;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(217, 179, 108, 0.16) 44%, transparent 72%) !important;
+  filter: blur(26px);
+  z-index: 0 !important;
+  pointer-events: none;
+  animation: glowBreathe 6.5s ease-in-out infinite;
 }
 
-.storefront-body .ps-phone-glow {
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, rgba(217, 179, 108, 0.14) 46%, transparent 72%) !important;
-  animation: glowBreathe 6s ease-in-out infinite;
-}
-
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+:root[data-theme="light"] .storefront-body .ps-hero--flagship .ps-phone-glow {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, rgba(217, 179, 108, 0.14) 48%, transparent 72%) !important;
 }
 
 @keyframes glowBreathe {
-  0%, 100% { opacity: 0.65; transform: scale(1); }
-  50% { opacity: 0.92; transform: scale(1.05); }
+  0%, 100% { opacity: 0.65; transform: scale(0.98); }
+  50% { opacity: 0.95; transform: scale(1.04); }
+}
+
+.storefront-body .ps-stage-bezel {
+  position: relative;
+  z-index: 2;
+  padding: 9px;
+  border-radius: 30px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(217, 179, 108, 0.14) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 28px 60px -22px rgba(2, 6, 23, 0.78);
+}
+
+:root[data-theme="light"] .storefront-body .ps-stage-bezel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.88) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 26px 56px -22px rgba(15, 23, 42, 0.28),
+    0 6px 18px -6px rgba(15, 23, 42, 0.10);
+}
+
+.storefront-body .ps-hero--flagship .ps-phone-carousel {
+  position: relative;
+  width: 100% !important;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #070B14;
+}
+
+.storefront-body .ps-stage-viewport {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.storefront-body .ps-hero--flagship .ps-phone-img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.storefront-body .ps-hero--flagship .ps-phone-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  animation: vpKenBurns 8.5s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+.storefront-body .ps-phone-carousel.is-paused .ps-phone-img.is-active {
+  animation-play-state: paused !important;
+}
+
+@keyframes vpKenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.055); }
+}
+
+/* Soft top/bottom cinema scrim inside squircle so floating chrome always reads cleanly */
+.storefront-body .ps-stage-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(6, 9, 18, 0.38) 0%, transparent 26%, transparent 68%, rgba(6, 9, 18, 0.72) 100%);
+}
+
+/* Floating Top-Left Stage Badge (always dark glass over cinema scrim) */
+.storefront-body .ps-stage-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 13, 26, 0.64);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(248, 250, 252, 0.88);
+  font-size: 11.5px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.storefront-body .ps-stage-badge strong {
+  font-family: var(--font-code);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.storefront-body .ps-stage-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #D9B36C;
+}
+
+/* Pro Carousel Controls Pill (always high-contrast dark frosted glass) */
+.storefront-body .ps-hero--flagship .ps-carousel-controls {
+  position: absolute !important;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(8, 13, 26, 0.72) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 28px -10px rgba(2, 6, 23, 0.72) !important;
+}
+
+.storefront-body .ps-carousel-nav,
+.storefront-body .ps-hero--flagship .ps-carousel-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #FFFFFF !important;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--lg-spring);
+}
+
+.storefront-body .ps-carousel-nav:hover,
+.storefront-body .ps-hero--flagship .ps-carousel-toggle:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.06);
+}
+
+.storefront-body .ps-carousel-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-inline: 2px;
+}
+
+.storefront-body .ps-hero--flagship .ps-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 4px;
+}
+
+.storefront-body .ps-hero--flagship .ps-carousel-dots button {
+  position: relative;
+  overflow: hidden;
+  width: 8px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32) !important;
+  cursor: pointer;
+  transition: width 360ms var(--lg-spring), background-color 260ms ease;
+}
+
+.storefront-body .ps-hero--flagship .ps-carousel-dots button:hover {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.storefront-body .ps-hero--flagship .ps-carousel-dots button.is-active {
+  width: 34px !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+.storefront-body .ps-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #FFFFFF, #E7D0A0);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.storefront-body .ps-carousel-dots button.is-active .ps-dot-fill {
+  animation: vpDotProgress var(--slide-duration, 6s) linear forwards;
+}
+
+.storefront-body .ps-phone-carousel.is-paused .ps-carousel-dots button.is-active .ps-dot-fill {
+  animation-play-state: paused;
+}
+
+@keyframes vpDotProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Clean non-clipped centered Scroll Cue below Hero Banner */
+.storefront-body .ps-hero--flagship .ps-scroll-cue {
+  position: static !important;
+  bottom: auto;
+  left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.35s ease;
+}
+
+.storefront-body .ps-hero--flagship .ps-scroll-cue:hover {
+  color: var(--text);
+}
+
+:root[data-theme="light"] .storefront-body .ps-hero--flagship .ps-scroll-cue__track {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+@media (max-width: 980px) {
+  .storefront-body .ps-hero-banner {
+    grid-template-columns: 1fr;
+    border-radius: 26px;
+    padding: 26px 22px;
+    gap: 28px;
+  }
+
+  .storefront-body .ps-hero--flagship .ps-phone-wrap {
+    width: min(100%, 440px) !important;
+  }
+
+  .storefront-body .ps-hero-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .storefront-body .ps-hero-banner {
+    padding: 22px 16px;
+    border-radius: 22px;
+  }
+
+  .storefront-body .ps-hero-pillars {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .storefront-body .ps-stage-bezel {
+    padding: 6px;
+    border-radius: 24px;
+  }
+
+  .storefront-body .ps-hero--flagship .ps-phone-carousel {
+    border-radius: 18px;
+  }
 }
 
 /* ── 3B. EDITORIAL SECTION HEADERS & PERKS ── */
@@ -2380,6 +2860,7 @@ html {
   .storefront-body .ps-phone-img.is-active,
   .storefront-body .ps-phone-glow,
   .storefront-body .ps-eyebrow__dot,
+  .storefront-body .ps-dot-fill,
   .admin-body .admin-notification-count,
   .is-bouncing,
   .admin-notifications[open] .admin-notifications-panel,
@@ -2400,5 +2881,8 @@ html {
   .storefront-body .store-action::before,
   .btn-saas-primary::before {
     display: none !important;
+  }
+  .storefront-body .ps-carousel-dots button.is-active .ps-dot-fill {
+    transform: scaleX(1) !important;
   }
 }

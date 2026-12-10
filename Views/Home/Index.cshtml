@@ -19,61 +19,115 @@
     <button type="button"           data-target="sec-news"     title="Tin tức công nghệ"><i></i></button>
 </nav>
 
-@* ── SEC 1 · HERO ── *@
-<section id="sec-hero" class="ps-hero">
-    <div class="ps-hero__copy" data-ad-copy-stack>
-        @for (var i = 0; i < Model.QuangCao.Count; i++)
-        {
-            var ad = Model.QuangCao[i];
-            <article class="ps-ad-copy @(i == 0 ? "is-active" : "")" data-ad-copy data-duration="@ad.ThoiGianChuyenGiay">
-                <div class="ps-eyebrow">
-                    <span class="ps-eyebrow__dot"></span>
-                    Showroom Flagship Chính Hãng
+@* ── SEC 1 · EDITORIAL FLAGSHIP HERO BANNER ── *@
+<section id="sec-hero" class="ps-hero ps-hero--flagship">
+    <div class="ps-hero-banner">
+        <div class="ps-hero-banner__ambient" aria-hidden="true"></div>
+
+        <div class="ps-hero-banner__left">
+            <div class="ps-hero__copy" data-ad-copy-stack>
+                @for (var i = 0; i < Model.QuangCao.Count; i++)
+                {
+                    var ad = Model.QuangCao[i];
+                    var slideNo = (i + 1).ToString("D2");
+                    var totalNo = Model.QuangCao.Count.ToString("D2");
+                    <article class="ps-ad-copy @(i == 0 ? "is-active" : "")" data-ad-copy data-duration="@ad.ThoiGianChuyenGiay">
+                        <div class="ps-eyebrow-row">
+                            <div class="ps-eyebrow">
+                                <span class="ps-eyebrow__dot"></span>
+                                <span>Showroom Flagship Chính Hãng</span>
+                            </div>
+                            <span class="ps-slide-index" aria-hidden="true">@slideNo / @totalNo</span>
+                        </div>
+                        @if (i == 0)
+                        {
+                            <h1 class="ps-hero__h1">@ad.TieuDe</h1>
+                        }
+                        else
+                        {
+                            <h2 class="ps-hero__h1">@ad.TieuDe</h2>
+                        }
+                        <p class="ps-hero__sub">@ad.MoTa</p>
+                        @if (promotions.FirstOrDefault(x => x.Code == ad.PromotionCode) is { } promotion) { <partial name="_PromotionBanner" model="promotion" /> }
+                        <div class="ps-hero__actions">
+                            <a href="#sec-flash" class="store-action">
+                                <span>Khám phá bộ sưu tập</span>
+                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                            </a>
+                            <a asp-controller="DienThoai" asp-action="Index" class="store-action store-action--quiet">
+                                <span>Xem toàn bộ máy</span>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <div class="ps-hero-pillars" aria-label="Cam kết showroom">
+                <div class="ps-hero-pillar">
+                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></span>
+                    <div><b>100% Chính hãng</b><small>Nguyên bản &amp; minh bạch</small></div>
                 </div>
-                <h1 class="ps-hero__h1">@ad.TieuDe</h1>
-                <p class="ps-hero__sub">@ad.MoTa</p>
-                @if (promotions.FirstOrDefault(x => x.Code == ad.PromotionCode) is { } promotion) { <partial name="_PromotionBanner" model="promotion" /> }
-                <div class="ps-hero__actions">
-                    <a href="#sec-flash" class="store-action">
-                        <span>Khám phá bộ sưu tập</span>
-                        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                    </a>
-                    <a asp-controller="DienThoai" asp-action="Index" class="store-action store-action--quiet">
-                        <span>Xem toàn bộ máy</span>
-                    </a>
+                <div class="ps-hero-pillar">
+                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-barcode"></i></span>
+                    <div><b>Chuẩn từng IMEI</b><small>Kiểm tra máy trước khi nhận</small></div>
                 </div>
-            </article>
-        }
-    </div>
-    <div class="ps-hero__stage">
-        <div class="ps-phone-wrap">
-            @if (Model.QuangCao.Count > 0)
-            {
-                <div class="ps-phone-carousel" data-carousel aria-label="Banner quảng cáo và tin công nghệ">
-                    @for (var i = 0; i < Model.QuangCao.Count; i++)
-                    {
-                        var ad = Model.QuangCao[i];
-                        <img src="@ad.HinhAnh" alt="@ad.TieuDe" class="ps-phone-img @(i == 0 ? "is-active" : "")" data-duration="@ad.ThoiGianChuyenGiay" loading="@(i == 0 ? "eager" : "lazy")" />
-                    }
-                    <div class="ps-carousel-controls" aria-label="Điều khiển banner">
-                        <button type="button" class="ps-carousel-toggle" data-carousel-toggle aria-label="Tạm dừng trình chiếu" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-                        <div class="ps-carousel-dots" role="group" aria-label="Chọn banner">
-                            @for (var i = 0; i < Model.QuangCao.Count; i++)
-                            {
-                                <button type="button" class="@(i == 0 ? "is-active" : "")" data-slide-to="@i" aria-label="Banner @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")"></button>
-                            }
+                <div class="ps-hero-pillar">
+                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+                    <div><b>Tư vấn 1-1</b><small>Chọn cấu hình tối ưu</small></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ps-hero__stage">
+            <div class="ps-phone-wrap">
+                <div class="ps-phone-glow" aria-hidden="true"></div>
+                @if (Model.QuangCao.Count > 0)
+                {
+                    <div class="ps-stage-bezel">
+                        <div class="ps-phone-carousel" data-carousel aria-label="Banner quảng cáo và tin công nghệ">
+                            <div class="ps-stage-viewport">
+                                @for (var i = 0; i < Model.QuangCao.Count; i++)
+                                {
+                                    var ad = Model.QuangCao[i];
+                                    <img src="@ad.HinhAnh" alt="@ad.TieuDe" class="ps-phone-img @(i == 0 ? "is-active" : "")" data-duration="@ad.ThoiGianChuyenGiay" loading="@(i == 0 ? "eager" : "lazy")" />
+                                }
+                                <div class="ps-stage-scrim" aria-hidden="true"></div>
+                            </div>
+
+                            <div class="ps-stage-badge" aria-hidden="true">
+                                <span class="ps-stage-badge__dot"></span>
+                                <strong data-slide-counter>01 / @Model.QuangCao.Count.ToString("D2")</strong>
+                                <span>Flagship Edition</span>
+                            </div>
+
+                            <div class="ps-carousel-controls" aria-label="Điều khiển banner">
+                                <button type="button" class="ps-carousel-nav" data-carousel-prev aria-label="Banner trước">
+                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <div class="ps-carousel-dots" role="group" aria-label="Chọn banner">
+                                    @for (var i = 0; i < Model.QuangCao.Count; i++)
+                                    {
+                                        var dur = Model.QuangCao[i].ThoiGianChuyenGiay > 0 ? Model.QuangCao[i].ThoiGianChuyenGiay : 6;
+                                        <button type="button" class="@(i == 0 ? "is-active" : "")" data-slide-to="@i" style="--slide-duration: @(dur)s" aria-label="Banner @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")"><i class="ps-dot-fill" aria-hidden="true"></i></button>
+                                    }
+                                </div>
+                                <button type="button" class="ps-carousel-nav" data-carousel-next aria-label="Banner tiếp theo">
+                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                                <span class="ps-carousel-sep" aria-hidden="true"></span>
+                                <button type="button" class="ps-carousel-toggle" data-carousel-toggle aria-label="Tạm dừng trình chiếu" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+                            </div>
                         </div>
                     </div>
-                </div>
-            }
-            <div class="ps-phone-glow"></div>
+                }
+            </div>
         </div>
     </div>
 
-    <div class="ps-scroll-cue" aria-hidden="true">
+    <a href="#sec-flash" class="ps-scroll-cue" aria-label="Cuộn xuống xem sản phẩm">
         <span class="ps-scroll-cue__track"><i></i></span>
         <span class="ps-scroll-cue__label">Cuộn xuống</span>
-    </div>
+    </a>
 </section>
 
 @* ── SEC 2 · PERKS & CAM KẾT CHÍNH HÃNG ── *@
