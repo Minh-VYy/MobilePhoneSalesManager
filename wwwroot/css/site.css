@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+/* Fonts loaded via <link> in shared layouts (Be Vietnam Pro + Inter + Fira Code) */
 
 :root {
   box-sizing: border-box;
@@ -27,8 +27,8 @@
   --radius-md: 14px;
   --radius-sm: 9px;
 
-  --font-head: 'DM Sans', -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Be Vietnam Pro', 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Be Vietnam Pro', 'Inter', -apple-system, 'Segoe UI', sans-serif;
   --font-code: 'Fira Code', 'SFMono-Regular', Consolas, monospace;
 }
 

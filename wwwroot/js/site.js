@@ -1,26 +1,36 @@
-// Theme Toggle & Dark/Light Mode Preference
+// Theme Toggle & Dark/Light Mode Preference (scoped separately for Storefront vs Admin)
 (function () {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
+        const isAdmin = document.body.classList.contains('admin-body');
+        const storageKey = isAdmin ? 'admin-theme' : 'storefront-theme';
+        const fallbackTheme = isAdmin ? 'light' : 'dark';
+        const savedTheme = localStorage.getItem(storageKey) || (!isAdmin ? localStorage.getItem('theme') : null) || fallbackTheme;
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
+            const syncIcon = (theme) => {
+                const icon = themeBtn.querySelector('i');
+                if (icon) {
+                    icon.className = theme === 'dark' ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+                }
+            };
+            syncIcon(savedTheme);
             themeBtn.addEventListener('click', function () {
-                const currentTheme = document.documentElement.getAttribute('data-theme') || 
-                    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                const currentTheme = document.documentElement.getAttribute('data-theme') || fallbackTheme;
                 const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-                
+
                 document.documentElement.setAttribute('data-theme', nextTheme);
-                localStorage.setItem('theme', nextTheme);
+                try {
+                    localStorage.setItem(storageKey, nextTheme);
+                    if (!isAdmin) localStorage.setItem('theme', nextTheme);
+                } catch (_) { }
+                syncIcon(nextTheme);
                 showToast(`Đã chuyển sang giao diện ${nextTheme === 'light' ? 'Sáng' : 'Tối'}`);
             });
         }
     });
 })();
-
 // Toast notification helper
 function showToast(message) {
     let toast = document.getElementById('app-toast');

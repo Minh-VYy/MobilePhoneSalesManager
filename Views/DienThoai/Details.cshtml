@@ -29,10 +29,6 @@
                 <div class="phone-gallery__fallback" hidden><i class="fa-solid fa-mobile-screen-button"></i><span>Ảnh sản phẩm đang được cập nhật</span></div>
             </div>
             <div class="phone-gallery__caption"><span>@meta.ModelSeries</span>@if (User.IsInRole("Admin")) { <span>Mã sản phẩm · <span data-variant-caption-id>@phone.MaSP</span></span> }</div>
-            @if (User.IsInRole("Admin"))
-            {
-                <div class="barcode-card-strip" data-variant-barcode data-barcode="@phone.MaSP" data-barcode-height="36" data-barcode-preview="@phone.MaSP" data-barcode-title="@phone.TenSP" title="Bấm để phóng to hoặc tải mã vạch sản phẩm"></div>
-            }
         </section>
 
         <section class="phone-buy-panel glass" id="product-options">

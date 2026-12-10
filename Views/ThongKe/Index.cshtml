@@ -30,8 +30,16 @@
 </header>
 <partial name="_AdminQuickActions" />
 <div asp-validation-summary="All" class="admin-form-errors" role="alert"></div>
-<p class="overview-comparison-range"><span>Kỳ hiện tại: <b>@Model.TuNgay.ToString("dd/MM/yyyy") – @Model.DenNgay.ToString("dd/MM/yyyy")</b></span><span>So sánh với: <b>@Model.TuNgayKyTruoc.ToString("dd/MM/yyyy") – @Model.DenNgayKyTruoc.ToString("dd/MM/yyyy")</b> (@Model.SoNgay ngày)</span></p>
-<p class="overview-source-note">Doanh thu tiền sản phẩm sau giảm giá đã lưu trong đơn. Ghi nhận khi chốt hóa đơn tại quầy hoặc giao đơn online thành công; chưa bao gồm tính lợi nhuận.</p>
+<div class="overview-context-bar">
+    <div class="overview-context-ranges">
+        <span>Kỳ hiện tại: <b>@Model.TuNgay.ToString("dd/MM/yyyy") – @Model.DenNgay.ToString("dd/MM/yyyy")</b></span>
+        <span>So sánh với: <b>@Model.TuNgayKyTruoc.ToString("dd/MM/yyyy") – @Model.DenNgayKyTruoc.ToString("dd/MM/yyyy")</b> (@Model.SoNgay ngày)</span>
+    </div>
+    <details class="overview-methodology">
+        <summary><i class="fa-regular fa-circle-question" aria-hidden="true"></i> Cách tính doanh thu</summary>
+        <p>Doanh thu tiền sản phẩm sau giảm giá đã lưu trong đơn. Ghi nhận khi chốt hóa đơn tại quầy hoặc giao đơn online thành công; chưa bao gồm tính lợi nhuận.</p>
+    </details>
+</div>
 @if (Model.SoGiaoDich == 0 && Model.NgayGiaoDichGanNhat is { } latest)
 {
     <p class="overview-period-empty">Không có giao dịch hoàn tất trong kỳ này. Giao dịch gần nhất: <b>@latest.ToString("dd/MM/yyyy")</b>. <a asp-action="Index" asp-route-days="0" asp-route-from="@latest.AddDays(-Math.Min(6, latest.DayNumber)).ToString("yyyy-MM-dd")" asp-route-to="@latest.ToString("yyyy-MM-dd")">Xem 7 ngày gần giao dịch mới nhất</a></p>

@@ -17,7 +17,7 @@
   --border-light: #F0F2F5;
   --border-default: #E2E8F0;
   --border-strong: #CBD5E1;
-  --border-focus: #1677FF;
+  --border-focus: #2F6FED;
 
   /* Text hierarchy */
   --text-title: #0F172A;
@@ -25,11 +25,11 @@
   --text-muted: #64748B;
   --text-faint: #94A3B8;
 
-  /* Primary Brand: Trust Royal Blue */
-  --primary-blue: #1677FF;
-  --primary-blue-hover: #0958D9;
-  --primary-blue-subtle: #E6F4FF;
-  --primary-blue-ring: rgba(22, 119, 255, 0.16);
+  /* Primary Brand: Unified Flagship Royal Blue */
+  --primary-blue: #2F6FED;
+  --primary-blue-hover: #2458C7;
+  --primary-blue-subtle: #EBF2FF;
+  --primary-blue-ring: rgba(47, 111, 237, 0.18);
 
   /* Status Tokens */
   --status-success: #10B981;
@@ -55,7 +55,7 @@
   --shadow-modal: 0 24px 48px -12px rgba(16, 24, 40, 0.18);
 
   /* Typography */
-  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-sans: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-family-mono: 'Fira Code', Consolas, monospace;
 
   /* Radii */

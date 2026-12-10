@@ -34,8 +34,10 @@
 <html lang="vi" data-theme="light">
 <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>@ViewData["Title"] · Smart Phone Solutions</title>
+    <title>@ViewData["Title"] · PhoneStore Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" />
+    <script>(function(){try{var t=localStorage.getItem('admin-theme')||'light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-theme.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-workspace.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/visual-polish.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
@@ -44,9 +46,9 @@
 <div class="admin-shell">
     <aside class="admin-sidebar" id="adminSidebar" aria-label="Điều hướng quản trị">
         <div class="admin-sidebar-brand">
-            <a asp-controller="ThongKe" asp-action="Index" class="admin-sidebar-header" aria-label="Trang quản trị Smart Phone Solutions">
-                <img src="~/images/logo.png" asp-append-version="true" class="admin-brand-logo" width="56" height="56" alt="Smart Phone Solutions" />
-                <span class="admin-brand-title"><strong>Smart Phone Solutions</strong><small>Quản trị cửa hàng</small></span>
+            <a asp-controller="ThongKe" asp-action="Index" class="admin-sidebar-header" aria-label="Trang quản trị PhoneStore">
+                <img src="~/images/logo.png" asp-append-version="true" class="admin-brand-logo" width="56" height="56" alt="PhoneStore" />
+                <span class="admin-brand-title"><strong>PhoneStore</strong><small>Quản trị hệ thống</small></span>
             </a>
             <button type="button" class="admin-icon-btn admin-menu-toggle" data-admin-close aria-label="Đóng điều hướng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
@@ -91,7 +93,7 @@
         </main>
     </div>
 </div>
-<script src="~/js/account.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script><script src="~/js/admin-workspace.js" asp-append-version="true"></script><script src="~/js/support-chat.js" asp-append-version="true"></script><script src="~/js/camera-scanner.js" asp-append-version="true"></script><script src="~/js/barcode-generator.js" asp-append-version="true"></script>
+<script src="~/js/account.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script><script src="~/js/admin-workspace.js" asp-append-version="true"></script><script src="~/js/visual-polish.js" asp-append-version="true"></script><script src="~/js/support-chat.js" asp-append-version="true"></script><script src="~/js/camera-scanner.js" asp-append-version="true"></script><script src="~/js/barcode-generator.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
