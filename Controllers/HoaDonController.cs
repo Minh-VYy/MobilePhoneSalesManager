@@ -12,17 +12,20 @@ namespace QuanLyBanDienThoai.Controllers
         private readonly DienThoaiXmlService _dienThoaiService;
         private readonly XmlValidationService _validationService;
         private readonly XsltTransformService _xsltService;
+        private readonly BankAccountXmlService _bankAccounts;
 
         public HoaDonController(
             HoaDonXmlService hoaDonService,
             DienThoaiXmlService dienThoaiService,
             XmlValidationService validationService,
-            XsltTransformService xsltService)
+            XsltTransformService xsltService,
+            BankAccountXmlService bankAccounts)
         {
             _hoaDonService = hoaDonService;
             _dienThoaiService = dienThoaiService;
             _validationService = validationService;
             _xsltService = xsltService;
+            _bankAccounts = bankAccounts;
         }
 
         // Danh sách tất cả hóa đơn XML
@@ -37,6 +40,7 @@ namespace QuanLyBanDienThoai.Controllers
         public IActionResult Create()
         {
             ViewBag.PhoneList = _dienThoaiService.GetAll();
+            ViewBag.BankAccounts = _bankAccounts.GetActive();
             return View(new CreateHoaDonInputModel { NhanVien = User.FindFirst("DisplayName")?.Value ?? User.Identity!.Name! });
         }
 
@@ -49,6 +53,7 @@ namespace QuanLyBanDienThoai.Controllers
             if (!ModelState.IsValid)
             {
                 ViewBag.PhoneList = _dienThoaiService.GetAll();
+                ViewBag.BankAccounts = _bankAccounts.GetActive();
                 return View(input);
             }
 
@@ -62,6 +67,7 @@ namespace QuanLyBanDienThoai.Controllers
             ViewBag.ErrorMessage = message;
             ViewBag.ValidationResult = valResult;
             ViewBag.PhoneList = _dienThoaiService.GetAll();
+            ViewBag.BankAccounts = _bankAccounts.GetActive();
             return View(input);
         }
 

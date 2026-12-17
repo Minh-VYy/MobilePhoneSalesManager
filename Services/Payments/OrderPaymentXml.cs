@@ -23,6 +23,7 @@ public static class OrderPaymentXml
             Amount = (decimal?)payment.Element("Amount") ?? fallbackAmount,
             ExpiresAt = ParseDate((string?)payment.Element("ExpiresAt")),
             PaidAt = ParseDate((string?)payment.Element("PaidAt")),
+            BankAccountId = (string?)payment.Attribute("bankAccountId"),
             Attempts = payment.Element("Attempts")?.Elements("Attempt").Select(ReadAttempt).ToList() ?? []
         };
     }
@@ -30,6 +31,7 @@ public static class OrderPaymentXml
     public static XElement ToElement(OrderPayment payment) => new(PaymentTag,
         new XAttribute("method", payment.Method),
         new XAttribute("status", payment.Status),
+        Optional("bankAccountId", payment.BankAccountId),
         new XElement("Amount", payment.Amount.ToString("0", CultureInfo.InvariantCulture)),
         payment.ExpiresAt is { } expires ? new XElement("ExpiresAt", expires.ToString("O")) : null,
         payment.PaidAt is { } paid ? new XElement("PaidAt", paid.ToString("O")) : null,

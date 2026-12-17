@@ -1,7 +1,23 @@
 @model CustomerOrderRequestModel
 @inject QuanLyBanDienThoai.Services.CustomerOrderService Orders
+@inject QuanLyBanDienThoai.Services.BankAccountXmlService BankAccounts
 @inject Microsoft.Extensions.Options.IOptions<QuanLyBanDienThoai.Services.Payments.VnPayOptions> VnPay
-@{ ViewData["Title"] = "Giỏ hàng"; Layout = "_LayoutUser"; var onlinePayment = Orders.IsOnlinePaymentAvailable; var paymentMethod = onlinePayment && Model.PaymentMethod == PaymentMethods.VnPay ? PaymentMethods.VnPay : PaymentMethods.Cod; }
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    Layout = "_LayoutUser";
+    var onlinePayment = Orders.IsOnlinePaymentAvailable;
+    var activeBanks = BankAccounts.GetActive();
+    var bankTransferAvailable = activeBanks.Count > 0;
+    var paymentMethod = Model.PaymentMethod switch
+    {
+        PaymentMethods.VnPay when onlinePayment => PaymentMethods.VnPay,
+        PaymentMethods.VietQr when bankTransferAvailable => PaymentMethods.VietQr,
+        _ => PaymentMethods.Cod
+    };
+    var selectedBankId = activeBanks.FirstOrDefault(x => string.Equals(x.Id, Model.BankAccountId, StringComparison.OrdinalIgnoreCase))?.Id
+                         ?? activeBanks.FirstOrDefault(x => x.IsDefault)?.Id
+                         ?? activeBanks.FirstOrDefault()?.Id ?? "";
+}
 <section class="phone-cart-page" data-cart-page data-catalog-base="@Url.Content("~/DienThoai/")" data-quote-url="@Url.Action("Quote", "Orders")" data-cart-user="@User.IsInRole("User").ToString().ToLowerInvariant()">
     <nav class="phone-detail-breadcrumb" aria-label="Điều hướng"><a asp-controller="Home" asp-action="Index">Trang chủ</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>Giỏ hàng</span></nav>
     <header class="phone-cart-heading"><h1>Giỏ hàng</h1><p>Kiểm tra phiên bản, số lượng và thông tin nhận hàng.</p></header>
@@ -26,6 +42,28 @@
                 <fieldset class="cart-payment">
                     <legend>Phương thức thanh toán</legend>
                     <label class="cart-payment-option"><input type="radio" name="PaymentMethod" value="@PaymentMethods.Cod" checked="@(paymentMethod == PaymentMethods.Cod)" /><span><b>Thanh toán khi nhận hàng (COD)</b><small>Cửa hàng liên hệ xác nhận đơn và chi phí giao hàng trước khi gửi.</small></span></label>
+                    @if (bankTransferAvailable)
+                    {
+                        <label class="cart-payment-option"><input type="radio" name="PaymentMethod" value="@PaymentMethods.VietQr" checked="@(paymentMethod == PaymentMethods.VietQr)" /><span><b>Chuyển khoản ngân hàng (Mã VietQR)</b><small>Hiển thị mã QR động tự điền sẵn số tiền &amp; mã đơn hàng sau khi đặt. Hỗ trợ @activeBanks.Count tài khoản ngân hàng.</small></span></label>
+                        <div id="cart-vietqr-bank-picker" style="margin: 6px 0 4px 26px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: rgba(47,111,237,.05);" hidden="@(paymentMethod != PaymentMethods.VietQr)">
+                            <label for="cartBankAccountSelect" style="margin:0; font-size:12.5px; font-weight:600; display:block;">
+                                Chọn tài khoản ngân hàng nhận chuyển khoản
+                                <select id="cartBankAccountSelect" name="BankAccountId" style="margin-top:6px; width:100%; padding:8px 10px; border-radius:8px; border:1px solid rgba(148,163,184,.45); background:#fff; color:#0f172a; font-size:13px;">
+                                    @foreach (var bank in activeBanks)
+                                    {
+                                        if (string.Equals(bank.Id, selectedBankId, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <option value="@bank.Id" selected>@bank.BankName · @bank.AccountNumber (@bank.AccountName)</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@bank.Id">@bank.BankName · @bank.AccountNumber (@bank.AccountName)</option>
+                                        }
+                                    }
+                                </select>
+                            </label>
+                        </div>
+                    }
                     @if (onlinePayment)
                     {
                         <label class="cart-payment-option"><input type="radio" name="PaymentMethod" value="@PaymentMethods.VnPay" checked="@(paymentMethod == PaymentMethods.VnPay)" /><span><b>Thanh toán online qua VNPay</b><small>Thẻ ATM nội địa, thẻ quốc tế hoặc QR. Thanh toán trong @VnPay.Value.ExpireMinutes phút; đơn đã thanh toán được xác nhận ngay.</small></span></label>
@@ -42,3 +80,16 @@
         </aside>
     </div>
 </section>
+<script>
+    (() => {
+        const picker = document.getElementById('cart-vietqr-bank-picker');
+        if (!picker) return;
+        const radios = document.querySelectorAll('input[name="PaymentMethod"]');
+        const sync = () => {
+            const checked = document.querySelector('input[name="PaymentMethod"]:checked');
+            picker.hidden = !checked || checked.value !== '@PaymentMethods.VietQr';
+        };
+        radios.forEach(r => r.addEventListener('change', sync));
+        sync();
+    })();
+</script>

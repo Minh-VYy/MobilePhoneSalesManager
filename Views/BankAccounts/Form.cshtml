@@ -1,0 +1,215 @@
+@model BankAccountInput
+@using System.Text.Json
+@{
+    var isEdit = (bool)(ViewBag.IsEdit ?? false);
+    var banks = ViewBag.Banks as IReadOnlyList<BankCatalogItem> ?? QuanLyBanDienThoai.Services.BankAccountXmlService.SupportedBanks;
+    ViewData["Title"] = isEdit ? "Chỉnh sửa tài khoản QR" : "Thêm tài khoản QR ngân hàng";
+}
+
+<header class="overview-heading">
+    <div>
+        <p class="overview-eyebrow">Tài khoản QR ngân hàng</p>
+        <h1>@(isEdit ? "Chỉnh sửa tài khoản ngân hàng" : "Thêm tài khoản ngân hàng của bạn")</h1>
+        <p>Nhập ngân hàng và số tài khoản của bạn để hệ thống tự động sinh <strong>VietQR động</strong> theo số tiền đơn hàng, hoặc tải ảnh QR cá nhân lên.</p>
+    </div>
+    <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách tài khoản</a>
+</header>
+
+<div class="admin-data-grid" style="align-items:start;">
+    <section class="admin-card">
+        <header class="overview-section-heading">
+            <div>
+                <h2>Thông tin tài khoản nhận tiền</h2>
+                <p>Hệ thống lưu vào <code>Data/BankAccounts.xml</code> và kiểm chuẩn XSD trước khi lưu.</p>
+            </div>
+        </header>
+
+        <form asp-action="Save" method="post" enctype="multipart/form-data" class="admin-form-grid" id="bankAccountForm">
+            <div asp-validation-summary="All" class="admin-form-errors admin-form-field--full" role="alert"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ExistingCustomQrImage" />
+
+            <div class="admin-form-field admin-form-field--full">
+                <label asp-for="BankCode">Ngân hàng (chuẩn NAPAS 247) *</label>
+                <select asp-for="BankCode" class="form-select" id="bankCodeSelect">
+                    @foreach (var b in banks)
+                    {
+                        <option value="@b.Code" data-bin="@b.Bin" data-name="@b.FullName">@b.FullName @(!string.IsNullOrEmpty(b.Bin) ? $"· BIN {b.Bin}" : "")</option>
+                    }
+                </select>
+                <span asp-validation-for="BankCode" class="field-error"></span>
+            </div>
+
+            <div class="admin-form-field admin-form-field--full" id="customBankNameWrap" hidden>
+                <label asp-for="CustomBankName">Tên ngân hàng / Ví điện tử *</label>
+                <input asp-for="CustomBankName" class="form-input" placeholder="Ví dụ: MoMo, ZaloPay, Cake..." />
+            </div>
+
+            <div class="admin-form-field">
+                <label asp-for="AccountNumber">Số tài khoản *</label>
+                <input asp-for="AccountNumber" class="form-input" id="accountNumberInput" placeholder="Ví dụ: 0901234567" autocomplete="off" spellcheck="false" required />
+                <small>4–32 ký tự chữ hoặc số, không có khoảng trắng.</small>
+                <span asp-validation-for="AccountNumber" class="field-error"></span>
+            </div>
+
+            <div class="admin-form-field">
+                <label asp-for="AccountName">Tên chủ tài khoản *</label>
+                <input asp-for="AccountName" class="form-input" id="accountNameInput" placeholder="NGUYEN VAN A" autocomplete="off" required />
+                <small>Nên viết in hoa không dấu như trên thẻ ngân hàng.</small>
+                <span asp-validation-for="AccountName" class="field-error"></span>
+            </div>
+
+            <div class="admin-form-field">
+                <label asp-for="Branch">Chi nhánh (tùy chọn)</label>
+                <input asp-for="Branch" class="form-input" placeholder="Ví dụ: Chi nhánh Đà Nẵng" />
+            </div>
+
+            <div class="admin-form-field">
+                <label asp-for="QrTemplate">Mẫu hiển thị VietQR</label>
+                <select asp-for="QrTemplate" class="form-select" id="qrTemplateSelect">
+                    <option value="compact2">Compact 2 (QR + Logo + STK + Số tiền — Khuyên dùng)</option>
+                    <option value="compact">Compact (QR + Logo ngân hàng)</option>
+                    <option value="qr_only">QR Only (Chỉ mã QR gọn)</option>
+                    <option value="print">Print (Bản khổ đứng in tại quầy)</option>
+                </select>
+            </div>
+
+            <div class="admin-form-field admin-form-field--full">
+                <label asp-for="Label">Nhãn gợi nhớ (tùy chọn)</label>
+                <input asp-for="Label" class="form-input" placeholder="Ví dụ: Tài khoản cá nhân nhận thanh toán nhanh" />
+            </div>
+
+            <div class="admin-form-field admin-form-field--full" style="padding-top:8px; border-top:1px solid var(--border-default);">
+                <label for="customQrFile">Tải ảnh mã QR riêng của bạn (tùy chọn — PNG/JPG/WebP ≤ 2MB)</label>
+                <input type="file" id="customQrFile" name="customQrFile" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="form-input" />
+                <small>Nếu bỏ trống, hệ thống <strong>tự động tạo mã VietQR động</strong> điền sẵn đúng số tiền và mã đơn hàng. Chỉ tải ảnh lên khi bạn muốn hiển thị ảnh QR tĩnh của riêng mình (ví dụ QR MoMo / ngân hàng riêng).</small>
+                @if (!string.IsNullOrWhiteSpace(Model.ExistingCustomQrImage))
+                {
+                    <label class="admin-check-field" style="margin-top:8px;">
+                        <input asp-for="RemoveCustomQrImage" id="removeCustomQrCheck" />
+                        Gỡ ảnh QR đang tải lên để quay lại dùng <strong>VietQR động</strong>
+                    </label>
+                }
+            </div>
+
+            <label class="admin-check-field">
+                <input asp-for="IsActive" />
+                Bật hiển thị cho khách hàng &amp; thu ngân POS
+            </label>
+
+            <label class="admin-check-field">
+                <input asp-for="IsDefault" />
+                Đặt làm tài khoản QR mặc định
+            </label>
+
+            <footer class="admin-panel-footer admin-form-field--full" style="margin-top:6px;">
+                <button type="submit" class="btn-saas btn-saas-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @(isEdit ? "Lưu thay đổi" : "Thêm tài khoản QR")</button>
+                <a asp-action="Index" class="btn-saas btn-saas-secondary">Hủy</a>
+            </footer>
+        </form>
+    </section>
+
+    <section class="admin-card" style="text-align:center;">
+        <header class="overview-section-heading" style="text-align:left;">
+            <div>
+                <h2>Xem trước mã QR trực tiếp</h2>
+                <p id="qrPreviewSubtitle">Mở app ngân hàng quét thử ngay để kiểm tra chính xác STK &amp; tên chủ tài khoản.</p>
+            </div>
+        </header>
+
+        <div style="max-width:300px; margin:0 auto; background:#fff; border:1px solid var(--border-default); border-radius:16px; padding:14px;">
+            <img id="qrPreviewImg" alt="Xem trước mã QR thanh toán" style="width:100%; height:auto; display:none; border-radius:8px;" />
+            <p id="qrPreviewPlaceholder" style="color:var(--text-muted); font-size:13px; padding:48px 12px; margin:0;">Nhập số tài khoản hợp lệ hoặc chọn ảnh QR để xem trước.</p>
+        </div>
+
+        <dl class="admin-info-list" style="text-align:left; margin-top:16px;">
+            <div><dt>Ngân hàng</dt><dd id="previewBankName">—</dd></div>
+            <div><dt>Số tài khoản</dt><dd id="previewAccNum" style="font-family:var(--font-family-mono); font-weight:700;">—</dd></div>
+            <div><dt>Chủ tài khoản</dt><dd id="previewAccName">—</dd></div>
+            <div><dt>Số tiền thử nghiệm</dt><dd>10.000 ₫ · Nội dung: <code>TEST PHONESTORE</code></dd></div>
+        </dl>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const bankSelect = document.getElementById('bankCodeSelect');
+            const customBankWrap = document.getElementById('customBankNameWrap');
+            const accNumInput = document.getElementById('accountNumberInput');
+            const accNameInput = document.getElementById('accountNameInput');
+            const tplSelect = document.getElementById('qrTemplateSelect');
+            const fileInput = document.getElementById('customQrFile');
+            const removeCheck = document.getElementById('removeCustomQrCheck');
+            const existingCustom = @Html.Raw(JsonSerializer.Serialize(Model.ExistingCustomQrImage ?? ""));
+
+            const img = document.getElementById('qrPreviewImg');
+            const placeholder = document.getElementById('qrPreviewPlaceholder');
+            const subtitle = document.getElementById('qrPreviewSubtitle');
+            const pBank = document.getElementById('previewBankName');
+            const pNum = document.getElementById('previewAccNum');
+            const pName = document.getElementById('previewAccName');
+            let uploadedBlobUrl = null;
+
+            function updatePreview() {
+                const opt = bankSelect.options[bankSelect.selectedIndex];
+                const code = bankSelect.value;
+                const bin = opt?.dataset.bin || '';
+                const bankName = opt?.dataset.name || code;
+                const accNum = (accNumInput.value || '').replace(/\s+/g, '');
+                const accName = (accNameInput.value || '').trim().toUpperCase();
+                const tpl = tplSelect.value || 'compact2';
+
+                customBankWrap.hidden = code !== 'OTHER';
+                pBank.textContent = bankName;
+                pNum.textContent = accNum || '—';
+                pName.textContent = accName || '—';
+
+                const useExisting = existingCustom && !(removeCheck && removeCheck.checked);
+                if (uploadedBlobUrl) {
+                    img.src = uploadedBlobUrl;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    subtitle.textContent = 'Đang xem trước ảnh QR bạn vừa chọn tải lên.';
+                    return;
+                }
+                if (useExisting) {
+                    img.src = existingCustom;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    subtitle.textContent = 'Đang dùng ảnh QR tùy chỉnh đã lưu.';
+                    return;
+                }
+                if (code !== 'OTHER' && /^[A-Za-z0-9]{4,32}$/.test(accNum)) {
+                    const bankId = bin || code;
+                    const qs = new URLSearchParams({ amount: '10000', addInfo: 'TEST PHONESTORE' });
+                    if (accName) qs.set('accountName', accName);
+                    img.src = `https://img.vietqr.io/image/${encodeURIComponent(bankId)}-${encodeURIComponent(accNum)}-${encodeURIComponent(tpl)}.png?${qs.toString()}`;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    subtitle.textContent = 'VietQR động (NAPAS 247) — mở app ngân hàng quét thử ngay.';
+                    return;
+                }
+                img.style.display = 'none';
+                placeholder.style.display = 'block';
+                subtitle.textContent = code === 'OTHER'
+                    ? 'Vui lòng chọn tệp ảnh QR của bạn để tải lên.'
+                    : 'Nhập số tài khoản hợp lệ (4–32 ký tự) để sinh VietQR tự động.';
+            }
+
+            fileInput?.addEventListener('change', () => {
+                if (uploadedBlobUrl) { URL.revokeObjectURL(uploadedBlobUrl); uploadedBlobUrl = null; }
+                const f = fileInput.files?.[0];
+                if (f) uploadedBlobUrl = URL.createObjectURL(f);
+                updatePreview();
+            });
+
+            [bankSelect, accNumInput, accNameInput, tplSelect, removeCheck].forEach(el => {
+                el?.addEventListener('input', updatePreview);
+                el?.addEventListener('change', updatePreview);
+            });
+            updatePreview();
+        })();
+    </script>
+}

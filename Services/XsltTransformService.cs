@@ -19,7 +19,10 @@ namespace QuanLyBanDienThoai.Services
             _contentRootPath = contentRootPath;
         }
 
-        public string TransformXmlToHtml(string xmlRelativePath, string xsltRelativePath)
+        public string TransformXmlToHtml(string xmlRelativePath, string xsltRelativePath) =>
+            TransformXmlToHtml(xmlRelativePath, xsltRelativePath, null);
+
+        public string TransformXmlToHtml(string xmlRelativePath, string xsltRelativePath, IDictionary<string, object>? parameters)
         {
             string xmlPath = Path.Combine(_contentRootPath, xmlRelativePath);
             string xsltPath = Path.Combine(_contentRootPath, xsltRelativePath);
@@ -34,10 +37,27 @@ namespace QuanLyBanDienThoai.Services
                 XslCompiledTransform xslt = new XslCompiledTransform();
                 xslt.Load(xsltPath);
 
+                XsltArgumentList? argList = null;
+                if (parameters is { Count: > 0 })
+                {
+                    argList = new XsltArgumentList();
+                    foreach (var kv in parameters)
+                    {
+                        argList.AddParam(kv.Key, "", kv.Value ?? "");
+                    }
+                }
+
                 using (StringWriter sw = new StringWriter())
                 using (XmlWriter writer = XmlWriter.Create(sw, xslt.OutputSettings))
                 {
-                    xslt.Transform(xmlPath, writer);
+                    if (argList != null)
+                    {
+                        xslt.Transform(new XPathDocument(xmlPath), argList, writer);
+                    }
+                    else
+                    {
+                        xslt.Transform(xmlPath, writer);
+                    }
                     return sw.ToString();
                 }
             }

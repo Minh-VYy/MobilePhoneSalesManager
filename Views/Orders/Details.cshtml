@@ -1,25 +1,188 @@
 @model BuyerOrder
 @using System.Globalization
-@{ var admin = User.IsInRole("Admin"); ViewData["Title"] = "Đơn hàng " + Model.Id; Layout = admin ? "_Layout" : "_LayoutUser"; var vi = CultureInfo.GetCultureInfo("vi-VN"); var payment = Model.Payment; var canPay = Model.CanPayOnline(DateTimeOffset.UtcNow); }
+@using System.Text.Json
+@inject QuanLyBanDienThoai.Services.BankAccountXmlService BankAccounts
+@{
+    var admin = User.IsInRole("Admin");
+    ViewData["Title"] = "Đơn hàng " + Model.Id;
+    Layout = admin ? "_Layout" : "_LayoutUser";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var payment = Model.Payment;
+    var canPay = Model.CanPayOnline(DateTimeOffset.UtcNow);
+    var activeBanks = BankAccounts.GetActive();
+    var selectedBank = activeBanks.FirstOrDefault(x => string.Equals(x.Id, payment.BankAccountId, StringComparison.OrdinalIgnoreCase))
+                       ?? BankAccounts.GetById(payment.BankAccountId)
+                       ?? activeBanks.FirstOrDefault(x => x.IsDefault)
+                       ?? activeBanks.FirstOrDefault();
+    var transferMemo = $"THANHTOAN {Model.Id}";
+}
 @if (admin) { <partial name="_AdminOrderDetails" model="Model" /> }
 else
 {
 <section class="customer-page">
-    <header class="customer-heading"><a asp-action="Index" class="auth-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách đơn hàng</a><h1>@Model.Id</h1><span class="order-status" data-status="@Model.Status">@Model.StatusLabel</span></header>
-    @if ((string?)TempData["OrderCreated"] == Model.Id) { <p class="phone-form-success" data-clear-cart role="status">Đã nhận đơn hàng. Bạn có thể theo dõi trạng thái tại trang này.</p> }
+    <header class="customer-heading"><a asp-action="Index" class="auth-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách đơn hàng</a><h1>@Model.Id</h1><span class="order-status" id="orderStatusBadge" data-status="@Model.Status">@Model.StatusLabel</span></header>
+    @if ((string?)TempData["OrderCreated"] == Model.Id) { <p class="phone-form-success" data-clear-cart role="status">Đã nhận đơn hàng. @(payment.IsBankTransfer ? "Quét mã VietQR bên phải để hoàn tất chuyển khoản." : "Bạn có thể theo dõi trạng thái tại trang này.")</p> }
     <div class="order-detail-grid">
         <section class="order-card glass"><h2>Sản phẩm trong đơn</h2>
             @foreach (var item in Model.Items)
             {
-                <article class="order-item"><img src="@item.Image" alt="@item.Name" loading="lazy" /><div><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a><p>@item.Options</p><small>@item.Quantity × @item.UnitPrice.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</small>@if (item.DiscountAmount > 0) { <p class="order-line-discount">Giảm @item.DiscountAmount.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫ · Còn @item.Total.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) ₫</p> }@if (Model.Status == "Delivered") { <p><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId" asp-fragment="reviews">Đánh giá sản phẩm đã mua</a></p> }</div></article>
+                <article class="order-item"><img src="@item.Image" alt="@item.Name" loading="lazy" /><div><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a><p>@item.Options</p><small>@item.Quantity × @item.UnitPrice.ToString("N0", vi) ₫</small>@if (item.DiscountAmount > 0) { <p class="order-line-discount">Giảm @item.DiscountAmount.ToString("N0", vi) ₫ · Còn @item.Total.ToString("N0", vi) ₫</p> }@if (Model.Status == "Delivered") { <p><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.ProductId" asp-fragment="reviews">Đánh giá sản phẩm đã mua</a></p> }</div></article>
             }
             <partial name="_OrderTotals" model="Model" />
             <p class="phone-cart-note">@payment.MethodDescription. Phí giao hàng được cửa hàng xác nhận trước khi gửi.</p>
         </section>
         <aside class="order-card glass">
-            <section class="order-payment" data-payment-status="@payment.Status">
+            <section class="order-payment" id="orderPaymentSection" data-payment-status="@payment.Status">
                 <h2>Thanh toán</h2>
-                <p><span class="order-payment-badge" data-payment-status="@payment.Status">@payment.StatusLabel</span> · @payment.MethodLabel</p>
+                <p><span class="order-payment-badge" id="orderPaymentBadge" data-payment-status="@payment.Status">@payment.StatusLabel</span> · @payment.MethodLabel</p>
+                @if (payment.IsBankTransfer && payment.IsPaid)
+                {
+                    <div style="margin:10px 0; padding:14px; border-radius:12px; border:1px solid rgba(16,185,129,.4); background:rgba(16,185,129,.1);">
+                        <p style="margin:0 0 6px; font-weight:700; color:#047857;"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thanh toán thành công!</p>
+                        <p style="margin:0; font-size:13px;">Đã nhận chuyển khoản <b>@payment.Amount.ToString("N0", vi) ₫</b> lúc @payment.PaidAt?.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm dd/MM/yyyy")@if (selectedBank != null) { <br /><small>@selectedBank.BankName · STK @selectedBank.AccountNumber</small> }@if (payment.SuccessfulAttempt is { } qrAttempt && !string.IsNullOrEmpty(qrAttempt.TransactionNo)) { <br /><small>Mã giao dịch: <code>@qrAttempt.TransactionNo</code></small> }</p>
+                    </div>
+                }
+                else if (payment.IsBankTransfer && payment.IsAwaiting && Model.Status == "Pending" && selectedBank != null)
+                {
+                    var initialQrUrl = selectedBank.ResolveQrImageUrl(payment.Amount, transferMemo);
+                    <div id="order-vietqr-panel" style="margin:12px 0; padding:14px; border-radius:14px; border:1px solid rgba(47,111,237,.28); background:rgba(47,111,237,.05);">
+                        @if (activeBanks.Count > 1)
+                        {
+                            <div style="margin-bottom:10px;">
+                                <label for="orderBankSwitcher" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Chọn tài khoản ngân hàng nhận tiền:</label>
+                                <select id="orderBankSwitcher" style="width:100%; padding:7px 10px; border-radius:8px; border:1px solid rgba(148,163,184,.5); background:#fff; color:#0f172a; font-size:12.5px;">
+                                    @foreach (var b in activeBanks)
+                                    {
+                                        if (string.Equals(b.Id, selectedBank.Id, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <option value="@b.Id" selected>@b.BankName · @b.AccountNumber</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@b.Id">@b.BankName · @b.AccountNumber</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        }
+                        <div style="background:#fff; border-radius:12px; padding:10px; text-align:center; border:1px solid rgba(148,163,184,.3); margin-bottom:10px;">
+                            <img id="orderQrImg" src="@initialQrUrl" alt="Mã VietQR thanh toán đơn @Model.Id" style="max-width:240px; width:100%; height:auto; display:block; margin:0 auto; border-radius:6px;" />
+                            <small id="orderQrCaption" style="display:block; margin-top:6px; font-size:11.5px; color:#475569;">@(selectedBank.HasCustomQr ? "Quét mã QR và nhập đúng số tiền & nội dung bên dưới" : "Quét bằng app ngân hàng — tự điền sẵn số tiền & nội dung")</small>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+                            <div style="display:flex; justify-content:space-between; gap:8px;"><span>Ngân hàng:</span><b id="orderQrBank" style="text-align:right;">@selectedBank.BankName</b></div>
+                            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                                <span>Số tài khoản:</span>
+                                <span><b id="orderQrAccNum" style="font-family:monospace;">@selectedBank.AccountNumber</b> <button type="button" id="copyOrderAccNum" style="border:1px solid rgba(148,163,184,.5); background:#fff; color:#0f172a; border-radius:6px; padding:2px 7px; font-size:11px; cursor:pointer;">Chép</button></span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; gap:8px;"><span>Chủ tài khoản:</span><b id="orderQrAccName" style="text-align:right;">@selectedBank.AccountName</b></div>
+                            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                                <span>Số tiền:</span>
+                                <span><b style="color:#2F6FED;">@payment.Amount.ToString("N0", vi) ₫</b> <button type="button" data-copy-val="@decimal.Truncate(payment.Amount).ToString("0", CultureInfo.InvariantCulture)" style="border:1px solid rgba(148,163,184,.5); background:#fff; color:#0f172a; border-radius:6px; padding:2px 7px; font-size:11px; cursor:pointer;">Chép</button></span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                                <span>Nội dung CK:</span>
+                                <span><code style="font-weight:700;">@transferMemo</code> <button type="button" data-copy-val="@transferMemo" style="border:1px solid rgba(148,163,184,.5); background:#fff; color:#0f172a; border-radius:6px; padding:2px 7px; font-size:11px; cursor:pointer;">Chép</button></span>
+                            </div>
+                        </div>
+                        <p id="orderQrLiveHint" style="font-size:12px; color:#2F6FED; margin:10px 0 0; display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> <span>Đang chờ xác nhận chuyển khoản tự động… Trang sẽ tự báo <b>Thanh toán thành công</b> ngay khi nhận tiền.</span></p>
+                    </div>
+                    <script>
+                        (() => {
+                            const banks = @Html.Raw(JsonSerializer.Serialize(activeBanks.Select(b => new {
+                                id = b.Id,
+                                bankName = b.BankName,
+                                accountNumber = b.AccountNumber,
+                                accountName = b.AccountName,
+                                hasCustomQr = b.HasCustomQr,
+                                qrUrl = b.ResolveQrImageUrl(payment.Amount, transferMemo)
+                            })));
+                            const statusUrl = @Html.Raw(JsonSerializer.Serialize(Url.Action("Status", "Payment", new { id = Model.Id })));
+                            const panel = document.getElementById('order-vietqr-panel');
+                            const switcher = document.getElementById('orderBankSwitcher');
+                            const img = document.getElementById('orderQrImg');
+                            const cap = document.getElementById('orderQrCaption');
+                            const bName = document.getElementById('orderQrBank');
+                            const accNum = document.getElementById('orderQrAccNum');
+                            const accName = document.getElementById('orderQrAccName');
+                            const copyAcc = document.getElementById('copyOrderAccNum');
+
+                            switcher?.addEventListener('change', () => {
+                                const found = banks.find(x => x.id === switcher.value);
+                                if (!found) return;
+                                img.src = found.qrUrl;
+                                bName.textContent = found.bankName;
+                                accNum.textContent = found.accountNumber;
+                                accName.textContent = found.accountName;
+                                cap.textContent = found.hasCustomQr
+                                    ? 'Quét mã QR và nhập đúng số tiền & nội dung bên dưới'
+                                    : 'Quét bằng app ngân hàng — tự điền sẵn số tiền & nội dung';
+                            });
+
+                            const flashCopy = (btn, val) => {
+                                navigator.clipboard?.writeText(val).then(() => {
+                                    const old = btn.textContent;
+                                    btn.textContent = 'Đã chép';
+                                    setTimeout(() => btn.textContent = old, 1400);
+                                }).catch(() => {});
+                            };
+                            copyAcc?.addEventListener('click', () => flashCopy(copyAcc, accNum.textContent || ''));
+                            document.querySelectorAll('#order-vietqr-panel [data-copy-val]').forEach(btn => {
+                                btn.addEventListener('click', () => flashCopy(btn, btn.dataset.copyVal || ''));
+                            });
+
+                            // Tự động kiểm tra trạng thái thanh toán real-time (Webhook Postman / SePay / Admin)
+                            let timer = null;
+                            const fmtMoney = n => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
+                            async function pollStatus() {
+                                if (document.hidden || !statusUrl) return;
+                                try {
+                                    const res = await fetch(statusUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+                                    if (!res.ok) return;
+                                    const data = await res.json();
+                                    if (data.isPaid) {
+                                        if (timer) { clearInterval(timer); timer = null; }
+                                        const orderBadge = document.getElementById('orderStatusBadge');
+                                        if (orderBadge) { orderBadge.dataset.status = data.orderStatus; orderBadge.textContent = data.orderStatusLabel; }
+                                        const payBadge = document.getElementById('orderPaymentBadge');
+                                        if (payBadge) { payBadge.dataset.paymentStatus = data.paymentStatus; payBadge.textContent = data.paymentStatusLabel; }
+                                        const paySec = document.getElementById('orderPaymentSection');
+                                        if (paySec) paySec.dataset.paymentStatus = data.paymentStatus;
+                                        const cancelForm = document.getElementById('customerCancelOrderForm');
+                                        if (cancelForm) cancelForm.hidden = true;
+
+                                        if (panel) {
+                                            const bankInfo = [data.bankName, data.bankAccountNumber ? ('STK ' + data.bankAccountNumber) : ''].filter(Boolean).join(' · ');
+                                            const box = document.createElement('div');
+                                            box.style.cssText = 'margin:10px 0; padding:16px; border-radius:12px; border:1px solid rgba(16,185,129,.45); background:rgba(16,185,129,.12);';
+                                            box.setAttribute('role', 'status');
+                                            const h = document.createElement('p');
+                                            h.style.cssText = 'margin:0 0 8px; font-size:15px; font-weight:700; color:#047857;';
+                                            h.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Thanh toán thành công!';
+                                            const p1 = document.createElement('p');
+                                            p1.style.cssText = 'margin:0; font-size:13px; line-height:1.5;';
+                                            p1.textContent = 'Hệ thống đã nhận đủ ' + fmtMoney(data.amount) + (data.paidAt ? (' lúc ' + data.paidAt) : '') + '. Đơn hàng của bạn đã được xác nhận!';
+                                            box.append(h, p1);
+                                            if (bankInfo || data.transactionNo) {
+                                                const p2 = document.createElement('p');
+                                                p2.style.cssText = 'margin:6px 0 0; font-size:12px; color:#334155;';
+                                                p2.textContent = [bankInfo, data.transactionNo ? ('Mã GD: ' + data.transactionNo) : ''].filter(Boolean).join(' · ');
+                                                box.append(p2);
+                                            }
+                                            panel.replaceWith(box);
+                                        }
+                                        window.showToast?.('Thanh toán thành công! Đơn hàng đã được xác nhận.');
+                                    } else if (data.orderStatus !== 'Pending') {
+                                        if (timer) { clearInterval(timer); timer = null; }
+                                        location.reload();
+                                    }
+                                } catch (_) {}
+                            }
+                            timer = setInterval(pollStatus, 2500);
+                            document.addEventListener('visibilitychange', () => { if (!document.hidden) pollStatus(); });
+                        })();
+                    </script>
+                }
                 @if (payment.SuccessfulAttempt is { } paid)
                 {
                     <p>Đã thanh toán @payment.Amount.ToString("N0", vi) ₫ lúc @payment.PaidAt?.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm dd/MM/yyyy")<br /><small>Mã giao dịch VNPay: @paid.TransactionNo@(string.IsNullOrEmpty(paid.BankCode) ? "" : $" · {paid.BankCode}")</small></p>
@@ -35,7 +198,7 @@ else
             <h2>Thông tin nhận hàng</h2><p><b>@Model.CustomerName</b><br />@Model.Phone<br />@Model.Address</p>@if (!string.IsNullOrWhiteSpace(Model.Note)) { <p>Ghi chú: @Model.Note</p> }
             <ol class="order-timeline">@foreach (var entry in Model.History) { <li><b>@BuyerOrder.StatusName(entry.Status)</b><time>@entry.At.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</time></li> }</ol>
                 <a asp-controller="Support" asp-action="Index" asp-route-orderId="@(Model.IsInProgress ? Model.Id : null)" class="store-action btn" data-support-open data-support-order="@(Model.IsInProgress ? Model.Id : null)">Nhắn tin về đơn hàng này</a>
-                @if (Model.CanCustomerCancel) { <form asp-action="Cancel" method="post" data-confirm="Bạn muốn hủy đơn hàng này?"><input type="hidden" name="id" value="@Model.Id" /><button type="submit" class="store-action btn">Hủy đơn hàng</button></form> }
+                @if (Model.CanCustomerCancel) { <form asp-action="Cancel" method="post" id="customerCancelOrderForm" data-confirm="Bạn muốn hủy đơn hàng này?"><input type="hidden" name="id" value="@Model.Id" /><button type="submit" class="store-action btn">Hủy đơn hàng</button></form> }
         </aside>
     </div>
 </section>

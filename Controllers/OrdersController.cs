@@ -60,6 +60,13 @@ public class OrdersController(CustomerOrderService orders, PaymentService paymen
         catch (InvalidOperationException ex) { TempData["ErrorMessage"] = ex.Message; }
         return RedirectToAction(nameof(Details), new { id });
     }
+    [Authorize(Roles = "Admin"), HttpPost, ValidateAntiForgeryToken]
+    public IActionResult ConfirmBankTransfer(string id)
+    {
+        try { orders.ConfirmBankTransfer(id); TempData["SuccessMessage"] = "Đã xác nhận nhận tiền chuyển khoản QR và duyệt đơn hàng."; }
+        catch (InvalidOperationException ex) { TempData["ErrorMessage"] = ex.Message; }
+        return RedirectToAction(nameof(Details), new { id });
+    }
 
     /// <summary>Chuyển khách sang VNPay ngay sau khi đặt đơn; nếu không tạo được giao dịch thì về trang đơn để thanh toán lại.</summary>
     private IActionResult RedirectToPaymentGateway(string orderId)

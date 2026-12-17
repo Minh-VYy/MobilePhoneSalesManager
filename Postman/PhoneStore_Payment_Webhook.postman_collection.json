@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "PhoneStore XML — Thanh toán VietQR Webhook (MB Bank 0343671496)",
+    "_postman_id": "a7b1c2d3-4e5f-6789-abcd-ef0123456789",
+    "description": "Bộ request Postman dùng để kiểm thử thanh toán Chuyển khoản VietQR tự động báo Thanh toán thành công cho đồ án Công nghệ XML (PhoneStore).\n\nHướng dẫn nhanh:\n1. Chạy web: dotnet run --launch-profile http (mặc định http://localhost:5193)\n2. Đăng nhập tài khoản User, thêm sản phẩm vào giỏ, chọn 'Chuyển khoản ngân hàng (Mã VietQR)' với MB Bank 0343671496 và bấm Đặt hàng.\n3. Giữ nguyên màn hình QR trên trình duyệt, copy Mã đơn hàng (VD: DH-20261217-XXXXXXXXXX) và Số tiền vào tab Variables của Collection (orderId, amount).\n4. Mở request số 1 và bấm Send → Màn hình QR trên trình duyệt tự động đổi sang 'Thanh toán thành công!' trong 2–3 giây!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5193",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "PHONESTORE-WEBHOOK-2026",
+      "type": "string"
+    },
+    {
+      "key": "accountNumber",
+      "value": "0343671496",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "DH-20261217-TEST1DONG1",
+      "type": "string"
+    },
+    {
+      "key": "amount",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "referenceCode",
+      "value": "FT26351999101",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Thanh toán VietQR 1₫ thành công (MB Bank 0343671496)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 92704,\n  \"gateway\": \"MB\",\n  \"transactionDate\": \"2026-12-17 21:15:00\",\n  \"accountNumber\": \"{{accountNumber}}\",\n  \"content\": \"THANHTOAN {{orderId}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": {{amount}},\n  \"referenceCode\": \"{{referenceCode}}\",\n  \"description\": \"Chuyen khoan VietQR thanh toan don hang PhoneStore\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Payment/BankWebhook",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Payment",
+            "BankWebhook"
+          ]
+        },
+        "description": "Gửi thông báo chuyển khoản đúng số tiền và đúng STK MB Bank 0343671496. Trả về HTTP 200 (PAID_CONFIRMED) và màn hình QR của khách tự động hiện 'Thanh toán thành công!'."
+      }
+    },
+    {
+      "name": "2. Test thiếu / lệch số tiền (400 INVALID_AMOUNT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gateway\": \"MB\",\n  \"accountNumber\": \"{{accountNumber}}\",\n  \"content\": \"THANHTOAN {{orderId}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": 10000,\n  \"referenceCode\": \"FT26351999002\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Payment/BankWebhook",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Payment",
+            "BankWebhook"
+          ]
+        },
+        "description": "Chứng minh hệ thống từ chối nếu số tiền chuyển khoản không khớp với tổng tiền đơn hàng."
+      }
+    },
+    {
+      "name": "3. Test sai API Key (401 UNAUTHORIZED)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey SAI-KEY-123"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gateway\": \"MB\",\n  \"accountNumber\": \"{{accountNumber}}\",\n  \"content\": \"THANHTOAN {{orderId}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": {{amount}},\n  \"referenceCode\": \"FT26351999003\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Payment/BankWebhook",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Payment",
+            "BankWebhook"
+          ]
+        },
+        "description": "Chứng minh bảo mật Webhook: từ chối mọi request không có hoặc sai API Key."
+      }
+    },
+    {
+      "name": "4. Test gửi trùng giao dịch (200 ALREADY_PAID - Idempotent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gateway\": \"MB\",\n  \"accountNumber\": \"{{accountNumber}}\",\n  \"content\": \"THANHTOAN {{orderId}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": {{amount}},\n  \"referenceCode\": \"{{referenceCode}}\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Payment/BankWebhook",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Payment",
+            "BankWebhook"
+          ]
+        },
+        "description": "Chứng minh chống xử lý trùng: gửi lại đúng mã giao dịch cũ sẽ không trừ tồn kho lần 2."
+      }
+    },
+    {
+      "name": "5. Test STK lạ chưa đăng ký ở Admin (400 UNKNOWN_ACCOUNT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Apikey {{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gateway\": \"MB\",\n  \"accountNumber\": \"999999999999\",\n  \"content\": \"THANHTOAN {{orderId}}\",\n  \"transferType\": \"in\",\n  \"transferAmount\": {{amount}},\n  \"referenceCode\": \"FT26351999005\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/Payment/BankWebhook",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "Payment",
+            "BankWebhook"
+          ]
+        },
+        "description": "Chứng minh Webhook kiểm tra đúng STK đã cấu hình trong Admin (/BankAccounts)."
+      }
+    },
+    {
+      "name": "6. Kiểm tra kênh RSS 2.0 XML (Public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/DienThoai/RssFeed",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "DienThoai",
+            "RssFeed"
+          ]
+        },
+        "description": "Kiểm tra nhanh kênh RSS 2.0 XML công khai của hệ thống."
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+@model List<BankAccountModel>
+@{
+    ViewData["Title"] = "Tài khoản QR ngân hàng";
+    var activeCount = Model.Count(x => x.IsActive);
+}
+
+<header class="overview-heading">
+    <div>
+        <p class="overview-eyebrow">Thanh toán chuyển khoản · VietQR XML</p>
+        <h1>Tài khoản QR nhận thanh toán (@activeCount/@Model.Count đang bật)</h1>
+        <p>Thêm nhiều tài khoản ngân hàng của riêng bạn để tự động sinh mã <strong>VietQR động</strong> (tự điền số tiền &amp; nội dung) hoặc dùng ảnh QR cá nhân cho cả <strong>Đơn hàng Online</strong> và <strong>Bán hàng tại quầy POS</strong>.</p>
+    </div>
+    <a asp-action="Create" class="btn-saas btn-saas-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm tài khoản của bạn</a>
+</header>
+
+<div class="admin-notice">
+    <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+    <div>
+        <b>Dữ liệu lưu chuẩn XML (<code>Data/BankAccounts.xml</code> · kiểm định <code>BankAccounts.xsd</code>).</b>
+        <p>Mọi tài khoản đang bật sẽ xuất hiện để khách hàng (khi đặt đơn online) và thu ngân (tại quầy POS) chọn nhanh khi chuyển khoản. Bạn có thể bấm <strong>Sửa</strong> tài khoản mẫu hoặc <strong>Thêm tài khoản mới</strong> nhập đúng STK ngân hàng thật của mình để quét thử ngay trên app ngân hàng.</p>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <section class="admin-card" style="text-align:center; padding:40px 20px;">
+        <i class="fa-solid fa-building-columns" style="font-size:32px; color:var(--text-muted); margin-bottom:10px;" aria-hidden="true"></i>
+        <h2>Chưa có tài khoản ngân hàng nào</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Hãy thêm ít nhất một tài khoản ngân hàng để bật thanh toán chuyển khoản VietQR trên cửa hàng và POS.</p>
+        <a asp-action="Create" class="btn-saas btn-saas-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm tài khoản đầu tiên</a>
+    </section>
+}
+else
+{
+    <div class="admin-data-grid">
+        @foreach (var acc in Model)
+        {
+            var previewUrl = acc.ResolveQrImageUrl(1000000, "THANHTOAN PHONESTORE");
+            <section class="admin-card" style="display:flex; flex-direction:column; gap:14px;">
+                <header class="overview-section-heading" style="margin-bottom:0;">
+                    <div>
+                        <h2>@acc.BankName</h2>
+                        <p>@acc.Id · @(acc.HasCustomQr ? "Ảnh QR tải lên" : $"VietQR động ({acc.QrTemplate})")</p>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                        @if (acc.IsDefault)
+                        {
+                            <span class="inventory-stock" style="background:rgba(47,111,237,.14); color:#2F6FED;">Mặc định</span>
+                        }
+                        <span class="inventory-stock @(acc.IsActive ? "" : "is-empty")">@(acc.IsActive ? "Đang bật" : "Đang ẩn")</span>
+                    </div>
+                </header>
+
+                <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+                    <div style="width:168px; flex-shrink:0; background:#fff; border:1px solid var(--border-default); border-radius:12px; padding:8px; text-align:center;">
+                        @if (!string.IsNullOrWhiteSpace(previewUrl))
+                        {
+                            <img src="@previewUrl" alt="QR @acc.BankName @acc.AccountNumber" loading="lazy"
+                                 style="width:100%; height:auto; display:block; border-radius:6px;" />
+                            <small style="display:block; margin-top:6px; font-size:11px; color:#64748b;">@(acc.HasCustomQr ? "Ảnh QR tùy chỉnh" : "Xem trước (1.000.000 ₫)")</small>
+                        }
+                    </div>
+                    <dl class="admin-info-list" style="flex:1; min-width:190px; margin:0;">
+                        <div>
+                            <dt>Số tài khoản</dt>
+                            <dd style="font-family:var(--font-family-mono); font-weight:700; display:flex; align-items:center; gap:8px;">
+                                <span>@acc.AccountNumber</span>
+                                <button type="button" class="admin-icon-btn" style="width:26px; height:26px; font-size:12px;" data-copy-text="@acc.AccountNumber" title="Sao chép STK" aria-label="Sao chép số tài khoản"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                            </dd>
+                        </div>
+                        <div><dt>Chủ tài khoản</dt><dd><b>@acc.AccountName</b></dd></div>
+                        @if (!string.IsNullOrWhiteSpace(acc.Branch))
+                        {
+                            <div><dt>Chi nhánh</dt><dd>@acc.Branch</dd></div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(acc.Label))
+                        {
+                            <div><dt>Nhãn ghi chú</dt><dd>@acc.Label</dd></div>
+                        }
+                    </dl>
+                </div>
+
+                <footer class="admin-panel-footer" style="margin-top:auto; flex-wrap:wrap; gap:8px;">
+                    <a asp-action="Edit" asp-route-id="@acc.Id" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-pen" aria-hidden="true"></i> Sửa</a>
+                    @if (!acc.IsDefault)
+                    {
+                        <form asp-action="SetDefault" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@acc.Id" />
+                            <button type="submit" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-star" aria-hidden="true"></i> Đặt mặc định</button>
+                        </form>
+                    }
+                    <form asp-action="ToggleActive" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@acc.Id" />
+                        <button type="submit" class="btn-saas btn-saas-secondary">@(acc.IsActive ? "Tạm ẩn" : "Bật lại")</button>
+                    </form>
+                    <form asp-action="Delete" method="post" style="display:inline;" data-confirm="Xóa tài khoản @acc.BankName (@acc.AccountNumber) khỏi danh sách QR?">
+                        <input type="hidden" name="id" value="@acc.Id" />
+                        <button type="submit" class="btn-saas btn-saas-danger"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Xóa</button>
+                    </form>
+                </footer>
+            </section>
+        }
+    </div>
+}
+
+@{
+    var webhookUrl = (string)(ViewBag.WebhookUrl ?? "http://localhost:5193/Payment/BankWebhook");
+    var webhookApiKey = (string)(ViewBag.WebhookApiKey ?? "PHONESTORE-WEBHOOK-2026");
+    var primaryAcc = Model.FirstOrDefault(x => x.IsDefault && x.IsActive) ?? Model.FirstOrDefault(x => x.IsActive);
+    var sampleAccNum = primaryAcc?.AccountNumber ?? "0343671496";
+    var sampleGateway = primaryAcc?.BankCode ?? "MB";
+}
+<section class="admin-card" style="margin-top:18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>Webhook nhận tiền tự động (SePay / Postman)</h2>
+            <p>Khi gửi POST JSON vào endpoint bên dưới từ <strong>Postman</strong> (hoặc nối webhook ngân hàng thật qua SePay), hệ thống tự kiểm tra đúng STK + đúng số tiền → đánh dấu <strong>Đã thanh toán</strong>, duyệt đơn và <strong>tự báo "Thanh toán thành công!" ngay lập tức</strong> trên màn hình QR của khách.</p>
+        </div>
+        <a asp-action="DownloadPostmanCollection" class="btn-saas btn-saas-primary"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Tải Postman Collection (.json)</a>
+    </header>
+    <dl class="admin-info-list">
+        <div>
+            <dt>Endpoint (POST JSON)</dt>
+            <dd style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <code style="font-weight:600;">@webhookUrl</code>
+                <button type="button" class="btn-saas btn-saas-secondary" style="padding:4px 10px; font-size:12px;" data-copy-text="@webhookUrl"><i class="fa-regular fa-copy" aria-hidden="true"></i> Chép URL</button>
+            </dd>
+        </div>
+        <div>
+            <dt>Header xác thực</dt>
+            <dd style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <code style="font-weight:600;">Authorization: Apikey @webhookApiKey</code>
+                <button type="button" class="btn-saas btn-saas-secondary" style="padding:4px 10px; font-size:12px;" data-copy-text="Apikey @webhookApiKey"><i class="fa-regular fa-copy" aria-hidden="true"></i> Chép Header</button>
+            </dd>
+        </div>
+    </dl>
+    <pre style="margin:12px 0 0; padding:12px; border-radius:10px; background:var(--surface-subtle, #f8fafc); border:1px solid var(--border-default); font-family:var(--font-family-mono); font-size:12px; overflow-x:auto;">{
+  "gateway": "@sampleGateway",
+  "accountNumber": "@sampleAccNum",
+  "content": "THANHTOAN DH-20261217-XXXXXXXXXX",
+  "transferType": "in",
+  "transferAmount": 34990000,
+  "referenceCode": "FT26351999001"
+}</pre>
+</section>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-copy-text]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(btn.dataset.copyText || '');
+                    window.showToast?.('Đã sao chép số tài khoản: ' + btn.dataset.copyText);
+                } catch (_) {}
+            });
+        });
+    </script>
+}

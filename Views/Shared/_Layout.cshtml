@@ -25,6 +25,7 @@
         new { Group = "Cửa hàng", Controller = "QuangCao", Action = "Index", Text = "Banner quảng cáo", Icon = "fa-images", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "TinTuc", Action = "Manage", Text = "Tin tức công nghệ", Icon = "fa-newspaper", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Vouchers", Action = "Index", Text = "Mã & thẻ giảm giá", Icon = "fa-ticket", Badge = 0 },
+        new { Group = "Cửa hàng", Controller = "BankAccounts", Action = "Index", Text = "Tài khoản QR ngân hàng", Icon = "fa-qrcode", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "AdminData", Action = "Index", Text = "Dữ liệu hệ thống", Icon = "fa-database", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Account", Action = "Profile", Text = "Tài khoản quản trị", Icon = "fa-user", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Account", Action = "ChangePassword", Text = "Đổi mật khẩu", Icon = "fa-key", Badge = 0 }
@@ -60,7 +61,7 @@
                 {
                     var active = controller == link.Controller && (action == link.Action
                         || (controller == "Orders" && link.Action == "Manage")
-                        || (controller is "Customers" or "Support" or "QuangCao" or "Vouchers" or "AdminData" && link.Action == "Index")
+                        || (controller is "Customers" or "Support" or "QuangCao" or "Vouchers" or "BankAccounts" or "AdminData" && link.Action == "Index")
                         || (controller == "DienThoai" && action is "Edit" or "VariantSettings" && link.Action == "Manage")
                         || (controller == "TinTuc" && action is "Manage" or "Create" or "Edit" && link.Action == "Manage")
                         || (controller == "HoaDon" && action == "Print" && link.Action == "Index"));

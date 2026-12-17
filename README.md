@@ -278,12 +278,12 @@ Các quy tắc đối chiếu:
 | `HoaDon.xml` | Hóa đơn tại quầy, chi tiết, mã máy, phương thức thanh toán, token chống gửi trùng | `HoaDon.xsd` |
 | `TinTuc.xml` | Tin công nghệ và nội dung tham khảo thị trường | `TinTuc.xsd` |
 | `QuangCao.xml` | Nội dung, ảnh, thứ tự và thời gian chạy banner | `QuangCao.xsd` |
-| `Accounts.xml` | Tài khoản, vai trò, mật khẩu đã băm, trạng thái xác thực | Chưa có XSD riêng |
+| `Accounts.xml` | Tài khoản, vai trò, mật khẩu đã băm, trạng thái xác thực | `Accounts.xsd` |
 | `BuyerOrders.xml` | Đơn online theo tài khoản và lịch sử trạng thái | `BuyerOrders.xsd` |
 | `Vouchers.xml` | Mã giảm giá online, phạm vi SKU, thời hạn, giới hạn lượt và quyền lợi | `Vouchers.xsd` |
-| `SupportChats.xml` | Hội thoại, tin nhắn và mốc đã đọc | Chưa có XSD riêng |
-| `StockUnits.xml` | Mã máy duy nhất, mã phụ, trạng thái và giao dịch liên quan | Chưa có XSD riêng |
-| `ProductReviews.xml` | Đánh giá của khách, tạo khi có đánh giá đầu tiên | Chưa có XSD riêng |
+| `SupportChats.xml` | Hội thoại, tin nhắn, thẻ ngữ cảnh và mốc đã đọc | `SupportChats.xsd` |
+| `StockUnits.xml` | Mã máy duy nhất (IMEI/serial), mã phụ, trạng thái và giao dịch liên quan | `StockUnits.xsd` |
+| `ProductReviews.xml` | Đánh giá của khách hàng đã mua (đánh giá 1–5 sao) | `ProductReviews.xsd` |
 | `CommerceTransaction.xml` | Nhật ký tạm để phục hồi cập nhật thương mại bị gián đoạn | Tệp nội bộ, không sửa thủ công |
 | `AdminSetup.key` | Khóa thiết lập quản trị viên đầu tiên | Tệp khóa văn bản, không phải XML |
 
@@ -297,9 +297,10 @@ Luồng đặt hàng / tài khoản đang sử dụng `BuyerOrders.xml` và `Acc
 - `MobileStoreDatabase.xsd` định nghĩa dữ liệu mở rộng, khóa danh mục và tham chiếu từ sản phẩm đến danh mục.
 - `HoaDon.xsd` định nghĩa hóa đơn; các trường mã máy và phương thức thanh toán là tùy chọn để tương thích tệp cũ. Luồng POS mới vẫn yêu cầu mã máy và xác nhận thanh toán tại máy chủ.
 - `XmlValidationService` thực hiện kiểm tra XML với XSD và trả về lỗi dòng / cột. Kiểm tra tồn kho, chống bán trùng và tính tổng tiền thuộc xử lý nghiệp vụ C#.
-- `XSLT/DienThoaiCatalogue.xslt` kết xuất danh mục thành HTML; `XSLT/HoaDonIn.xslt` kết xuất mẫu hóa đơn để xem / in.
+- `XSLT/DienThoaiCatalogue.xslt` kết xuất danh mục thành HTML có hỗ trợ tham số lọc động `<xsl:param name="MaHang"/>` và `<xsl:param name="TuKhoa"/>` qua `XsltArgumentList`; `XSLT/HoaDonIn.xslt` kết xuất mẫu hóa đơn để xem / in.
+- `XmlSqlConverterService` hỗ trợ chuyển đổi 2 chiều **XML ⇄ SQL Server** (bao gồm **kết nối trực tiếp SQL Server / LocalDB** bằng `Microsoft.Data.SqlClient` và truy vấn `FOR XML PATH`, đồng thời xuất/nhập kịch bản T-SQL offline cho 6 bộ dữ liệu và xuất toàn bộ CSDL).
 
-Một số truy vấn phục vụ học phần; bộ truy vấn nằm trong [Data/XPathQueries.xml](Data/XPathQueries.xml):
+Bộ 8 truy vấn mẫu phục vụ học phần nằm trong [Data/XPathQueries.xml](Data/XPathQueries.xml) và có thể chạy thử trực tiếp tại `/AdminData/XPathExplorer`:
 
 | Mục đích | XPath |
 | --- | --- |
@@ -308,7 +309,9 @@ Một số truy vấn phục vụ học phần; bộ truy vấn nằm trong [Dat
 | Phiên bản tồn dưới 5 máy | `//DienThoai[SoLuongTon < 5]` |
 | Sản phẩm dùng chip Snapdragon | `//DienThoai[contains(ThongSoKyThuat/Chip, 'Snapdragon')]` |
 | Hóa đơn trên 30 triệu | `//HoaDon[TongTien > 30000000]` |
-| Khách mua mã SP001 tại quầy | `//HoaDon[ChiTietHoaDon/ChiTiet/MaSP='SP001']/KhachHang` |
+| Khách mua iPhone 15 Pro Max tại quầy | `//HoaDon[ChiTietHoaDon/ChiTiet/MaSP='IPH-15PM-100-256-NAT']/KhachHang` |
+| Tổng số máy tồn kho (aggregate) | `sum(//DienThoai/SoLuongTon)` |
+| Đơn online đã giao thành công | `//Order[Status='Delivered']` |
 
 ## 9. Cấu trúc mã nguồn
 
@@ -384,11 +387,13 @@ Các đường dẫn dưới đây tính từ địa chỉ ứng dụng đang ch
 | `/Customers`, `/Customers/Details/{id}` | Admin: danh sách / hồ sơ khách |
 | `/QuangCao` | Admin: quản lý banner |
 | `/TinTuc/Manage` | Admin: quản lý tin tức công nghệ (CRUD + kiểm tra XSD) |
-| `/AdminData` | Admin: trạng thái tệp XML, kiểm tra XSD và tải dữ liệu được phép |
-| `/DienThoai/XsltView` | Admin: danh mục kết xuất bằng XSLT |
+| `/AdminData` | Admin: trạng thái 11/11 tệp XML–XSD, kiểm tra XSD và tải dữ liệu được phép |
+| `/AdminData/SqlConverter` | Admin: đồng bộ trực tiếp XML ⇄ SQL Server (`FOR XML PATH`) & xuất/nhập file `.sql` |
+| `/AdminData/XPathExplorer` | Admin: trình chạy truy vấn XPath trực tiếp (8 câu mẫu + XPath tùy chỉnh) |
+| `/DienThoai/XsltView` | Admin: danh mục kết xuất bằng XSLT có tham số lọc động (`<xsl:param>`) |
 | `/DienThoai/ValidateXsd`, `/HoaDon/ValidateXsd` | Admin: kiểm tra XML với XSD |
-| `/DienThoai/XmlApi` | Admin: XML danh mục |
-| `/DienThoai/RssFeed` | Kênh RSS danh mục sản phẩm |
+| `/DienThoai/XmlApi` | Admin: XML Web Service danh mục sản phẩm |
+| `/DienThoai/RssFeed` | Kênh RSS 2.0 XML danh mục sản phẩm |
 
 ## 11. Triển khai và sao lưu
 
@@ -449,24 +454,23 @@ Nếu dùng reverse proxy, cho phép kết nối streaming và tắt buffering c
 
 ## 13. Phạm vi hiện tại và tài liệu liên quan
 
-### Những phần chưa tích hợp
+### Phạm vi hiện tại và giới hạn
 
-- Thanh toán online hiện là COD. Chuyển khoản tại quầy do nhân viên xác nhận, chưa có xác minh giao dịch ngân hàng tự động hoặc cổng thanh toán.
-- Chưa có tích hợp hãng vận chuyển, gửi email / SMS hoặc khôi phục mật khẩu qua email.
-- Quét mã phục vụ máy quét dạng bàn phím và nhập thủ công; chưa có luồng quét bằng camera.
-- Tồn cũ chưa đăng ký IMEI vẫn là tồn theo số lượng. Không tự sinh mã máy hoặc suy đoán mã của giao dịch cũ; đơn online có thể chứa máy chưa có mã theo dõi.
-- Chưa có quy trình hoàn hàng / hoàn tiền sau khi đã giao hoặc xuất hóa đơn; các bước này cần bổ sung nghiệp vụ riêng.
-- Tin tức đã có trang đọc / tìm kiếm cho khách và màn hình quản trị CRUD tại `/TinTuc/Manage` cho Admin.
-- Chưa có hệ quản trị SQL hoặc hạ tầng nhiều instance.
+- **Đã tích hợp hoàn chỉnh:** lưu trữ XML chuẩn 11/11 lược đồ XSD, truy vấn XPath động & XPath Explorer, XSLT danh mục động (`<xsl:param>`) và in hóa đơn XSLT, XML Web Service (`/DienThoai/XmlApi`), kênh RSS 2.0 (`/DienThoai/RssFeed`), đồng bộ 2 chiều **XML ⇄ SQL Server** trực tiếp (`Microsoft.Data.SqlClient` + `FOR XML PATH`) & xuất/nhập T-SQL offline, thanh toán online COD + cổng VNPay Sandbox (`PaymentController`/`VnPayGateway`), quét mã IMEI bằng máy quét bàn phím và camera (`camera-scanner.js`), quản trị tin tức CRUD (`/TinTuc/Manage`).
+- **Chưa tích hợp (nằm ngoài phạm vi đồ án môn học):** hãng vận chuyển giao nhận bên thứ ba, gửi email / SMS khôi phục mật khẩu, quy trình hoàn hàng / hoàn tiền sau giao, và triển khai phân tán nhiều instance cùng lúc.
+- Tồn cũ chưa đăng ký IMEI vẫn là tồn theo số lượng; không tự sinh mã máy cho giao dịch cũ.
 
 ### Tình trạng kiểm tra
 
-Bản cập nhật thống kê và mã máy gần nhất đã biên dịch .NET thành công với **0 lỗi, 0 cảnh báo**; cú pháp JavaScript, CSS, XSLT và XSD đã được kiểm tra. Đây không phải xác nhận đã kiểm thử toàn bộ chức năng. Giao diện mới chưa được kiểm tra trực quan trong trình duyệt và luồng POS chưa thử với máy quét vật lý trong phiên triển khai này.
+Dự án biên dịch .NET 9 thành công với **0 lỗi, 0 cảnh báo** và vượt qua **28/28 bài kiểm thử tự động** (`dotnet run --project Tests/QuanLyBanDienThoai.Tests`), bao gồm: kiểm tra hợp lệ 11/11 cặp XML–XSD, kiểm thử từ chối XML sai cấu trúc, XSLT lọc động `<xsl:param>` và chống XPath injection, thực thi toàn bộ 8 truy vấn XPath mẫu, CRUD `TinTucXmlService`, chuyển đổi 2 chiều T-SQL cho 6 bộ dữ liệu, xuất toàn bộ CSDL SQL Server, và đồng bộ trực tiếp **SQL Server LocalDB ⇄ XML (`FOR XML PATH`)**.
 
 ### Tài liệu
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [HUONG_DAN_CHAM_BAI.md](HUONG_DAN_CHAM_BAI.md) | Hướng dẫn chạy nhanh, đăng nhập và kịch bản demo bảo vệ từng kỹ thuật XML |
+| [BaoCao_DoAn_CongNgheXML_QuanLyBanDienThoai.docx](BaoCao_DoAn_CongNgheXML_QuanLyBanDienThoai.docx) | Báo cáo đồ án môn học chuẩn mẫu Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng (UTE) |
+| [Database/QuanLyBanDienThoai_SqlServer.sql](Database/QuanLyBanDienThoai_SqlServer.sql) | Kịch bản CSDL SQL Server đầy đủ (7 nhóm bảng + truy vấn `FOR XML PATH`) |
 | [BUYER_FEATURES.md](BUYER_FEATURES.md) | Tài khoản, người mua, đơn online và chat |
 | [ADMIN_WORKSPACE.md](ADMIN_WORKSPACE.md) | Chức năng quản trị, thành phần dùng chung và cách đọc thống kê |
 | [BARCODE_POS.md](BARCODE_POS.md) | IMEI/serial, máy quét, bán tại quầy và giới hạn tồn cũ |

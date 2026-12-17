@@ -12,7 +12,12 @@
     <Content Remove="Tests\**" />
     <EmbeddedResource Remove="Tests\**" />
     <None Remove="Tests\**" />
-    <Content Include="Data\*.xsd;Data\DienThoai.xml;Data\MobileStoreDatabase.xml;Data\HoaDon.xml;Data\TinTuc.xml;Data\QuangCao.xml;Data\Vouchers.xml;Data\XPathQueries.xml;XSLT\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Data\*.xsd;Data\DienThoai.xml;Data\MobileStoreDatabase.xml;Data\HoaDon.xml;Data\TinTuc.xml;Data\QuangCao.xml;Data\Vouchers.xml;Data\BankAccounts.xml;Data\XPathQueries.xml;XSLT\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Postman\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.1" />
   </ItemGroup>
 
 </Project>

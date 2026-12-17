@@ -14,6 +14,7 @@
     <xs:restriction base="xs:string">
       <xs:enumeration value="COD"/>
       <xs:enumeration value="VNPAY"/>
+      <xs:enumeration value="VIETQR"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -68,6 +69,7 @@
     </xs:sequence>
     <xs:attribute name="method" type="PaymentMethodType" use="required"/>
     <xs:attribute name="status" type="PaymentStatusType" use="required"/>
+    <xs:attribute name="bankAccountId" type="xs:string" use="optional"/>
   </xs:complexType>
 
   <xs:element name="Orders">

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BankAccounts>
+  <BankAccount id="BANK-MB-01">
+    <BankCode>MB</BankCode>
+    <BankName>MB Bank (Ngân hàng Quân đội)</BankName>
+    <Bin>970422</Bin>
+    <AccountNumber>0343671496</AccountNumber>
+    <AccountName>PHONESTORE VIET NAM</AccountName>
+    <Branch>Chi nhánh Đà Nẵng</Branch>
+    <Label>Tài khoản MB Bank chính nhận thanh toán QR</Label>
+    <QrTemplate>compact2</QrTemplate>
+    <CustomQrImage></CustomQrImage>
+    <IsDefault>true</IsDefault>
+    <IsActive>true</IsActive>
+    <CreatedAt>2026-12-17T14:08:00.0000000+00:00</CreatedAt>
+  </BankAccount>
+  <BankAccount id="BANK-VCB-02">
+    <BankCode>VCB</BankCode>
+    <BankName>Vietcombank (Ngoại thương Việt Nam)</BankName>
+    <Bin>970436</Bin>
+    <AccountNumber>1012345678</AccountNumber>
+    <AccountName>PHONESTORE VIET NAM</AccountName>
+    <Branch>Chi nhánh Hải Châu</Branch>
+    <Label>Tài khoản dự phòng Vietcombank</Label>
+    <QrTemplate>compact2</QrTemplate>
+    <CustomQrImage></CustomQrImage>
+    <IsDefault>false</IsDefault>
+    <IsActive>true</IsActive>
+    <CreatedAt>2026-12-17T14:09:00.0000000+00:00</CreatedAt>
+  </BankAccount>
+</BankAccounts>

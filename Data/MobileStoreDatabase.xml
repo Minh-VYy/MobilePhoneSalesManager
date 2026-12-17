@@ -2723,5 +2723,51 @@
         </DesignAndConnectivity>
       </Specifications>
     </Product>
+    <Product id="DEMO-TEST-1D" categoryId="CAT-IPHONE">
+      <BasicInfo>
+        <Name>Sản phẩm Demo Thanh toán VietQR (Test 1₫)</Name>
+        <Brand>Apple</Brand>
+        <ModelSeries>Demo Thanh toán 1₫</ModelSeries>
+        <Condition type="New" grade="100%">Bản thử nghiệm thanh toán online 1₫ (VietQR &amp; Postman)</Condition>
+        <WarrantyMonths>12</WarrantyMonths>
+      </BasicInfo>
+      <ColorVariant>
+        <ColorName>Titan Sa Mạc (Demo 1₫)</ColorName>
+        <ColorCode>#cbb59b</ColorCode>
+        <PrimaryImage>/images/products/IPH-16PM-100-256-DES.png</PrimaryImage>
+        <Gallery>
+          <Image url="/images/products/IPH-16PM-100-256-DES.png" caption="Sản phẩm Demo Thanh toán 1₫" />
+        </Gallery>
+      </ColorVariant>
+      <PricingAndStock>
+        <OriginalPrice currency="VND">1</OriginalPrice>
+        <SellingPrice currency="VND">1</SellingPrice>
+        <StockQuantity>99</StockQuantity>
+        <SKU>DEMO-TEST-1D</SKU>
+        <IsFeatured>true</IsFeatured>
+      </PricingAndStock>
+      <Specifications>
+        <Display>
+          <ScreenSize>6.9" Super Retina XDR OLED Demo</ScreenSize>
+          <Resolution>2868 x 1320</Resolution>
+        </Display>
+        <Performance>
+          <Chipset>Apple A18 Pro (Demo Thanh toán 1₫)</Chipset>
+          <RAM>8GB</RAM>
+          <Storage>256GB</Storage>
+        </Performance>
+        <Camera>
+          <MainSensor>48MP Fusion Camera</MainSensor>
+        </Camera>
+        <BatteryAndCharging>
+          <CapacityMah>4685 mAh</CapacityMah>
+          <ChargingTechnology>USB-C / MagSafe</ChargingTechnology>
+        </BatteryAndCharging>
+        <DesignAndConnectivity>
+          <Ports>USB-C</Ports>
+          <WeightGrams>227g</WeightGrams>
+        </DesignAndConnectivity>
+      </Specifications>
+    </Product>
   </Products>
 </MobileStoreDatabase>

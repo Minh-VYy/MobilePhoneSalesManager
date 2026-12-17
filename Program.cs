@@ -69,9 +69,11 @@ builder.Services.AddSingleton<PhoneDetailXmlService>();
 builder.Services.AddTransient<StockUnitService>();
 builder.Services.AddTransient<VoucherService>();
 builder.Services.AddTransient<TinTucXmlService>();
+builder.Services.AddSingleton<BankAccountXmlService>();
 
 // Thanh toán online VNPay (TmnCode/HashSecret lấy từ user-secrets, không lưu trong appsettings.json)
 builder.Services.Configure<VnPayOptions>(builder.Configuration.GetSection(VnPayOptions.SectionName));
+builder.Services.Configure<BankWebhookOptions>(builder.Configuration.GetSection(BankWebhookOptions.SectionName));
 builder.Services.AddSingleton<IPaymentGateway, VnPayGateway>();
 builder.Services.AddTransient<PaymentService>();
 builder.Services.AddHostedService<PaymentExpiryWorker>();

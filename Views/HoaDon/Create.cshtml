@@ -4,6 +4,7 @@
 @{
     ViewData["Title"] = "Bán hàng tại quầy";
     var phones = ViewBag.PhoneList as List<DienThoaiModel> ?? [];
+    var banks = ViewBag.BankAccounts as List<BankAccountModel> ?? [];
     var vi = CultureInfo.GetCultureInfo("vi-VN");
 }
 <header class="overview-heading"><div><p class="overview-eyebrow">Bán hàng tại quầy</p><h1>Lập hóa đơn bán hàng</h1><p>Tìm phiên bản, chọn số lượng và kiểm tra thông tin khách trước khi lưu.</p></div><a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Lịch sử hóa đơn</a></header>
@@ -48,12 +49,58 @@
                 <div class="admin-form-field admin-form-field--full"><label asp-for="NhanVien">Nhân viên lập hóa đơn</label><input asp-for="NhanVien" class="form-input" readonly /></div>
                 <div class="admin-form-field admin-form-field--full"><label asp-for="GhiChu">Ghi chú</label><textarea asp-for="GhiChu" class="form-textarea" rows="2" maxlength="1000"></textarea><span asp-validation-for="GhiChu"></span></div>
             </div>
-            <footer class="admin-pos-summary"><div><span>Tổng tiền sản phẩm</span><strong data-pos-total>0 ₫</strong></div><p data-pos-unit-summary>Quét đủ mã máy trước khi xuất hóa đơn.</p><div class="admin-form-field"><label asp-for="PaymentMethod">Hình thức đã thanh toán</label><select asp-for="PaymentMethod" class="form-select"><option value="Cash">Tiền mặt</option><option value="BankTransfer">Chuyển khoản</option></select></div><label class="admin-check-field admin-pos-payment-check"><input asp-for="PaymentConfirmed" required /> Khách đã thanh toán đủ số tiền trên</label><span asp-validation-for="PaymentConfirmed" class="field-error"></span><p>Xác nhận sẽ đánh dấu các mã máy đã bán, trừ tồn và ghi nhận doanh thu tại quầy.</p><button type="submit" class="btn-saas btn-saas-primary" data-pos-submit disabled><i class="fa-solid fa-check" aria-hidden="true"></i> Xác nhận bán &amp; xuất hóa đơn</button></footer>
+            <footer class="admin-pos-summary"><div><span>Tổng tiền sản phẩm</span><strong data-pos-total>0 ₫</strong></div><p data-pos-unit-summary>Quét đủ mã máy trước khi xuất hóa đơn.</p><div class="admin-form-field"><label asp-for="PaymentMethod">Hình thức đã thanh toán</label><select asp-for="PaymentMethod" class="form-select" data-pos-payment-method><option value="Cash">Tiền mặt</option><option value="BankTransfer">Chuyển khoản (Mã VietQR)</option></select></div>
+            <div data-pos-qr-panel hidden style="margin:6px 0 8px; padding:12px; border-radius:12px; border:1px solid var(--border-default); background:var(--surface-subtle, #f8fafc);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <b style="font-size:13px;"><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Mã QR chuyển khoản</b>
+                    <a asp-controller="BankAccounts" asp-action="Index" target="_blank" rel="noopener" style="font-size:12px; font-weight:600; color:#2F6FED; text-decoration:none;">+ Thêm / quản lý TK</a>
+                </div>
+                @if (banks.Count == 0)
+                {
+                    <p style="font-size:12.5px; color:var(--text-muted); margin:0;">Chưa có tài khoản ngân hàng nào được bật. <a asp-controller="BankAccounts" asp-action="Create">Thêm tài khoản QR ngay</a>.</p>
+                }
+                else
+                {
+                    <label style="display:block; font-size:12px; font-weight:600; margin-bottom:8px;">
+                        Tài khoản nhận tiền
+                        <select class="form-select" data-pos-qr-bank style="margin-top:4px; font-size:12.5px;">
+                            @foreach (var b in banks)
+                            {
+                                <option value="@b.Id">@b.BankName · @b.AccountNumber</option>
+                            }
+                        </select>
+                    </label>
+                    <div style="background:#fff; border:1px solid var(--border-default); border-radius:10px; padding:10px; text-align:center;">
+                        <img data-pos-qr-img alt="Mã VietQR thu tiền tại quầy" style="max-width:210px; width:100%; height:auto; display:block; margin:0 auto; border-radius:6px;" />
+                        <small data-pos-qr-note style="display:block; margin-top:6px; font-size:11.5px; color:#475569;"></small>
+                    </div>
+                    <div style="margin-top:8px; font-size:12px; display:flex; flex-direction:column; gap:3px;">
+                        <div><span>STK: </span><b data-pos-qr-acc style="font-family:var(--font-family-mono);"></b> · <span data-pos-qr-holder></span></div>
+                        <div><span>Nội dung: </span><code data-pos-qr-memo></code></div>
+                    </div>
+                    <div style="display:flex; gap:8px; margin-top:10px;">
+                        <button type="button" class="btn-saas btn-saas-secondary" data-pos-qr-zoom style="flex:1; font-size:12px;"><i class="fa-solid fa-expand" aria-hidden="true"></i> Phóng to cho khách quét</button>
+                        <button type="button" class="btn-saas btn-saas-secondary" data-pos-qr-copy style="font-size:12px;"><i class="fa-regular fa-copy" aria-hidden="true"></i> Chép STK</button>
+                    </div>
+                }
+            </div>
+            <label class="admin-check-field admin-pos-payment-check"><input asp-for="PaymentConfirmed" required /> Khách đã thanh toán đủ số tiền trên</label><span asp-validation-for="PaymentConfirmed" class="field-error"></span><p>Xác nhận sẽ đánh dấu các mã máy đã bán, trừ tồn và ghi nhận doanh thu tại quầy.</p><button type="submit" class="btn-saas btn-saas-primary" data-pos-submit disabled><i class="fa-solid fa-check" aria-hidden="true"></i> Xác nhận bán &amp; xuất hóa đơn</button></footer>
         </aside>
     </div>
 </form>
 <template id="pos-line-template"><article class="admin-pos-line"><div><b data-line-name></b><small data-line-price></small></div><div class="admin-pos-quantity"><button type="button" data-line-minus aria-label="Giảm số lượng">−</button><input type="number" min="1" data-line-quantity aria-label="Số lượng sản phẩm" /><button type="button" data-line-plus aria-label="Tăng số lượng">+</button><button type="button" data-line-remove aria-label="Xóa khỏi hóa đơn"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div></article></template>
+<dialog id="posQrZoomDialog" style="border:none; border-radius:18px; padding:22px; max-width:420px; width:92vw; text-align:center; box-shadow:0 24px 60px rgba(15,23,42,.3);">
+    <h2 style="margin:0 0 6px; font-size:18px;">Quét mã QR để thanh toán</h2>
+    <p id="posQrZoomAmount" style="margin:0 0 12px; font-size:22px; font-weight:800; color:#2F6FED;"></p>
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:12px;">
+        <img id="posQrZoomImg" alt="Mã QR thanh toán phóng to" style="width:100%; max-width:320px; height:auto; display:block; margin:0 auto;" />
+    </div>
+    <p id="posQrZoomInfo" style="margin:12px 0 4px; font-size:13.5px; font-weight:600;"></p>
+    <p id="posQrZoomMemo" style="margin:0 0 14px; font-size:12.5px; color:#475569;"></p>
+    <button type="button" class="btn-saas btn-saas-primary" id="posQrZoomClose" style="width:100%;">Đóng</button>
+</dialog>
 <script type="application/json" id="pos-products">@Html.Raw(JsonSerializer.Serialize(phones.Select(x => new { id = x.MaSP, name = x.TenSP, brand = x.MaHang, brandName = x.TenHang, price = x.GiaBan, stock = x.SoLuongTon, storage = x.ThongSo.BoNhoTrong })))</script>
 <script type="application/json" id="pos-selected">@Html.Raw(JsonSerializer.Serialize(Model.Items.Select(x => new { id = x.MaSP, quantity = x.SoLuong, codes = x.UnitCodes })))</script>
+<script type="application/json" id="pos-banks">@Html.Raw(JsonSerializer.Serialize(banks.Select(b => new { id = b.Id, bankCode = b.BankCode, bankName = b.BankName, bin = b.Bin, accountNumber = b.AccountNumber, accountName = b.AccountName, template = b.QrTemplate, customQr = b.CustomQrImage })))</script>
 @section Scripts { <script src="~/js/admin-pos.js" asp-append-version="true"></script> }
 

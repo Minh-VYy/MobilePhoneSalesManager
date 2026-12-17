@@ -6,7 +6,7 @@ using QuanLyBanDienThoai.Services.Payments;
 namespace QuanLyBanDienThoai.Services;
 
 public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlService phones, PhoneDetailXmlService details, SupportChatService chat,
-    VoucherService vouchers, IOptions<VnPayOptions> vnPay)
+    VoucherService vouchers, IOptions<VnPayOptions> vnPay, BankAccountXmlService bankAccounts)
 {
     public List<BuyerOrder> GetAll(string? accountId = null) => store.Read("BuyerOrders.xml", "Orders", root => root.Elements("Order")
         .Where(x => accountId == null || (string?)x.Attribute("accountId") == accountId).Select(Map).OrderByDescending(x => x.CreatedAt).ToList());
@@ -17,6 +17,7 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
         .FirstOrDefault(x => x.Status == "Delivered" && x.Items.Any(i => i.Quantity > 0 && string.Equals(i.ProductId, productId, StringComparison.OrdinalIgnoreCase)));
 
     public bool IsOnlinePaymentAvailable => vnPay.Value.IsConfigured;
+    public bool IsBankTransferAvailable => bankAccounts.GetActive().Count > 0;
 
     public BuyerOrder Create(string accountId, CustomerOrderRequestModel input)
     {
@@ -25,7 +26,17 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
         if (!PaymentMethods.IsValid(input.PaymentMethod))
             throw new InvalidOperationException("Chọn phương thức thanh toán hợp lệ.");
         if (input.PaymentMethod == PaymentMethods.VnPay && !IsOnlinePaymentAvailable)
-            throw new InvalidOperationException("Thanh toán VNPay hiện chưa sẵn sàng. Vui lòng chọn thanh toán khi nhận hàng (COD).");
+            throw new InvalidOperationException("Thanh toán VNPay hiện chưa sẵn sàng. Vui lòng chọn thanh toán khi nhận hàng (COD) hoặc chuyển khoản QR.");
+        BankAccountModel? chosenBank = null;
+        if (input.PaymentMethod == PaymentMethods.VietQr)
+        {
+            var activeBanks = bankAccounts.GetActive();
+            if (activeBanks.Count == 0)
+                throw new InvalidOperationException("Cửa hàng chưa cấu hình tài khoản ngân hàng nhận QR. Vui lòng chọn phương thức thanh toán khác.");
+            chosenBank = activeBanks.FirstOrDefault(x => string.Equals(x.Id, input.BankAccountId, StringComparison.OrdinalIgnoreCase))
+                         ?? activeBanks.FirstOrDefault(x => x.IsDefault)
+                         ?? activeBanks[0];
+        }
         lock (PrivateXmlStore.Gate)
         {
             var createdOrder = store.Update("BuyerOrders.xml", "Orders", root =>
@@ -43,7 +54,7 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
                     new XElement("Note", input.Note?.Trim() ?? ""), new XElement("Status", "Pending"), new XElement("Items", items),
                     new XElement("VoucherCode", quote.VoucherCode), new XElement("VoucherTitle", quote.VoucherTitle),
                     new XElement("History", new XElement("Event", new XAttribute("status", "Pending"), new XAttribute("at", now.ToString("O")))),
-                    OrderPaymentXml.ToElement(NewPayment(input.PaymentMethod, quote.Lines.Sum(x => x.Total), now)));
+                    OrderPaymentXml.ToElement(NewPayment(input.PaymentMethod, quote.Lines.Sum(x => x.Total), now, chosenBank?.Id)));
                 root.Add(order);
                 return Map(order);
             });
@@ -118,9 +129,37 @@ public sealed class CustomerOrderService(PrivateXmlStore store, DienThoaiXmlServ
         return accountIds.Count;
     }
 
-    private OrderPayment NewPayment(string method, decimal amount, DateTimeOffset now) => method == PaymentMethods.VnPay
-        ? new OrderPayment { Method = PaymentMethods.VnPay, Status = PaymentStatuses.Unpaid, Amount = amount, ExpiresAt = now.AddMinutes(Math.Max(1, vnPay.Value.ExpireMinutes)) }
-        : OrderPayment.CodFor(amount);
+    /// <summary>Admin xác nhận đã nhận tiền chuyển khoản QR và đồng thời duyệt đơn (trừ tồn, giữ mã máy).</summary>
+    public void ConfirmBankTransfer(string id)
+    {
+        var accountId = "";
+        store.UpdateCommerce((root, products, units) =>
+        {
+            var element = root.Elements("Order").FirstOrDefault(x => (string?)x.Attribute("id") == id)
+                ?? throw new InvalidOperationException("Không tìm thấy đơn hàng.");
+            var order = Map(element);
+            accountId = order.AccountId;
+            if (!order.Payment.IsBankTransfer)
+                throw new InvalidOperationException("Đơn hàng này không sử dụng phương thức chuyển khoản QR.");
+            if (order.Payment.IsPaid)
+                throw new InvalidOperationException("Đơn hàng này đã được xác nhận thanh toán trước đó.");
+            if (order.Status != "Pending")
+                throw new InvalidOperationException("Chỉ có thể xác nhận chuyển khoản cho đơn đang chờ xác nhận.");
+
+            order.Payment.Status = PaymentStatuses.Paid;
+            order.Payment.PaidAt = DateTimeOffset.UtcNow;
+            OrderPaymentXml.Write(element, order.Payment);
+            OrderFulfillment.Apply(element, order, "Confirmed", products, units);
+        });
+        chat.NotifyChanged(accountId);
+    }
+
+    private OrderPayment NewPayment(string method, decimal amount, DateTimeOffset now, string? bankAccountId = null) => method switch
+    {
+        PaymentMethods.VnPay => new OrderPayment { Method = PaymentMethods.VnPay, Status = PaymentStatuses.Unpaid, Amount = amount, ExpiresAt = now.AddMinutes(Math.Max(1, vnPay.Value.ExpireMinutes)) },
+        PaymentMethods.VietQr => new OrderPayment { Method = PaymentMethods.VietQr, Status = PaymentStatuses.Unpaid, Amount = amount, BankAccountId = bankAccountId },
+        _ => OrderPayment.CodFor(amount)
+    };
 
     private static void EnsureCustomerCanCancel(BuyerOrder order, string next)
     {

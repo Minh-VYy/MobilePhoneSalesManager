@@ -6,7 +6,7 @@
     <MaHang>APPLE</MaHang>
     <TenHang>Apple</TenHang>
     <GiaBan>34990000</GiaBan>
-    <SoLuongTon>25</SoLuongTon>
+    <SoLuongTon>24</SoLuongTon>
     <ThongSoKyThuat>
       <ManHinh>6.9" Super Retina XDR OLED ProMotion 120Hz 2000 nits Ceramic Shield thế hệ mới</ManHinh>
       <RAM>8GB</RAM>
@@ -1002,5 +1002,22 @@
     </ThongSoKyThuat>
     <HinhAnh>/images/products/GG-PX9PXL-100-256-BLK.png</HinhAnh>
     <MoTa>Pixel 9 Pro XL Likenew 99% chụp ảnh đỉnh cao, hỗ trợ cập nhật Android 7 năm.</MoTa>
+  </DienThoai>
+  <DienThoai>
+    <MaSP>DEMO-TEST-1D</MaSP>
+    <TenSP>Sản phẩm Demo Thanh toán VietQR (Test 1₫)</TenSP>
+    <MaHang>APPLE</MaHang>
+    <TenHang>Apple</TenHang>
+    <GiaBan>1</GiaBan>
+    <SoLuongTon>99</SoLuongTon>
+    <ThongSoKyThuat>
+      <ManHinh>6.9" Super Retina XDR OLED Demo</ManHinh>
+      <RAM>8GB</RAM>
+      <BoNhoTrong>256GB</BoNhoTrong>
+      <Pin>4685 mAh</Pin>
+      <Chip>Apple A18 Pro (Demo Thanh toán 1₫)</Chip>
+    </ThongSoKyThuat>
+    <HinhAnh>/images/products/IPH-16PM-100-256-DES.png</HinhAnh>
+    <MoTa>Sản phẩm mẫu mệnh giá 1₫ dành riêng cho việc quay video demo đặt hàng, quét mã VietQR MB Bank 0343671496 và kiểm thử Webhook tự động báo Thanh toán thành công trên Postman.</MoTa>
   </DienThoai>
 </DanhSachDienThoai>

@@ -3,11 +3,12 @@
     if (!root) return;
     const find = name => root.querySelector('[data-pos-' + name + ']');
     const products = new Map(JSON.parse(document.getElementById('pos-products').textContent).map(x => [x.id, x]));
+    const posBanks = JSON.parse(document.getElementById('pos-banks')?.textContent || '[]');
     const cart = new Map(), picks = Array.from(root.querySelectorAll('[data-pos-pick]'));
     const template = document.getElementById('pos-line-template');
     const currency = value => new Intl.NumberFormat('vi-VN').format(value) + ' ₫';
     const normalize = value => value.toLocaleLowerCase('vi-VN').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd');
-    let scanQueue = Promise.resolve(), pending = 0, submitting = false;
+    let scanQueue = Promise.resolve(), pending = 0, submitting = false, currentTotal = 0;
     function error(message = '') { find('error').textContent = message; find('error').hidden = !message; }
     function result(message, kind) { const node = find('scan-result'); node.textContent = message; node.dataset.kind = kind; node.hidden = false; }
     function missingCodes() { return Array.from(cart.values()).reduce((sum, line) => sum + Math.max(0, line.quantity - line.codes.length), 0); }
@@ -66,8 +67,9 @@
         if (!cart.size) { const empty = document.createElement('p'); empty.className = 'admin-empty-note'; empty.textContent = 'Quét IMEI/serial để thêm máy, hoặc chọn phiên bản rồi quét đủ mã.'; lines.append(empty); }
         const scrollTop = find('cart').scrollTop;
         find('cart').replaceChildren(lines); find('cart').scrollTop = scrollTop;
-        find('inputs').replaceChildren(inputs); find('total').textContent = currency(total);
+        find('inputs').replaceChildren(inputs); currentTotal = total; find('total').textContent = currency(total);
         find('count').textContent = cart.size + ' phiên bản · ' + count + ' máy';
+        updatePosQr();
         const missing = missingCodes();
         find('unit-summary').textContent = !cart.size ? 'Quét đủ mã máy trước khi xuất hóa đơn.' : missing ? 'Còn thiếu ' + missing + ' mã IMEI/serial.' : 'Đã quét đủ ' + count + ' mã máy. Kiểm tra thanh toán trước khi xác nhận.';
         find('submit').disabled = submitting || !cart.size || missing > 0 || pending > 0;
@@ -133,6 +135,56 @@
     root.addEventListener('submit', event => {
         if (!cart.size || missingCodes() || pending > 0 || submitting) { event.preventDefault(); error('Cần quét đủ mã máy và chờ tra cứu hoàn tất trước khi xuất hóa đơn.'); return; }
         submitting = true; find('scan-code').readOnly = true; render(); find('submit').textContent = 'Đang lưu hóa đơn…';
+    });
+    function updatePosQr() {
+        const methodSelect = find('payment-method');
+        const panel = find('qr-panel');
+        if (!methodSelect || !panel) return;
+        const isTransfer = methodSelect.value === 'BankTransfer';
+        panel.hidden = !isTransfer;
+        if (!isTransfer || !posBanks.length) return;
+        const bankSelect = find('qr-bank');
+        const bank = posBanks.find(b => b.id === bankSelect?.value) || posBanks[0];
+        if (!bank) return;
+        const phoneInput = root.querySelector('input[name="SoDienThoai"]');
+        const phoneDigits = (phoneInput?.value || '').replace(/\D+/g, '');
+        const memo = phoneDigits ? ('POS PHONESTORE ' + phoneDigits) : 'POS PHONESTORE';
+        let qrUrl = bank.customQr || '';
+        if (!qrUrl) {
+            const bankId = bank.bin || bank.bankCode;
+            const tpl = bank.template || 'compact2';
+            const qs = new URLSearchParams();
+            if (currentTotal > 0) qs.set('amount', String(Math.trunc(currentTotal)));
+            qs.set('addInfo', memo);
+            if (bank.accountName) qs.set('accountName', bank.accountName);
+            qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bankId)}-${encodeURIComponent(bank.accountNumber)}-${encodeURIComponent(tpl)}.png?${qs.toString()}`;
+        }
+        const img = find('qr-img');
+        if (img && img.src !== qrUrl) img.src = qrUrl;
+        const note = find('qr-note');
+        if (note) note.textContent = bank.customQr ? 'Ảnh QR riêng · Nhập đúng số tiền ' + currency(currentTotal) : (currentTotal > 0 ? 'VietQR động · Tự điền ' + currency(currentTotal) : 'Thêm sản phẩm để tự điền số tiền vào mã QR');
+        if (find('qr-acc')) find('qr-acc').textContent = bank.accountNumber;
+        if (find('qr-holder')) find('qr-holder').textContent = bank.accountName;
+        if (find('qr-memo')) find('qr-memo').textContent = memo;
+
+        const zoomImg = document.getElementById('posQrZoomImg');
+        if (zoomImg) zoomImg.src = qrUrl;
+        const zoomAmount = document.getElementById('posQrZoomAmount');
+        if (zoomAmount) zoomAmount.textContent = currency(currentTotal);
+        const zoomInfo = document.getElementById('posQrZoomInfo');
+        if (zoomInfo) zoomInfo.textContent = bank.bankName + ' · STK ' + bank.accountNumber + ' · ' + bank.accountName;
+        const zoomMemo = document.getElementById('posQrZoomMemo');
+        if (zoomMemo) zoomMemo.textContent = 'Nội dung chuyển khoản: ' + memo;
+    }
+    find('payment-method')?.addEventListener('change', updatePosQr);
+    find('qr-bank')?.addEventListener('change', updatePosQr);
+    root.querySelector('input[name="SoDienThoai"]')?.addEventListener('input', updatePosQr);
+    find('qr-zoom')?.addEventListener('click', () => { updatePosQr(); document.getElementById('posQrZoomDialog')?.showModal?.(); });
+    document.getElementById('posQrZoomClose')?.addEventListener('click', () => document.getElementById('posQrZoomDialog')?.close?.());
+    find('qr-copy')?.addEventListener('click', async () => {
+        const acc = find('qr-acc')?.textContent || '';
+        if (!acc) return;
+        try { await navigator.clipboard.writeText(acc); window.showToast?.('Đã sao chép STK: ' + acc); } catch (_) {}
     });
     window.addEventListener('pageshow', () => { submitting = false; find('scan-code').readOnly = false; render(); find('submit').textContent = 'Xác nhận bán & xuất hóa đơn'; });
     render();

@@ -359,12 +359,19 @@ namespace QuanLyBanDienThoai.Controllers
                 Storage = storage
             };
         }
-        // View hiển thị chuyển đổi XSLT thuần
+        // View hiển thị chuyển đổi XSLT thuần (hỗ trợ truyền tham số lọc <xsl:param>)
         [Authorize(Roles = "Admin")]
-        public IActionResult XsltView()
+        public IActionResult XsltView(string? maHang = null, string? tuKhoa = null)
         {
-            string htmlContent = _xsltService.TransformXmlToHtml("Data/DienThoai.xml", "XSLT/DienThoaiCatalogue.xslt");
+            var parameters = new Dictionary<string, object>
+            {
+                ["MaHang"] = (maHang ?? "").Trim().ToUpperInvariant(),
+                ["TuKhoa"] = (tuKhoa ?? "").Trim()
+            };
+            string htmlContent = _xsltService.TransformXmlToHtml("Data/DienThoai.xml", "XSLT/DienThoaiCatalogue.xslt", parameters);
             ViewBag.HtmlContent = htmlContent;
+            ViewBag.MaHang = parameters["MaHang"];
+            ViewBag.TuKhoa = parameters["TuKhoa"];
             return View();
         }
 
