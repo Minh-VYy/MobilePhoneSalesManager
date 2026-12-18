@@ -3,9 +3,23 @@
     document.addEventListener('DOMContentLoaded', function () {
         const isAdmin = document.body.classList.contains('admin-body');
         const storageKey = isAdmin ? 'admin-theme' : 'storefront-theme';
-        const fallbackTheme = isAdmin ? 'light' : 'dark';
+        const fallbackTheme = 'light';
         const savedTheme = localStorage.getItem(storageKey) || (!isAdmin ? localStorage.getItem('theme') : null) || fallbackTheme;
         document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Drive 2px vermilion scroll progress bar on inner storefront pages
+        const innerBar = document.body.classList.contains('storefront-body') ? document.getElementById('ink-scroll-progress') : null;
+        if (innerBar) {
+            let barRaf = 0;
+            const updateInnerBar = () => {
+                barRaf = 0;
+                const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                innerBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+            };
+            window.addEventListener('scroll', () => { if (!barRaf) barRaf = requestAnimationFrame(updateInnerBar); }, { passive: true });
+            window.addEventListener('resize', updateInnerBar, { passive: true });
+            updateInnerBar();
+        }
 
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
@@ -26,7 +40,7 @@
                     if (!isAdmin) localStorage.setItem('theme', nextTheme);
                 } catch (_) { }
                 syncIcon(nextTheme);
-                showToast(`Đã chuyển sang giao diện ${nextTheme === 'light' ? 'Sáng' : 'Tối'}`);
+                showToast(`Đã chuyển sang giao diện ${nextTheme === 'light' ? 'Thủy Mặc (Ink)' : 'Tối (Showroom)'}`);
             });
         }
     });

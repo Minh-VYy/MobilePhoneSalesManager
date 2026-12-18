@@ -1,0 +1,178 @@
+/* ============================================================================
+   PHONESTORE · INK EDITION — INNER STOREFRONT THEME (Catalog, Details, Cart, News)
+   Applies warm rice-paper (#faf6ec), slate-teal ink (#162f31), vermilion seal
+   (#b83221) and Playfair Display editorial typography across customer pages
+   when data-theme="light", while preserving Dark Mode intact.
+   ============================================================================ */
+
+:root[data-theme="light"]:has(.storefront-body) {
+    --bg-0: #faf6ec;
+    --bg-1: #f4eee0;
+    --bg-2: #fffdf8;
+    --glass: rgba(22, 47, 49, 0.032);
+    --glass-strong: rgba(22, 47, 49, 0.065);
+    --border: rgba(172, 129, 60, 0.30);
+    --border-strong: rgba(119, 83, 41, 0.45);
+    --text: #162f31;
+    --text-muted: #46534f;
+    --text-faint: #6c7773;
+    --primary: #b83221;
+    --primary-2: #bb883b;
+    --gold: #bb883b;
+    --success: #16794c;
+    --warning: #b56c12;
+    --danger: #b83221;
+    --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme="light"] .storefront-body {
+    background:
+        radial-gradient(ellipse 68% 42% at 85% 4%, rgba(230, 191, 114, 0.14), transparent 62%),
+        #faf6ec !important;
+    color: #162f31;
+}
+
+:root[data-theme="light"] .storefront-body ::selection {
+    background: #b83221;
+    color: #faf6ec;
+}
+
+/* Unified PhoneStore Ink Wordmark on inner header */
+.ps-ink-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+}
+.ps-ink-wordmark svg { width: 30px; height: 30px; flex: none; }
+.ps-ink-wordmark b { font-weight: 400; font-style: italic; color: #b83221; }
+:root[data-theme="dark"] .ps-ink-wordmark b { color: #ff9c42; }
+:root[data-theme="dark"] .ps-ink-wordmark .logo-seal { fill: #ff9c42; }
+
+/* Header & 2px Vermilion Scroll Progress Bar */
+.atd-modern-wrapper {
+    position: sticky;
+    top: 0;
+}
+.storefront-body .ink-scroll-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 5;
+}
+.storefront-body .ink-scroll-bar span {
+    display: block;
+    width: 100%; height: 100%;
+    background: #b83221;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+}
+:root[data-theme="dark"] .storefront-body .ink-scroll-bar span {
+    background: #ff9c42;
+}
+
+:root[data-theme="light"] .storefront-body .atd-modern-wrapper {
+    background: rgba(250, 246, 236, 0.94) !important;
+    border-bottom: 1px solid rgba(172, 129, 60, 0.30);
+    backdrop-filter: blur(14px);
+}
+:root[data-theme="light"] .storefront-body .atd-modern__aurora {
+    opacity: 0.14 !important;
+}
+:root[data-theme="light"] .storefront-body .atd-modern__bar {
+    background: transparent !important;
+    border-color: rgba(172, 129, 60, 0.28) !important;
+    box-shadow: none !important;
+}
+:root[data-theme="light"] .storefront-body .ps-nav-item,
+:root[data-theme="light"] .storefront-body .atd-modern__ghost {
+    color: #162f31 !important;
+}
+:root[data-theme="light"] .storefront-body .ps-nav-item:hover,
+:root[data-theme="light"] .storefront-body .ps-nav-item.is-active {
+    color: #b83221 !important;
+    background: rgba(184, 50, 33, 0.08) !important;
+}
+:root[data-theme="light"] .storefront-body .ps-nav-search {
+    background: rgba(255, 253, 248, 0.85) !important;
+    border: 1px solid rgba(119, 83, 41, 0.35) !important;
+}
+:root[data-theme="light"] .storefront-body .ps-nav-search input {
+    color: #162f31 !important;
+}
+:root[data-theme="light"] .storefront-body .ps-cart-badge {
+    background: #b83221 !important;
+    color: #faf6ec !important;
+}
+:root[data-theme="light"] .storefront-body .store-action:not(.store-action--quiet),
+:root[data-theme="light"] .storefront-body .btn-primary {
+    background: #162f31 !important;
+    border-color: #162f31 !important;
+    color: #faf6ec !important;
+    box-shadow: 0 8px 20px rgba(22, 47, 49, 0.14) !important;
+}
+:root[data-theme="light"] .storefront-body .store-action:not(.store-action--quiet):hover,
+:root[data-theme="light"] .storefront-body .btn-primary:hover {
+    background: #b83221 !important;
+    border-color: #b83221 !important;
+    color: #faf6ec !important;
+}
+
+/* Editorial Serif Headings on Storefront Pages */
+:root[data-theme="light"] .storefront-body :is(h1, .page-title, .section-title, .auth-intro h1, .cart-header h1, .detail-title) {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.03em;
+    color: #162f31;
+}
+
+/* Warm Parchment Cards & Hairline Borders */
+:root[data-theme="light"] .storefront-body :is(.glass, .product-card, .product-card-3d, .cart-card, .checkout-card, .news-card, .promo-card, .auth-panel, .spec-box, .order-card, .filter-bar) {
+    background: #fffdf8 !important;
+    border: 1px solid rgba(172, 129, 60, 0.30) !important;
+    box-shadow: 0 10px 30px rgba(22, 47, 49, 0.055) !important;
+    color: #162f31;
+}
+:root[data-theme="light"] .storefront-body :is(.product-card, .product-card-3d, .news-card, .promo-card):hover {
+    border-color: #b83221 !important;
+}
+:root[data-theme="light"] .storefront-body :is(.price, .product-price, .detail-price, .p-price) {
+    color: #b83221 !important;
+}
+:root[data-theme="light"] .storefront-body .chip.active,
+:root[data-theme="light"] .storefront-body .chip:hover {
+    background: #162f31 !important;
+    border-color: #162f31 !important;
+    color: #faf6ec !important;
+}
+
+/* Support Chat Launcher & Footer Harmony */
+:root[data-theme="light"] .storefront-body .support-launch {
+    background: #162f31 !important;
+    color: #faf6ec !important;
+    border: 1px solid rgba(172, 129, 60, 0.40);
+}
+:root[data-theme="light"] .storefront-body .support-launch:hover {
+    background: #b83221 !important;
+    color: #faf6ec !important;
+}
+:root[data-theme="light"] .storefront-body .site-footer {
+    --text: #faf6ec;
+    --text-muted: rgba(250, 246, 236, 0.78);
+    --text-faint: rgba(250, 246, 236, 0.60);
+    --border: rgba(230, 191, 114, 0.22);
+    background: #13282a !important;
+    color: #faf6ec !important;
+}
+:root[data-theme="light"] .storefront-body .site-footer :is(a, p, span, h4) {
+    color: inherit;
+}
+:root[data-theme="light"] .storefront-body .site-footer a:hover {
+    color: #e6bf72 !important;
+}

@@ -1,6 +1,6 @@
 @model HomeIndexViewModel
 @{
-    ViewData["Title"] = "PhoneStore — Điện thoại và phụ kiện";
+    ViewData["Title"] = "PhoneStore — Điện thoại Flagship · Ink Edition";
     Layout = "_LayoutHome";
     var brands = Model.ApplePhones.Concat(Model.AndroidPhones)
         .Where(p => !string.IsNullOrWhiteSpace(p.MaHang))
@@ -11,14 +11,42 @@
         (Id: "phukien", Label: "Phụ kiện", Products: Model.Phukien)
     }.Where(c => c.Products.Count > 0).ToList();
     var ads = Model.QuangCao;
+    var spotlights = Model.Featured.Take(2).ToList();
+    var restFeatured = Model.Featured.Skip(2).ToList();
+    var totalStock = Model.Catalogue.Sum(p => Math.Max(0, p.SoLuongTon));
 }
 
 <main id="showroom">
-    <section id="sec-hero" class="orbit" aria-label="Bộ sưu tập điện thoại">
+    <!-- ==================== HERO: INK-WASH EDITORIAL STAGE ==================== -->
+    <section id="sec-hero" class="orbit" aria-label="Bộ sưu tập điện thoại PhoneStore">
         <canvas id="orbit-dust" aria-hidden="true"></canvas>
+
+        <!-- Misty Ink Mountains & River Horizon (visible in Ink Edition) -->
+        <svg class="ink-horizon" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="inkMtnFar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#162f31" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#faf6ec" stop-opacity="0.02"/>
+                </linearGradient>
+                <linearGradient id="inkMtnMid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#162f31" stop-opacity="0.28"/>
+                    <stop offset="80%" stop-color="#46534f" stop-opacity="0.10"/>
+                    <stop offset="100%" stop-color="#faf6ec" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="inkMtnNear" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#162f31" stop-opacity="0.40"/>
+                    <stop offset="100%" stop-color="#162f31" stop-opacity="0.04"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,210 C180,120 340,190 520,145 C720,95 920,175 1140,120 C1280,85 1370,130 1440,110 L1440,320 L0,320 Z" fill="url(#inkMtnFar)"/>
+            <path d="M0,250 C220,180 410,235 640,185 C860,138 1060,220 1280,168 C1360,150 1410,165 1440,155 L1440,320 L0,320 Z" fill="url(#inkMtnMid)"/>
+            <path d="M0,285 C190,248 390,295 620,258 C880,218 1110,286 1440,236 L1440,320 L0,320 Z" fill="url(#inkMtnNear)"/>
+        </svg>
+
         <div class="orbit-inner">
             <div class="orbit-copy">
-                <h1>ĐIỆN THOẠI <em>Đúng gu.</em></h1>
+                <p class="ink-eyebrow"><span></span>PHONESTORE · INK EDITION</p>
+                <h1>Điện thoại <em>Đúng gu.</em></h1>
                 <div class="orbit-brief">
                     @foreach (var ad in ads)
                     {
@@ -33,24 +61,49 @@
                     }
                     @if (ads.Count == 0)
                     {
-                        <p>Tìm điện thoại theo hãng, dung lượng và mức giá bạn muốn.</p>
+                        <article data-ad-copy class="is-active">
+                            <h2>Flagship chính hãng, minh bạch từng phiên bản</h2>
+                            <p>Tìm điện thoại theo hãng, dung lượng và mức giá bạn muốn trên hệ thống dữ liệu MongoDB thời gian thực.</p>
+                        </article>
                     }
                 </div>
                 <div class="orbit-actions">
-                    <a href="#sec-flash" class="orbit-primary">Khám phá <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l1 12H3L4 9Zm4 0V7a4 4 0 0 1 8 0v2"/></svg></span></a>
-                    <a asp-controller="DienThoai" asp-action="Index" class="orbit-secondary">Tất cả sản phẩm</a>
+                    <a href="#sec-flash" class="ink-cta-primary">
+                        Khám phá bộ sưu tập <span class="ink-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a asp-controller="DienThoai" asp-action="Index" class="ink-cta-ghost">
+                        Tất cả sản phẩm <span class="ink-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
+
             <div class="orbit-gallery" data-carousel role="region" aria-roledescription="trình chiếu" aria-label="Banner cửa hàng">
                 <div class="orbit-art">
+                    <!-- Glowing Vermilion Sun + Calligraphic Ensō Ring + Rotating Antique-Gold Orbit -->
+                    <div class="ink-sun-stage" aria-hidden="true">
+                        <div class="ink-sun-disc"></div>
+                        <svg class="ink-enso-ring" viewBox="0 0 400 400">
+                            <path d="M204,28 C302,30 374,106 372,202 C370,298 292,374 196,372 C102,370 28,292 32,196 C36,112 96,46 174,32"
+                                  fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-dasharray="920 120" opacity="0.78"/>
+                            <path d="M218,36 C306,44 366,114 364,202 C362,288 290,360 202,360"
+                                  fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+                        </svg>
+                        <svg class="ink-gold-orbit" viewBox="0 0 440 440">
+                            <circle cx="220" cy="220" r="204" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.72"/>
+                            <circle cx="220" cy="220" r="186" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.48"/>
+                            <path d="M220,4 L224,14 L234,18 L224,22 L220,32 L216,22 L206,18 L216,14 Z" fill="currentColor"/>
+                            <circle cx="406" cy="220" r="5" fill="#b83221"/>
+                            <circle cx="84" cy="364" r="3.5" fill="currentColor"/>
+                        </svg>
+                    </div>
                     @for (var i = 0; i < ads.Count; i++)
                     {
-                        <img src="@Url.Content(ads[i].HinhAnh)" alt="" class="ps-phone-img @(i == 0 ? "is-active" : "")"
+                        <img src="@Url.Content(ads[i].HinhAnh)" alt="@ads[i].TieuDe" class="ps-phone-img @(i == 0 ? "is-active" : "")"
                              data-duration="@ads[i].ThoiGianChuyenGiay" fetchpriority="@(i == 0 ? "high" : "low")" />
                     }
                     @if (ads.Count == 0)
                     {
-                        <img src="~/images/phone_hero_3d.png" alt="" class="ps-phone-img is-active" />
+                        <img src="~/images/phone_hero_3d.png" alt="Điện thoại Flagship" class="ps-phone-img is-active" />
                     }
                 </div>
                 @if (ads.Count > 1)
@@ -68,11 +121,16 @@
                 }
             </div>
         </div>
+
+        <a href="#sec-brands" class="ink-scroll-pill">
+            <span aria-hidden="true">↓</span> Cuộn để khám phá
+        </a>
     </section>
 
+    <!-- ==================== 01 / BRANDS: CHỌN THEO HÃNG ==================== -->
     @if (brands.Count != 0)
     {
-        <section class="brand-world" aria-labelledby="brand-title">
+        <section id="sec-brands" class="brand-world" aria-labelledby="brand-title">
             <div class="brand-stage" aria-hidden="true">
                 @for (var row = 0; row < 4; row++)
                 {
@@ -90,48 +148,216 @@
                     </div>
                 }
             </div>
-            <h2 id="brand-title">Chọn theo <em>hãng</em></h2>
-            <nav aria-label="Lọc sản phẩm theo hãng">
-                @foreach (var brand in brands)
-                {
-                    <a asp-controller="DienThoai" asp-action="Index" asp-route-maHang="@brand.MaHang">@brand.TenHang</a>
-                }
-            </nav>
+            <div class="brand-content">
+                <p class="ink-eyebrow ink-eyebrow--center"><span></span>01 / THƯƠNG HIỆU<span></span></p>
+                <h2 id="brand-title">Chọn theo <em>hãng</em></h2>
+                <nav aria-label="Lọc sản phẩm theo hãng">
+                    @foreach (var brand in brands)
+                    {
+                        <a asp-controller="DienThoai" asp-action="Index" asp-route-maHang="@brand.MaHang">
+                            @brand.TenHang <span aria-hidden="true">↗</span>
+                        </a>
+                    }
+                </nav>
+            </div>
         </section>
     }
 
+    <!-- ==================== EDITORIAL PAPER BODY ==================== -->
     <div class="show-paper">
-        <ul class="show-perks" aria-label="Cam kết của PhoneStore">
-            <li><i class="fa-solid fa-gem" aria-hidden="true"></i><div><h3>Minh bạch từng phiên bản</h3><p>Giá thực, tình trạng máy và thông số chuẩn xác</p></div></li>
-            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>Bảo hành chính hãng</h3><p>Tra cứu quyền lợi theo từng IMEI và phiên bản</p></div></li>
-            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><div><h3>Ưu đãi rõ ràng</h3><p><a asp-controller="Promotions" asp-action="Index">Xem mã và thẻ ưu đãi hiện hành</a></p></div></li>
-            <li><i class="fa-solid fa-headset" aria-hidden="true"></i><div><h3>Tư vấn 1-1</h3><p>Chuyên viên hỗ trợ chọn cấu hình trước khi mua</p></div></li>
-        </ul>
+        <!-- Sweeping Ink-Wash Calligraphic Transition -->
+        <svg class="ink-brush-divider" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-20,76 C220,20 460,96 740,52 C1020,10 1240,84 1460,34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.18"/>
+            <path d="M-10,84 C260,34 510,92 770,56 C1030,22 1260,72 1450,44" fill="none" stroke="#bb883b" stroke-width="1.4" stroke-linecap="round" opacity="0.52"/>
+        </svg>
+
+        <!-- ==================== 02 / CRAFT & COMMITMENTS (DIAMOND ACCORDION) ==================== -->
+        <section class="show-section ink-craft" id="sec-craft" aria-labelledby="craft-title">
+            <div class="ink-craft-visual">
+                <div class="ink-craft-frame">
+                    <div class="ink-craft-moon" aria-hidden="true">
+                        <div class="ink-moon-disc"></div>
+                        <svg class="ink-moon-orbit" viewBox="0 0 220 220">
+                            <circle cx="110" cy="110" r="100" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+                            <circle cx="210" cy="110" r="3.5" fill="#b83221"/>
+                        </svg>
+                    </div>
+                    <p class="ink-eyebrow"><span></span>KIẾN TRÚC DỮ LIỆU</p>
+                    <h3>Vận hành mượt mà trên <em>MongoDB 7</em></h3>
+                    <p class="ink-craft-lead">Mỗi phiên bản điện thoại lưu trọn thông số và cấu hình trong một Document BSON nguyên tử — tra cứu tức thì không cần nối bảng.</p>
+                    <dl class="ink-craft-metrics">
+                        <div>
+                            <dt>Phiên bản SKU</dt>
+                            <dd>@Model.Catalogue.Count</dd>
+                        </div>
+                        <div>
+                            <dt>Máy sẵn kho</dt>
+                            <dd>@totalStock.ToString("#,##0", AppCulture.Display)</dd>
+                        </div>
+                        <div>
+                            <dt>Collections</dt>
+                            <dd>11</dd>
+                        </div>
+                        <div>
+                            <dt>Kiểm định</dt>
+                            <dd>$jsonSchema</dd>
+                        </div>
+                    </dl>
+                    <div class="ink-craft-links">
+                        <a asp-controller="DienThoai" asp-action="Catalogue" class="ink-cta-ghost">
+                            Báo cáo Catalogue động <span class="ink-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a asp-controller="Promotions" asp-action="Index" class="ink-cta-ghost">
+                            Xem ưu đãi hiện hành <span class="ink-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ink-craft-accordion">
+                <p class="ink-eyebrow"><span></span>02 / CAM KẾT &amp; CHẤT LƯỢNG</p>
+                <h2 id="craft-title">Chuẩn mực <em>PhoneStore</em></h2>
+
+                <div class="ink-acc-list" data-ink-accordion>
+                    <div class="ink-acc-item is-open">
+                        <button type="button" class="ink-acc-trigger" aria-expanded="true">
+                            <span class="ink-diamond" aria-hidden="true"><i>01</i></span>
+                            <span class="ink-acc-title">Minh bạch từng phiên bản</span>
+                            <span class="ink-acc-toggle" aria-hidden="true">−</span>
+                        </button>
+                        <div class="ink-acc-panel">
+                            <p class="ink-acc-tags">Embedded Document · Thông số chuẩn · Giá &amp; Tồn kho thực</p>
+                            <p>Mọi sản phẩm hiển thị rõ tình trạng máy, dung lượng, chip xử lý, thời hạn bảo hành và số lượng còn lại trực tiếp từ cơ sở dữ liệu.</p>
+                        </div>
+                    </div>
+
+                    <div class="ink-acc-item">
+                        <button type="button" class="ink-acc-trigger" aria-expanded="false">
+                            <span class="ink-diamond" aria-hidden="true"><i>02</i></span>
+                            <span class="ink-acc-title">Bảo hành định danh theo IMEI</span>
+                            <span class="ink-acc-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="ink-acc-panel" hidden>
+                            <p class="ink-acc-tags">Stock Units · IMEI / Serial · Hóa đơn POS &amp; Online</p>
+                            <p>Từng thiết bị vật lý được quản lý độc lập bằng mã IMEI/Serial, dễ dàng tra cứu nguồn gốc và quyền lợi bảo hành chính hãng.</p>
+                        </div>
+                    </div>
+
+                    <div class="ink-acc-item">
+                        <button type="button" class="ink-acc-trigger" aria-expanded="false">
+                            <span class="ink-diamond" aria-hidden="true"><i>03</i></span>
+                            <span class="ink-acc-title">Thanh toán VietQR tự động</span>
+                            <span class="ink-acc-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="ink-acc-panel" hidden>
+                            <p class="ink-acc-tags">VietQR MB Bank · Đối soát Webhook · Trừ kho nguyên tử</p>
+                            <p>Mã QR động điền sẵn chính xác số tiền và mã đơn hàng. Ngay khi chuyển khoản thành công, hệ thống tự xác nhận trong 2–3 giây.</p>
+                        </div>
+                    </div>
+
+                    <div class="ink-acc-item">
+                        <button type="button" class="ink-acc-trigger" aria-expanded="false">
+                            <span class="ink-diamond" aria-hidden="true"><i>04</i></span>
+                            <span class="ink-acc-title">Tư vấn 1-1 &amp; Ưu đãi rõ ràng</span>
+                            <span class="ink-acc-toggle" aria-hidden="true">+</span>
+                        </button>
+                        <div class="ink-acc-panel" hidden>
+                            <p class="ink-acc-tags">Chat thời gian thực · Voucher công khai · Hỗ trợ chọn máy</p>
+                            <p>Trao đổi trực tiếp với nhân viên ngay trên trang sản phẩm hoặc đơn hàng, áp dụng mã giảm giá minh bạch ngay tại giỏ hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03 / SELECTED FLAGSHIPS: ZIGZAG SPOTLIGHTS + GRID ==================== -->
         <section class="show-section" id="sec-flash" aria-labelledby="pick-title">
-            <header class="show-heading">
-                <h2 id="pick-title">Sản phẩm <em>nổi bật</em></h2>
-                <a asp-controller="Promotions" asp-action="Index">Xem ưu đãi</a>
+            <header class="show-heading show-heading--centered">
+                <p class="ink-eyebrow ink-eyebrow--center"><span></span>03 / TUYỂN CHỌN<span></span></p>
+                <div class="show-heading-row">
+                    <h2 id="pick-title">Sản phẩm <em>nổi bật</em></h2>
+                    <a asp-controller="Promotions" asp-action="Index" class="ink-cta-ghost">Xem ưu đãi <span class="ink-arrow" aria-hidden="true">↗</span></a>
+                </div>
             </header>
-            @if (Model.Featured.Count > 0)
+
+            @if (spotlights.Count > 0)
             {
-                <partial name="_ShowroomGrid" model="Model.Featured" />
+                <div class="ink-spotlights">
+                    @for (var i = 0; i < spotlights.Count; i++)
+                    {
+                        var sp = spotlights[i];
+                        var spParts = sp.TenSP.Split(" - ", 2, StringSplitOptions.TrimEntries);
+                        var isReverse = i % 2 == 1;
+                        <article class="ink-spot-row @(isReverse ? "is-reverse" : "")" data-rv>
+                            <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@sp.MaSP" class="ink-spot-media" data-tilt-card>
+                                <div class="ink-parchment-frame">
+                                    <img src="@Url.Content(sp.HinhAnh)" alt="@sp.TenSP" loading="lazy" />
+                                    @if (sp.SoLuongTon > 0)
+                                    {
+                                        <span class="ink-stock-seal">Sẵn @sp.SoLuongTon máy</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="ink-stock-seal is-out">Tạm hết hàng</span>
+                                    }
+                                </div>
+                                <div class="ink-paper-shadow" aria-hidden="true"></div>
+                            </a>
+                            <div class="ink-spot-copy">
+                                <p class="ink-eyebrow"><span></span>0@(i + 1) / @sp.TenHang.ToUpperInvariant() · FLAGSHIP</p>
+                                <h3><a asp-controller="DienThoai" asp-action="Details" asp-route-id="@sp.MaSP">@spParts[0]</a></h3>
+                                <p class="ink-spot-desc">
+                                    @if (!string.IsNullOrWhiteSpace(sp.MoTa))
+                                    {
+                                        @sp.MoTa
+                                    }
+                                    else
+                                    {
+                                        @(spParts.Length > 1 ? spParts[1] : $"{sp.ThongSo.ManHinh} · {sp.ThongSo.Chip}")
+                                    }
+                                </p>
+                                <ul class="ink-spot-specs">
+                                    @if (!string.IsNullOrWhiteSpace(sp.ThongSo.Chip)) { <li>@sp.ThongSo.Chip</li> }
+                                    @if (!string.IsNullOrWhiteSpace(sp.ThongSo.RAM)) { <li>RAM @sp.ThongSo.RAM</li> }
+                                    @if (!string.IsNullOrWhiteSpace(sp.ThongSo.BoNhoTrong)) { <li>@sp.ThongSo.BoNhoTrong</li> }
+                                </ul>
+                                <div class="ink-spot-foot">
+                                    <strong class="ink-spot-price">@sp.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
+                                    <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@sp.MaSP" class="ink-cta-ghost">
+                                        Xem chi tiết <span class="ink-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
             }
-            else
+
+            @if (restFeatured.Count > 0)
             {
-                <a asp-controller="DienThoai" asp-action="Index">Xem danh mục sản phẩm</a>
+                <partial name="_ShowroomGrid" model="restFeatured" />
+            }
+            else if (Model.Featured.Count == 0)
+            {
+                <a asp-controller="DienThoai" asp-action="Index" class="ink-cta-ghost">Xem danh mục sản phẩm <span class="ink-arrow" aria-hidden="true">↗</span></a>
             }
         </section>
+
+        <!-- ==================== 04 / COLLECTIONS: BỘ SƯU TẬP ==================== -->
         @if (collections.Count > 0)
         {
             <section id="sec-catalog" class="show-section" aria-labelledby="range-title">
                 <header class="show-heading">
-                    <h2 id="range-title">Bộ <em>sưu tập</em></h2>
-                    <a asp-controller="DienThoai" asp-action="Index">Xem toàn bộ</a>
+                    <div>
+                        <p class="ink-eyebrow"><span></span>04 / DANH MỤC</p>
+                        <h2 id="range-title">Bộ <em>sưu tập</em></h2>
+                    </div>
+                    <a asp-controller="DienThoai" asp-action="Index" class="ink-cta-ghost">Xem toàn bộ <span class="ink-arrow" aria-hidden="true">↗</span></a>
                 </header>
                 <nav class="range-nav" aria-label="Nhóm sản phẩm">
                     @foreach (var c in collections)
                     {
-                        <a href="#sec-@c.Id" data-range="@c.Id">@c.Label</a>
+                        <a href="#sec-@c.Id" data-range="@c.Id">@c.Label <small>(@c.Products.Count)</small></a>
                     }
                 </nav>
                 @foreach (var c in collections)
@@ -142,18 +368,25 @@
                 }
             </section>
         }
+
+        <!-- ==================== 05 / EDITORIAL MAGAZINE: TIN CÔNG NGHỆ ==================== -->
         @if (Model.TinTuc.Count > 0)
         {
             <section class="show-section" id="sec-news" aria-labelledby="stories-title">
                 <header class="show-heading">
-                    <h2 id="stories-title">Tin <em>công nghệ</em></h2>
-                    <a asp-controller="TinTuc" asp-action="Index">Tất cả tin tức</a>
+                    <div>
+                        <p class="ink-eyebrow"><span></span>05 / TẠP CHÍ CÔNG NGHỆ</p>
+                        <h2 id="stories-title">Tin <em>công nghệ</em></h2>
+                    </div>
+                    <a asp-controller="TinTuc" asp-action="Index" class="ink-cta-ghost">Tất cả tin tức <span class="ink-arrow" aria-hidden="true">↗</span></a>
                 </header>
                 <div class="show-stories">
                     @foreach (var story in Model.TinTuc)
                     {
                         <a asp-controller="TinTuc" asp-action="Details" asp-route-id="@story.MaTT" data-rv>
-                            <img src="@Url.Content(story.HinhAnh)" loading="lazy" alt="" referrerpolicy="no-referrer" />
+                            <div class="story-media">
+                                <img src="@Url.Content(story.HinhAnh)" loading="lazy" alt="@story.TieuDe" referrerpolicy="no-referrer" />
+                            </div>
                             <span>@story.DanhMuc · @story.NgayDang.ToString("dd/MM/yyyy") · @story.LuotXem.ToString("#,##0", AppCulture.Display) lượt xem</span>
                             <h3>@story.TieuDe</h3>
                             @if (!string.IsNullOrWhiteSpace(story.TomTat))
@@ -166,10 +399,48 @@
             </section>
         }
     </div>
-    <section class="show-help">
-        <h2>Cần tư vấn <em>chọn máy?</em></h2>
-        <a asp-controller="Support" asp-action="Index" data-support-open>Chat với nhân viên</a>
-        <a asp-controller="Home" asp-action="Policies">Mua hàng và bảo hành</a>
+
+    <!-- ==================== CLOSING INK SCENE: HỖ TRỢ & LIÊN HỆ ==================== -->
+    <section class="show-help" aria-labelledby="help-title">
+        <div class="show-help-inner">
+            <div class="show-help-copy">
+                <p class="ink-eyebrow"><span></span>06 / TƯ VẤN &amp; ĐỒNG HÀNH</p>
+                <h2 id="help-title">Cần tư vấn <em>chọn máy?</em></h2>
+                <p class="show-help-sub">Đội ngũ PhoneStore luôn sẵn sàng đối chiếu cấu hình, kiểm tra tồn kho IMEI và hướng dẫn thanh toán VietQR nhanh chóng.</p>
+                <div class="show-help-hotline">
+                    <a href="tel:0901176222" class="ink-hotline-num">0901 176 222</a>
+                    <button type="button" class="ink-copy-btn" data-copy-text="0901176222" aria-label="Sao chép số hotline" title="Sao chép số điện thoại">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="show-help-actions">
+                    <a asp-controller="Support" asp-action="Index" data-support-open class="ink-cta-primary">
+                        Chat với nhân viên <span class="ink-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="Policies" class="ink-cta-ghost">
+                        Mua hàng &amp; bảo hành <span class="ink-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="show-help-art" aria-hidden="true">
+                <div class="ink-sunset-disc"></div>
+                <svg class="ink-sunset-orbit" viewBox="0 0 320 320">
+                    <circle cx="160" cy="160" r="146" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 6"/>
+                    <circle cx="160" cy="160" r="120" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
+                    <path d="M160,6 L163,14 L171,17 L163,20 L160,28 L157,20 L149,17 L157,14 Z" fill="currentColor"/>
+                    <circle cx="306" cy="160" r="4" fill="#b83221"/>
+                </svg>
+                <div class="ink-seal-stamp">
+                    <span>PHONESTORE</span>
+                    <small>MONGODB · 2026</small>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="ink-back-top" id="ink-back-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
     </section>
 </main>
 <partial name="_Footer" />

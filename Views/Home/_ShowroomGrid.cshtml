@@ -8,7 +8,7 @@
         <li data-rv>
             <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@phone.MaSP">
                 <div class="show-picture">
-                    <img src="@Url.Content(phone.HinhAnh)" alt="" loading="lazy" />
+                    <img src="@Url.Content(phone.HinhAnh)" alt="@phone.TenSP" loading="lazy" />
                     @if (phone.SoLuongTon <= 0) { <span>Tạm hết hàng</span> }
                 </div>
                 <div class="show-meta">
@@ -21,7 +21,10 @@
                 {
                     <ul class="show-specs">@foreach (var s in specs) { <li>@s</li> }</ul>
                 }
-                <strong>@phone.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
+                <div class="show-card-foot">
+                    <strong>@phone.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
+                    <span class="show-card-arrow" aria-hidden="true">↗</span>
+                </div>
             </a>
         </li>
     }

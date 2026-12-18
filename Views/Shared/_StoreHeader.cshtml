@@ -5,9 +5,10 @@
     <header class="atd-modern-wrapper" id="site-header">
         <div class="atd-modern__aurora" aria-hidden="true"></div>
         <nav class="atd-modern__bar" aria-label="Điều hướng chính">
-            <!-- Brand Left -->
-            <a asp-controller="Home" asp-action="Index" class="atd-modern__brand" title="PhoneStore — Trang chủ">
-                <img src="~/images/logo.png" alt="PhoneStore" class="site-logo-img" />
+            <!-- Brand Left (PhoneStore Ink Edition SVG Wordmark) -->
+            <a asp-controller="Home" asp-action="Index" class="atd-modern__brand ps-ink-wordmark" title="PhoneStore — Trang chủ">
+                <svg viewBox="0 0 42 42" aria-hidden="true" fill="currentColor"><path d="M1 36 14 6h17c13 0 11 20-2 20h-9l3-7h5c5 0 6-6 2-6H19L9 36Z"/><path class="logo-seal" fill="#b83221" d="M13 36 22 16h5l-9 20Z"/></svg>
+                <span>Phone<b>Store</b></span>
             </a>
 
             <!-- Streamlined Flagship Navigation Dock -->
@@ -144,4 +145,5 @@
         <div class="fd-mega" id="fd-mega" aria-hidden="true">
             <partial name="_FilterDock" model="new QuanLyBanDienThoai.Models.SearchFilterViewModel()" />
         </div>
+        <div class="ink-scroll-bar" aria-hidden="true"><span id="ink-scroll-progress"></span></div>
     </header>
