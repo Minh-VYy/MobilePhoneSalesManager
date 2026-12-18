@@ -2,11 +2,14 @@
 @inject QuanLyBanDienThoai.Services.DienThoaiService CatalogueService
 @model SearchFilterViewModel
 @{
-    // Shared glass filter dock: brand rail + flyout (Dòng máy / Mức giá / Xem nhiều nhất).
+    // Shared glass filter dock: brand rail + flyout (Dòng máy / Mức giá / Giá cao nhất).
     // Used inline on the catalogue page and inside the header mega menu on every page.
-    List<DienThoaiModel> allItems;
-    try { allItems = CatalogueService.GetAll(); }
-    catch { allItems = new List<DienThoaiModel>(); }
+    var allItems = Model.Catalogue;
+    if (allItems is null)
+    {
+        try { allItems = CatalogueService.GetAll(); }
+        catch { allItems = []; }
+    }
     var brands = allItems
         .GroupBy(p => p.MaHang.ToUpper())
         .Select(g => new { Ma = g.Key, Ten = g.First().TenHang, Count = g.Count() })
@@ -78,7 +81,7 @@
                 </div>
 
                 <div class="fd-col">
-                    <h4>Xem nhiều nhất</h4>
+                    <h4>Giá cao nhất</h4>
                     @if (top.Count == 0)
                     {
                         <div class="fd-empty">Chưa có sản phẩm.</div>

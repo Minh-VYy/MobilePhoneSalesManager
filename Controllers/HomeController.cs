@@ -7,18 +7,18 @@ namespace QuanLyBanDienThoai.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+    private readonly VoucherService _vouchers;
     private readonly QuangCaoService _quangCaoService;
     private readonly DienThoaiService _dienThoaiService;
     private readonly TinTucService _tinTucService;
 
     public HomeController(
-        ILogger<HomeController> logger,
+        VoucherService vouchers,
         QuangCaoService quangCaoService,
         DienThoaiService dienThoaiService,
         TinTucService tinTucService)
     {
-        _logger = logger;
+        _vouchers = vouchers;
         _quangCaoService = quangCaoService;
         _dienThoaiService = dienThoaiService;
         _tinTucService = tinTucService;
@@ -26,21 +26,12 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        var allPhones = _dienThoaiService.GetAll();
-        var apple = allPhones.Where(p => string.Equals(p.MaHang, "APPLE", StringComparison.OrdinalIgnoreCase) && !p.MaSP.StartsWith("ACC-")).ToList();
-        var android = allPhones.Where(p => !string.Equals(p.MaHang, "APPLE", StringComparison.OrdinalIgnoreCase) && !p.MaSP.StartsWith("ACC-")).ToList();
-        var accessories = allPhones.Where(p => p.MaSP.StartsWith("ACC-")).ToList();
-
-        // Featured catalogue items; promotion eligibility is configured separately.
-        var flashSale = allPhones.Where(p => p.GiaBan > 15000000 || p.MaSP.StartsWith("ACC-")).Take(8).ToList();
-
-        var viewModel = new HomeIndexViewModel
+        var ads = _quangCaoService.GetActive();
+        var viewModel = new HomeIndexViewModel(_dienThoaiService.GetAll())
         {
-            QuangCao = _quangCaoService.GetActive(),
-            FlashSale = flashSale,
-            ApplePhones = apple,
-            AndroidPhones = android,
-            Phukien = accessories,
+            QuangCao = ads,
+            Promotions = ads.Any(ad => !string.IsNullOrWhiteSpace(ad.PromotionCode))
+                ? _vouchers.PublicCards() : [],
             TinTuc = _tinTucService.GetLatest(6)
         };
 

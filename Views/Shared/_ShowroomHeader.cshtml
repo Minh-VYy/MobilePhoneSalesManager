@@ -1,0 +1,60 @@
+@model IReadOnlyList<DienThoaiModel>
+<header class="show-top" id="site-header">
+    <nav class="show-menu" aria-label="Điều hướng cửa hàng">
+        <a class="show-logo" asp-controller="Home" asp-action="Index" aria-label="PhoneStore – Trang chủ">
+            <svg viewBox="0 0 42 42" aria-hidden="true" fill="currentColor"><path d="M1 36 14 6h17c13 0 11 20-2 20h-9l3-7h5c5 0 6-6 2-6H19L9 36Z"/><path fill="#ffb655" d="M13 36 22 16h5l-9 20Z"/></svg>
+            <span>Phone<b>Store</b></span>
+        </a>
+        <button id="fd-trigger" class="fd-trigger" aria-controls="fd-mega" aria-haspopup="true" aria-expanded="false" type="button">Danh mục
+            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="fd-mega" class="fd-mega" aria-hidden="true">
+            <partial name="_FilterDock" model="new SearchFilterViewModel { Catalogue = Model }" />
+        </div>
+        <a class="show-wide" asp-controller="Promotions" asp-action="Index">Ưu đãi</a>
+        <a class="show-wide" asp-controller="TinTuc" asp-action="Index">Tin tức</a>
+        <a class="show-wide" asp-controller="Orders" asp-action="Index">Đơn hàng</a>
+        <form class="show-search" asp-controller="DienThoai" asp-action="Index" method="get" role="search">
+            <input type="search" name="keyword" aria-label="Tìm sản phẩm" placeholder="Tìm điện thoại" />
+            <button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+        </form>
+        <button type="button" class="show-icon" id="theme-toggle" aria-label="Đổi giao diện sáng tối">
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+        </button>
+        <a class="show-cart" asp-controller="DienThoai" asp-action="Cart" aria-label="Giỏ hàng">
+            <svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 3V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Giỏ hàng</span><b data-cart-badge hidden>0</b>
+        </a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="show-wide show-login" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+        }
+        <button type="button" id="mobile-menu-toggle" aria-label="Menu và tài khoản" aria-expanded="false" aria-controls="mobile-drawer-menu" class="show-icon">
+            <svg class="icon-open" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+            <svg class="icon-close" style="display:none" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+    </nav>
+    <nav class="show-drawer" aria-label="Menu mở rộng" id="mobile-drawer-menu" aria-hidden="true" inert>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Account" asp-action="Profile">@User.Identity.Name</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+            <a asp-controller="Account" asp-action="Register">Tạo tài khoản</a>
+        }
+        <a asp-controller="DienThoai" asp-action="Index">Danh mục sản phẩm</a>
+        <a asp-controller="Promotions" asp-action="Index">Ưu đãi</a>
+        <a asp-controller="Orders" asp-action="Index">Đơn hàng</a>
+        <a asp-controller="TinTuc" asp-action="Index">Tin tức</a>
+        <a asp-controller="Home" asp-action="Policies">Mua hàng và bảo hành</a>
+        <a asp-controller="Support" asp-action="Index">Chat hỗ trợ</a>
+        <a href="tel:0901176222">Gọi 0901.176.222</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Đăng xuất</button></form>
+        }
+    </nav>
+</header>

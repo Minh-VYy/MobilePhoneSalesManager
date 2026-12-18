@@ -211,7 +211,8 @@ public sealed class DienThoaiService(MongoDbContext db)
         },
         HinhAnh = d.HinhAnh,
         MoTa = d.MoTa,
-        ModelSeries = d.Variant.ModelSeries
+        ModelSeries = d.Variant.ModelSeries,
+        IsFeatured = d.Variant.IsFeatured
     };
 
     private static ProductDocument MapToDocument(DienThoaiModel m, ProductDocument? existing)

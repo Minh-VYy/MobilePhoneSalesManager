@@ -1,376 +1,175 @@
-@model QuanLyBanDienThoai.Models.HomeIndexViewModel
-@inject QuanLyBanDienThoai.Services.VoucherService Vouchers
+@model HomeIndexViewModel
 @{
-    ViewData["Title"] = "PhoneStore — Flagship Điện Thoại Cao Cấp";
+    ViewData["Title"] = "PhoneStore — Điện thoại và phụ kiện";
     Layout = "_LayoutHome";
-    var promotions = Vouchers.PublicCards();
+    var brands = Model.ApplePhones.Concat(Model.AndroidPhones)
+        .Where(p => !string.IsNullOrWhiteSpace(p.MaHang))
+        .DistinctBy(p => p.MaHang, StringComparer.OrdinalIgnoreCase).ToList();
+    var collections = new[] {
+        (Id: "iphone", Label: "iPhone", Products: Model.ApplePhones),
+        (Id: "android", Label: "Android", Products: Model.AndroidPhones),
+        (Id: "phukien", Label: "Phụ kiện", Products: Model.Phukien)
+    }.Where(c => c.Products.Count > 0).ToList();
+    var ads = Model.QuangCao;
 }
 
-@* ── PROGRESS RAIL ── *@
-<nav class="rail" aria-label="Điều hướng trang">
-    <button type="button" class="on" data-target="sec-hero"     title="Trang Chủ"><i></i></button>
-    <button type="button"           data-target="sec-flash"    title="Sản phẩm nổi bật"><i></i></button>
-    <button type="button"           data-target="sec-iphone"   title="iPhone"><i></i></button>
-    <button type="button"           data-target="sec-android"  title="Android Flagships"><i></i></button>
-    @if (Model.Phukien.Count > 0)
-    {
-        <button type="button"       data-target="sec-phukien"  title="Phụ kiện"><i></i></button>
-    }
-    <button type="button"           data-target="sec-news"     title="Tin tức công nghệ"><i></i></button>
-</nav>
-
-@* ── SEC 1 · EDITORIAL FLAGSHIP HERO BANNER ── *@
-<section id="sec-hero" class="ps-hero ps-hero--flagship">
-    <div class="ps-hero-banner">
-        <div class="ps-hero-banner__ambient" aria-hidden="true"></div>
-
-        <div class="ps-hero-banner__left">
-            <div class="ps-hero__copy" data-ad-copy-stack>
-                @for (var i = 0; i < Model.QuangCao.Count; i++)
+<main id="showroom">
+    <section id="sec-hero" class="orbit" aria-label="Bộ sưu tập điện thoại">
+        <canvas id="orbit-dust" aria-hidden="true"></canvas>
+        <div class="orbit-inner">
+            <div class="orbit-copy">
+                <h1>ĐIỆN THOẠI <em>Đúng gu.</em></h1>
+                <div class="orbit-brief">
+                    @foreach (var ad in ads)
+                    {
+                        <article data-ad-copy class="@(ad == ads[0] ? "is-active" : "")">
+                            <h2>@ad.TieuDe</h2>
+                            <p>@ad.MoTa</p>
+                            @if (Model.Promotions.FirstOrDefault(x => string.Equals(x.Code, ad.PromotionCode, StringComparison.OrdinalIgnoreCase)) is { } offer)
+                            {
+                                <partial name="_PromotionBanner" model="offer" />
+                            }
+                        </article>
+                    }
+                    @if (ads.Count == 0)
+                    {
+                        <p>Tìm điện thoại theo hãng, dung lượng và mức giá bạn muốn.</p>
+                    }
+                </div>
+                <div class="orbit-actions">
+                    <a href="#sec-flash" class="orbit-primary">Khám phá <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16l1 12H3L4 9Zm4 0V7a4 4 0 0 1 8 0v2"/></svg></span></a>
+                    <a asp-controller="DienThoai" asp-action="Index" class="orbit-secondary">Tất cả sản phẩm</a>
+                </div>
+            </div>
+            <div class="orbit-gallery" data-carousel role="region" aria-roledescription="trình chiếu" aria-label="Banner cửa hàng">
+                <div class="orbit-art">
+                    @for (var i = 0; i < ads.Count; i++)
+                    {
+                        <img src="@Url.Content(ads[i].HinhAnh)" alt="" class="ps-phone-img @(i == 0 ? "is-active" : "")"
+                             data-duration="@ads[i].ThoiGianChuyenGiay" fetchpriority="@(i == 0 ? "high" : "low")" />
+                    }
+                    @if (ads.Count == 0)
+                    {
+                        <img src="~/images/phone_hero_3d.png" alt="" class="ps-phone-img is-active" />
+                    }
+                </div>
+                @if (ads.Count > 1)
                 {
-                    var ad = Model.QuangCao[i];
-                    var slideNo = (i + 1).ToString("D2");
-                    var totalNo = Model.QuangCao.Count.ToString("D2");
-                    <article class="ps-ad-copy @(i == 0 ? "is-active" : "")" data-ad-copy data-duration="@ad.ThoiGianChuyenGiay">
-                        <div class="ps-eyebrow-row">
-                            <div class="ps-eyebrow">
-                                <span class="ps-eyebrow__dot"></span>
-                                <span>Showroom Flagship Chính Hãng</span>
-                            </div>
-                            <span class="ps-slide-index" aria-hidden="true">@slideNo / @totalNo</span>
-                        </div>
-                        @if (i == 0)
+                    <div class="orbit-switch" role="group" aria-label="Điều khiển banner">
+                        <button type="button" data-carousel-prev aria-label="Banner trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+                        @for (var i = 0; i < ads.Count; i++)
                         {
-                            <h1 class="ps-hero__h1">@ad.TieuDe</h1>
+                            <button type="button" data-slide-to="@i" aria-pressed="@(i == 0 ? "true" : "false")"
+                                    aria-label="@ads[i].TieuDe"></button>
                         }
-                        else
-                        {
-                            <h2 class="ps-hero__h1">@ad.TieuDe</h2>
-                        }
-                        <p class="ps-hero__sub">@ad.MoTa</p>
-                        @if (promotions.FirstOrDefault(x => x.Code == ad.PromotionCode) is { } promotion) { <partial name="_PromotionBanner" model="promotion" /> }
-                        <div class="ps-hero__actions">
-                            <a href="#sec-flash" class="store-action">
-                                <span>Khám phá bộ sưu tập</span>
-                                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-                            </a>
-                            <a asp-controller="DienThoai" asp-action="Index" class="store-action store-action--quiet">
-                                <span>Xem toàn bộ máy</span>
-                            </a>
-                        </div>
-                    </article>
-                }
-            </div>
-
-            <div class="ps-hero-pillars" aria-label="Cam kết showroom">
-                <div class="ps-hero-pillar">
-                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></span>
-                    <div><b>100% Chính hãng</b><small>Nguyên bản &amp; minh bạch</small></div>
-                </div>
-                <div class="ps-hero-pillar">
-                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-barcode"></i></span>
-                    <div><b>Chuẩn từng IMEI</b><small>Kiểm tra máy trước khi nhận</small></div>
-                </div>
-                <div class="ps-hero-pillar">
-                    <span class="ps-hero-pillar__icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
-                    <div><b>Tư vấn 1-1</b><small>Chọn cấu hình tối ưu</small></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="ps-hero__stage">
-            <div class="ps-phone-wrap">
-                <div class="ps-phone-glow" aria-hidden="true"></div>
-                @if (Model.QuangCao.Count > 0)
-                {
-                    <div class="ps-stage-bezel">
-                        <div class="ps-phone-carousel" data-carousel aria-label="Banner quảng cáo và tin công nghệ">
-                            <div class="ps-stage-viewport">
-                                @for (var i = 0; i < Model.QuangCao.Count; i++)
-                                {
-                                    var ad = Model.QuangCao[i];
-                                    <img src="@ad.HinhAnh" alt="@ad.TieuDe" class="ps-phone-img @(i == 0 ? "is-active" : "")" data-duration="@ad.ThoiGianChuyenGiay" loading="@(i == 0 ? "eager" : "lazy")" />
-                                }
-                                <div class="ps-stage-scrim" aria-hidden="true"></div>
-                            </div>
-
-                            <div class="ps-stage-badge" aria-hidden="true">
-                                <span class="ps-stage-badge__dot"></span>
-                                <strong data-slide-counter>01 / @Model.QuangCao.Count.ToString("D2")</strong>
-                                <span>Flagship Edition</span>
-                            </div>
-
-                            <div class="ps-carousel-controls" aria-label="Điều khiển banner">
-                                <button type="button" class="ps-carousel-nav" data-carousel-prev aria-label="Banner trước">
-                                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                                </button>
-                                <div class="ps-carousel-dots" role="group" aria-label="Chọn banner">
-                                    @for (var i = 0; i < Model.QuangCao.Count; i++)
-                                    {
-                                        var dur = Model.QuangCao[i].ThoiGianChuyenGiay > 0 ? Model.QuangCao[i].ThoiGianChuyenGiay : 6;
-                                        <button type="button" class="@(i == 0 ? "is-active" : "")" data-slide-to="@i" style="--slide-duration: @(dur)s" aria-label="Banner @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")"><i class="ps-dot-fill" aria-hidden="true"></i></button>
-                                    }
-                                </div>
-                                <button type="button" class="ps-carousel-nav" data-carousel-next aria-label="Banner tiếp theo">
-                                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                                </button>
-                                <span class="ps-carousel-sep" aria-hidden="true"></span>
-                                <button type="button" class="ps-carousel-toggle" data-carousel-toggle aria-label="Tạm dừng trình chiếu" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-                            </div>
-                        </div>
+                        <button type="button" data-carousel-next aria-label="Banner tiếp theo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+                        <button type="button" data-carousel-toggle aria-label="Tạm dừng trình chiếu" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
                     </div>
                 }
             </div>
-        </div>
-    </div>
-
-    <a href="#sec-flash" class="ps-scroll-cue" aria-label="Cuộn xuống xem sản phẩm">
-        <span class="ps-scroll-cue__track"><i></i></span>
-        <span class="ps-scroll-cue__label">Cuộn xuống</span>
-    </a>
-</section>
-
-@* ── SEC 2 · PERKS & CAM KẾT CHÍNH HÃNG ── *@
-<div class="ps-sec ps-sec--perks">
-    <div class="ps-perks-bar" data-rv="fade">
-        <div class="ps-perk-item">
-            <div class="ps-perk-icon"><i class="fa-solid fa-gem" aria-hidden="true"></i></div>
-            <div class="ps-perk-text">
-                <h4>Minh bạch từng phiên bản</h4>
-                <p>Giá thực, tình trạng máy &amp; thông số chuẩn xác</p>
-            </div>
-        </div>
-        <div class="ps-perk-item">
-            <div class="ps-perk-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-            <div class="ps-perk-text">
-                <h4>Bảo hành chuẩn chính hãng</h4>
-                <p>Tra cứu quyền lợi theo từng mã IMEI &amp; phiên bản</p>
-            </div>
-        </div>
-        <div class="ps-perk-item">
-            <div class="ps-perk-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
-            <div class="ps-perk-text">
-                <h4>Ưu đãi áp dụng rõ ràng</h4>
-                <p><a asp-controller="Promotions" asp-action="Index">Xem mã và thẻ ưu đãi hiện hành</a></p>
-            </div>
-        </div>
-        <div class="ps-perk-item">
-            <div class="ps-perk-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
-            <div class="ps-perk-text">
-                <h4>Tư vấn 1-1 trực tiếp</h4>
-                <p>Chuyên viên hỗ trợ chọn cấu hình trước khi mua</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-@* ── SEC 3 · TUYỂN CHỌN FLAGSHIP NỔI BẬT ── *@
-<section id="sec-flash" class="ps-sec" data-rv="fade">
-    <header class="ps-section-head">
-        <div class="ps-section-head__copy">
-            <span class="ps-section-kicker"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> TUYỂN CHỌN NỔI BẬT</span>
-            <h2 class="ps-section-title">Sản phẩm đáng quan tâm</h2>
-            <p class="ps-section-sub">Những mẫu flagship được lựa chọn nhiều nhất — mức ưu đãi áp dụng theo từng chương trình.</p>
-        </div>
-        <a asp-controller="Promotions" asp-action="Index" class="store-action store-action--catalog store-action--quiet">
-            <span>Xem thẻ ưu đãi</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-    </header>
-
-    <div class="cat-products-grid">
-        @foreach (var item in Model.FlashSale)
-        {
-            <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.MaSP" class="cat-product-card">
-                <div class="cat-card-top">
-                    <span class="cat-brand-pill">@item.TenHang</span>
-                    <span class="cat-stock-dot @(item.SoLuongTon > 0 ? "is-in" : "is-out")">@(item.SoLuongTon > 0 ? $"Còn {item.SoLuongTon}" : "Tạm hết")</span>
-                </div>
-                <div class="cat-img-wrap">
-                    <img src="@item.HinhAnh" alt="@item.TenSP" loading="lazy" onerror="this.onerror=null; this.src='/images/products/IPH-16PM-100-256-DES.png';" />
-                </div>
-                <div class="cat-title">@item.TenSP</div>
-                @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM) || !string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong))
-                {
-                    <div class="cat-spec-pills">
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM)) { <span>@item.ThongSo.RAM</span> }
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong)) { <span>@item.ThongSo.BoNhoTrong</span> }
-                    </div>
-                }
-                <div class="cat-price-wrap">
-                    <span class="cat-price-sale">@item.GiaBan.ToString("#,##0", AppCulture.Display) ₫</span>
-                </div>
-                <div class="cat-card-foot">
-                    <span class="cat-card-chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i> @item.ThongSo.Chip</span>
-                    <span class="cat-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-                </div>
-            </a>
-        }
-    </div>
-</section>
-
-@* ── SEC 4 · CATEGORY: IPHONE CHÍNH HÃNG ── *@
-<section id="sec-iphone" class="ps-sec" data-rv="fade">
-    <header class="ps-section-head">
-        <div class="ps-section-head__copy">
-            <span class="ps-section-kicker">APPLE FLAGSHIP</span>
-            <h2 class="ps-section-title">iPhone Chính Hãng VN/A</h2>
-            <p class="ps-section-sub">Thiết kế titan chuẩn xác, hiệu năng Apple Silicon vượt trội và bảo hành chính hãng.</p>
-        </div>
-        <a class="store-action store-action--catalog store-action--quiet" asp-controller="DienThoai" asp-action="Index" asp-route-category="IPHONE">
-            <span>Xem tất cả iPhone</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-    </header>
-
-    <div class="cat-products-grid">
-        @foreach (var item in Model.ApplePhones)
-        {
-            <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.MaSP" class="cat-product-card">
-                <div class="cat-card-top">
-                    <span class="cat-brand-pill">Apple VN/A</span>
-                    <span class="cat-stock-dot @(item.SoLuongTon > 0 ? "is-in" : "is-out")">@(item.SoLuongTon > 0 ? $"Còn {item.SoLuongTon}" : "Tạm hết")</span>
-                </div>
-                <div class="cat-img-wrap">
-                    <img src="@item.HinhAnh" alt="@item.TenSP" loading="lazy" onerror="this.onerror=null; this.src='/images/products/IPH-16PM-100-256-DES.png';" />
-                </div>
-                <div class="cat-title">@item.TenSP</div>
-                @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM) || !string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong))
-                {
-                    <div class="cat-spec-pills">
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM)) { <span>@item.ThongSo.RAM</span> }
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong)) { <span>@item.ThongSo.BoNhoTrong</span> }
-                    </div>
-                }
-                <div class="cat-price-wrap">
-                    <span class="cat-price-sale">@item.GiaBan.ToString("#,##0", AppCulture.Display) ₫</span>
-                </div>
-                <div class="cat-card-foot">
-                    <span class="cat-card-chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i> @item.ThongSo.Chip</span>
-                    <span class="cat-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-                </div>
-            </a>
-        }
-    </div>
-</section>
-
-@* ── SEC 5 · CATEGORY: ANDROID FLAGSHIPS ── *@
-<section id="sec-android" class="ps-sec" data-rv="fade">
-    <header class="ps-section-head">
-        <div class="ps-section-head__copy">
-            <span class="ps-section-kicker">ANDROID FLAGSHIPS</span>
-            <h2 class="ps-section-title">Samsung · Xiaomi · OPPO · Google</h2>
-            <p class="ps-section-sub">Camera đột phá, màn hình LTPO siêu mượt và công nghệ AI thế hệ mới.</p>
-        </div>
-        <a class="store-action store-action--catalog store-action--quiet" asp-controller="DienThoai" asp-action="Index" asp-route-category="ANDROID">
-            <span>Xem tất cả Android</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-    </header>
-
-    <div class="cat-products-grid">
-        @foreach (var item in Model.AndroidPhones)
-        {
-            <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.MaSP" class="cat-product-card">
-                <div class="cat-card-top">
-                    <span class="cat-brand-pill">@item.TenHang</span>
-                    <span class="cat-stock-dot @(item.SoLuongTon > 0 ? "is-in" : "is-out")">@(item.SoLuongTon > 0 ? $"Còn {item.SoLuongTon}" : "Tạm hết")</span>
-                </div>
-                <div class="cat-img-wrap">
-                    <img src="@item.HinhAnh" alt="@item.TenSP" loading="lazy" onerror="this.onerror=null; this.src='/images/products/SS-S24U-100-256-GRY.png';" />
-                </div>
-                <div class="cat-title">@item.TenSP</div>
-                @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM) || !string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong))
-                {
-                    <div class="cat-spec-pills">
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.RAM)) { <span>@item.ThongSo.RAM</span> }
-                        @if (!string.IsNullOrWhiteSpace(item.ThongSo.BoNhoTrong)) { <span>@item.ThongSo.BoNhoTrong</span> }
-                    </div>
-                }
-                <div class="cat-price-wrap">
-                    <span class="cat-price-sale">@item.GiaBan.ToString("#,##0", AppCulture.Display) ₫</span>
-                </div>
-                <div class="cat-card-foot">
-                    <span class="cat-card-chip"><i class="fa-solid fa-microchip" aria-hidden="true"></i> @item.ThongSo.Chip</span>
-                    <span class="cat-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-                </div>
-            </a>
-        }
-    </div>
-</section>
-
-@* ── SEC 6 · CATEGORY: PHỤ KIỆN CHÍNH HÃNG ── *@
-@if (Model.Phukien.Count > 0)
-{
-    <section id="sec-phukien" class="ps-sec" data-rv="fade">
-        <header class="ps-section-head">
-            <div class="ps-section-head__copy">
-                <span class="ps-section-kicker">HỆ SINH THÁI CHÍNH HÃNG</span>
-                <h2 class="ps-section-title">Phụ kiện đồng bộ</h2>
-                <p class="ps-section-sub">Phụ kiện zin tương thích chuẩn thiết bị, bảo hành 12 tháng.</p>
-            </div>
-        </header>
-
-        <div class="cat-products-grid">
-            @foreach (var item in Model.Phukien)
-            {
-                <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@item.MaSP" class="cat-product-card">
-                    <div class="cat-card-top">
-                        <span class="cat-brand-pill">Phụ kiện zin</span>
-                        <span class="cat-stock-dot @(item.SoLuongTon > 0 ? "is-in" : "is-out")">@(item.SoLuongTon > 0 ? $"Còn {item.SoLuongTon}" : "Tạm hết")</span>
-                    </div>
-                    <div class="cat-img-wrap">
-                        <img src="@item.HinhAnh" alt="@item.TenSP" loading="lazy" onerror="this.onerror=null; this.src='/images/gadgets_ecosystem.png';" />
-                    </div>
-                    <div class="cat-title">@item.TenSP</div>
-                    <div class="cat-price-wrap">
-                        <span class="cat-price-sale">@item.GiaBan.ToString("#,##0", AppCulture.Display) ₫</span>
-                    </div>
-                    <div class="cat-card-foot">
-                        <span class="cat-card-chip"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Bảo hành 12 tháng</span>
-                        <span class="cat-card-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-                    </div>
-                </a>
-            }
         </div>
     </section>
-}
 
-@* ── SEC 7 · TIN TỨC & BÀI VIẾT CÔNG NGHỆ ── *@
-<section id="sec-news" class="ps-sec sec-tech-news" data-rv="fade">
-    <header class="ps-section-head">
-        <div class="ps-section-head__copy">
-            <span class="ps-section-kicker">NEWSROOM</span>
-            <h2 class="ps-section-title">Tin tức &amp; Đánh giá công nghệ</h2>
-            <p class="ps-section-sub">Cập nhật xu hướng flagship, so sánh hiệu năng và đánh giá chuyên sâu.</p>
-        </div>
-        <a asp-controller="TinTuc" asp-action="Index" class="store-action store-action--catalog store-action--quiet">
-            <span>Xem chuyên trang tin tức</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-    </header>
-
-    <div class="news-grid">
-        @foreach (var article in Model.TinTuc)
-        {
-            <a asp-controller="TinTuc" asp-action="Details" asp-route-id="@article.MaTT" class="news-card">
-                <div class="news-card__media">
-                    <img src="@article.HinhAnh" alt="@article.TieuDe" class="news-img" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80';" />
-                    <span class="news-cat-pill">@article.DanhMuc</span>
-                </div>
-                <div class="news-body">
-                    <div class="news-meta">
-                        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> @article.NgayDang.ToString("dd/MM/yyyy")</span>
-                        <span><i class="fa-regular fa-eye" aria-hidden="true"></i> @article.LuotXem</span>
+    @if (brands.Count != 0)
+    {
+        <section class="brand-world" aria-labelledby="brand-title">
+            <div class="brand-stage" aria-hidden="true">
+                @for (var row = 0; row < 4; row++)
+                {
+                    <div class="brand-row">
+                        @for (var set = 0; set < 2; set++)
+                        {
+                            <div>
+                                @for (var j = 0; j < 12; j++)
+                                {
+                                    var item = brands[(row * 2 + j) % brands.Count];
+                                    <span><img src="@Url.Content(item.HinhAnh)" loading="lazy" decoding="async" alt="" />@item.TenHang</span>
+                                }
+                            </div>
+                        }
                     </div>
-                    <h3 class="news-title">@article.TieuDe</h3>
-                    <p class="news-desc">@article.TomTat</p>
-                    <div class="news-link">Đọc chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></div>
+                }
+            </div>
+            <h2 id="brand-title">Chọn theo <em>hãng</em></h2>
+            <nav aria-label="Lọc sản phẩm theo hãng">
+                @foreach (var brand in brands)
+                {
+                    <a asp-controller="DienThoai" asp-action="Index" asp-route-maHang="@brand.MaHang">@brand.TenHang</a>
+                }
+            </nav>
+        </section>
+    }
+
+    <div class="show-paper">
+        <ul class="show-perks" aria-label="Cam kết của PhoneStore">
+            <li><i class="fa-solid fa-gem" aria-hidden="true"></i><div><h3>Minh bạch từng phiên bản</h3><p>Giá thực, tình trạng máy và thông số chuẩn xác</p></div></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><h3>Bảo hành chính hãng</h3><p>Tra cứu quyền lợi theo từng IMEI và phiên bản</p></div></li>
+            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i><div><h3>Ưu đãi rõ ràng</h3><p><a asp-controller="Promotions" asp-action="Index">Xem mã và thẻ ưu đãi hiện hành</a></p></div></li>
+            <li><i class="fa-solid fa-headset" aria-hidden="true"></i><div><h3>Tư vấn 1-1</h3><p>Chuyên viên hỗ trợ chọn cấu hình trước khi mua</p></div></li>
+        </ul>
+        <section class="show-section" id="sec-flash" aria-labelledby="pick-title">
+            <header class="show-heading">
+                <h2 id="pick-title">Sản phẩm <em>nổi bật</em></h2>
+                <a asp-controller="Promotions" asp-action="Index">Xem ưu đãi</a>
+            </header>
+            @if (Model.Featured.Count > 0)
+            {
+                <partial name="_ShowroomGrid" model="Model.Featured" />
+            }
+            else
+            {
+                <a asp-controller="DienThoai" asp-action="Index">Xem danh mục sản phẩm</a>
+            }
+        </section>
+        @if (collections.Count > 0)
+        {
+            <section id="sec-catalog" class="show-section" aria-labelledby="range-title">
+                <header class="show-heading">
+                    <h2 id="range-title">Bộ <em>sưu tập</em></h2>
+                    <a asp-controller="DienThoai" asp-action="Index">Xem toàn bộ</a>
+                </header>
+                <nav class="range-nav" aria-label="Nhóm sản phẩm">
+                    @foreach (var c in collections)
+                    {
+                        <a href="#sec-@c.Id" data-range="@c.Id">@c.Label</a>
+                    }
+                </nav>
+                @foreach (var c in collections)
+                {
+                    <div id="sec-@c.Id" data-collection="@c.Id" aria-label="@c.Label" role="region">
+                        <partial name="_ShowroomGrid" model="c.Products" />
+                    </div>
+                }
+            </section>
+        }
+        @if (Model.TinTuc.Count > 0)
+        {
+            <section class="show-section" id="sec-news" aria-labelledby="stories-title">
+                <header class="show-heading">
+                    <h2 id="stories-title">Tin <em>công nghệ</em></h2>
+                    <a asp-controller="TinTuc" asp-action="Index">Tất cả tin tức</a>
+                </header>
+                <div class="show-stories">
+                    @foreach (var story in Model.TinTuc)
+                    {
+                        <a asp-controller="TinTuc" asp-action="Details" asp-route-id="@story.MaTT" data-rv>
+                            <img src="@Url.Content(story.HinhAnh)" loading="lazy" alt="" referrerpolicy="no-referrer" />
+                            <span>@story.DanhMuc · @story.NgayDang.ToString("dd/MM/yyyy") · @story.LuotXem.ToString("#,##0", AppCulture.Display) lượt xem</span>
+                            <h3>@story.TieuDe</h3>
+                            @if (!string.IsNullOrWhiteSpace(story.TomTat))
+                            {
+                                <p>@story.TomTat</p>
+                            }
+                        </a>
+                    }
                 </div>
-            </a>
+            </section>
         }
     </div>
-</section>
-
-@* ── FOOTER ── *@
-@await Html.PartialAsync("_Footer")
+    <section class="show-help">
+        <h2>Cần tư vấn <em>chọn máy?</em></h2>
+        <a asp-controller="Support" asp-action="Index" data-support-open>Chat với nhân viên</a>
+        <a asp-controller="Home" asp-action="Policies">Mua hàng và bảo hành</a>
+    </section>
+</main>
+<partial name="_Footer" />

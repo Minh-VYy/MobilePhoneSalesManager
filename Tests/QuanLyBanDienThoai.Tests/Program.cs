@@ -93,6 +93,42 @@ RunTest("JSON seed fixtures exist and parse cleanly (products, invoices, voucher
     }
 });
 
+RunTest("Homepage keeps the exact SKU, price and stock of one available variant per featured series", () =>
+{
+    var available = new DienThoaiModel { MaSP = "IP-1", MaHang = "APPLE", ModelSeries = "Pro",
+        GiaBan = 12_000_000m, SoLuongTon = 3, IsFeatured = true };
+    var items = new List<DienThoaiModel>
+    {
+        new() { MaSP = "IP-2", MaHang = "apple", ModelSeries = " pro ", GiaBan = 22_000_000m, SoLuongTon = 9 },
+        new() { MaSP = "IP-3", MaHang = "APPLE", ModelSeries = "Pro", IsFeatured = true, SoLuongTon = 0 },
+        available,
+        new() { MaSP = "SS-1", MaHang = "SAMSUNG", ModelSeries = "Pro", GiaBan = 19_000_000m, SoLuongTon = 2 },
+        new() { MaSP = "acc-1", MaHang = "Apple", GiaBan = 490_000m, SoLuongTon = 4 },
+        new() { MaSP = "DEMO-TEST-1D", MaHang = "APPLE", IsFeatured = true, SoLuongTon = 99 }
+    };
+    var home = new HomeIndexViewModel(items);
+    Assert(ReferenceEquals(home.Catalogue, items), "The header must reuse the catalogue");
+    Assert(home.ApplePhones.Count == 4 && home.AndroidPhones.Count == 1 && home.Phukien.Count == 1,
+        "Variants, including sold-out and demo SKUs, must remain in their collections");
+    Assert(home.Featured.Count == 3 && ReferenceEquals(home.Featured[0], available),
+        "Prefer the marked available SKU and keep separate brands and accessories");
+    Assert(home.Featured[0].GiaBan == 12_000_000m && home.Featured[0].SoLuongTon == 3,
+        "Do not mix price and stock between variants");
+});
+
+RunTest("Homepage supports an empty catalogue and caps featured cards without hiding ungrouped SKUs", () =>
+{
+    var empty = new HomeIndexViewModel([]);
+    Assert(empty.Featured.Count == 0 && empty.Catalogue.Count == 0, "Empty catalogue should be safe");
+    var items = Enumerable.Range(1, 12).Select(i => new DienThoaiModel
+    {
+        MaSP = $"SKU-{i}", MaHang = "SAMSUNG", GiaBan = 20_000_000m, SoLuongTon = i
+    }).ToList();
+    var home = new HomeIndexViewModel(items);
+    Assert(home.Featured.Count == 8 && home.AndroidPhones.Count == 12, "Empty model series must fall back to the SKU");
+    Assert(home.Featured[0].MaSP == "SKU-12", "Prefer in-stock products with deeper inventory");
+});
+
 // =========================================================================
 // 2. LIVE MONGODB INTEGRATION TESTS (ISOLATED TEST DATABASE)
 // =========================================================================
@@ -146,6 +182,9 @@ else
         {
             int count = mongo.SeedFromJson(overwriteExisting: true);
             Assert(count >= 150, $"Expected >= 150 seeded documents, got {count}");
+            var home = new HomeIndexViewModel(phones.GetAll());
+            Assert(home.Featured.Count == 8 && home.Featured.All(p => p.IsFeatured && p.SoLuongTon > 0),
+                "Seeded variant.isFeatured and stock must reach the homepage");
             foreach (var col in MongoSchemaCatalog.Collections)
             {
                 var inspection = mongo.InspectCollection(col.CollectionName)!;

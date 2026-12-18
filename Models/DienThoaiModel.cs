@@ -25,6 +25,7 @@ namespace QuanLyBanDienThoai.Models
         public string MoTa { get; set; } = string.Empty;
         [ValidateNever]
         public string ModelSeries { get; set; } = string.Empty;
+        public bool IsFeatured { get; init; }
         public int VariantCount { get; set; } = 1;
         [ValidateNever]
         public string VariantSummary { get; set; } = string.Empty;
@@ -52,5 +53,7 @@ namespace QuanLyBanDienThoai.Models
         public decimal? MinGia { get; set; }
         public decimal? MaxGia { get; set; }
         public List<DienThoaiModel> Items { get; set; } = new List<DienThoaiModel>();
+        // A complete catalogue, when supplied by the parent view, is distinct from filtered Items.
+        public IReadOnlyList<DienThoaiModel>? Catalogue { get; init; }
     }
 }

@@ -1,0 +1,28 @@
+@model IReadOnlyList<DienThoaiModel>
+<ul class="show-grid">
+    @foreach (var phone in Model)
+    {
+        var parts = phone.TenSP.Split(" - ", 2, StringSplitOptions.TrimEntries);
+        var specs = new[] { phone.ThongSo.RAM, phone.ThongSo.Chip }
+            .Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+        <li data-rv>
+            <a asp-controller="DienThoai" asp-action="Details" asp-route-id="@phone.MaSP">
+                <div class="show-picture">
+                    <img src="@Url.Content(phone.HinhAnh)" alt="" loading="lazy" />
+                    @if (phone.SoLuongTon <= 0) { <span>Tạm hết hàng</span> }
+                </div>
+                <div class="show-meta">
+                    <span>@phone.TenHang</span>
+                    @if (phone.SoLuongTon > 0) { <span>Còn @phone.SoLuongTon</span> }
+                </div>
+                <h3>@parts[0]</h3>
+                <p>@(parts.Length > 1 ? parts[1] : phone.ThongSo.BoNhoTrong)</p>
+                @if (specs.Count > 0)
+                {
+                    <ul class="show-specs">@foreach (var s in specs) { <li>@s</li> }</ul>
+                }
+                <strong>@phone.GiaBan.ToString("#,##0", AppCulture.Display) ₫</strong>
+            </a>
+        </li>
+    }
+</ul>
