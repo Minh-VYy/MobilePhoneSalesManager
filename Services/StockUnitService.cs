@@ -1,88 +1,143 @@
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
+using MongoDB.Driver;
 using QuanLyBanDienThoai.Models;
 
 namespace QuanLyBanDienThoai.Services;
 
-public sealed class StockUnitService(PrivateXmlStore store, DienThoaiXmlService phones)
+/// <summary>Quản lý sổ mã máy IMEI / Serial trên MongoDB (Collection: stock_units).</summary>
+public sealed class StockUnitService(MongoDbContext db, DienThoaiService phones)
 {
-    public List<StockUnit> GetAll() => store.Read("StockUnits.xml", "StockUnits", root => root.Elements("Unit").Select(Map).OrderByDescending(x => x.RegisteredAt).ToList());
-    public StockUnit? Lookup(string code) => store.Read("StockUnits.xml", "StockUnits", root => Find(root, Normalize(code)) is XElement unit ? Map(unit) : null);
+    public List<StockUnit> GetAll() => db.StockUnits
+        .Find(FilterDefinition<StockUnitDocument>.Empty)
+        .SortByDescending(x => x.RegisteredAt)
+        .ToList()
+        .Select(Map)
+        .ToList();
+
+    public StockUnit? Lookup(string code)
+    {
+        var normalized = Normalize(code);
+        var doc = FindByCode(db, normalized);
+        return doc != null ? Map(doc) : null;
+    }
 
     public void Register(RegisterStockUnitInput input, string employee)
     {
-        store.Update("StockUnits.xml", "StockUnits", root =>
+        lock (MongoDbContext.SyncLock)
         {
             var code = Normalize(input.Code);
-            var alternate = string.IsNullOrWhiteSpace(input.AlternateCode) ? "" : Normalize(input.AlternateCode);
-            if (code == alternate || Find(root, code) != null || (alternate.Length > 0 && Find(root, alternate) != null))
+            var alternate = string.IsNullOrWhiteSpace(input.AlternateCode) ? null : Normalize(input.AlternateCode);
+            if (code == alternate || FindByCode(db, code) != null || (alternate != null && FindByCode(db, alternate) != null))
                 throw new InvalidOperationException("IMEI/serial này đã được đăng ký. Mỗi máy và mã phụ chỉ được ghi nhận một lần.");
+
             var phone = phones.GetById(input.ProductId) ?? throw new InvalidOperationException("Phiên bản sản phẩm không còn tồn tại.");
-            var registered = root.Elements("Unit").Count(x => (string?)x.Attribute("productId") == phone.MaSP && (string?)x.Attribute("status") == "Available");
-            if (registered >= phone.SoLuongTon) throw new InvalidOperationException("Số máy đã gắn mã đạt số lượng tồn kho khả dụng. Hãy đối chiếu tồn kho trước khi đăng ký thêm.");
-            root.Add(new XElement("Unit", new XAttribute("code", code), new XAttribute("alternate", alternate), new XAttribute("productId", phone.MaSP),
-                new XAttribute("status", "Available"), new XAttribute("registeredAt", DateTimeOffset.UtcNow.ToString("O")),
-                new XElement("ProductName", phone.TenSP), new XElement("RegisteredBy", employee)));
-            return true;
-        });
+            var registered = db.StockUnits.CountDocuments(x => x.ProductId == phone.MaSP && x.Status == "Available");
+            if (registered >= phone.SoLuongTon)
+                throw new InvalidOperationException("Số máy đã gắn mã đạt số lượng tồn kho khả dụng. Hãy đối chiếu tồn kho trước khi đăng ký thêm.");
+
+            db.StockUnits.InsertOne(new StockUnitDocument
+            {
+                Code = code,
+                AlternateCode = alternate,
+                ProductId = phone.MaSP,
+                ProductName = phone.TenSP,
+                Status = "Available",
+                RegisteredAt = DateTime.UtcNow,
+                RegisteredBy = employee
+            });
+        }
     }
 
     public static string Normalize(string code)
     {
         var value = (code ?? "").Trim().ToUpperInvariant();
-        if (!Regex.IsMatch(value, @"\A[A-Z0-9][A-Z0-9._/-]{2,79}\z")) throw new InvalidOperationException("Mã máy chưa hợp lệ. Quét IMEI/serial gồm 3–80 ký tự.");
+        if (!Regex.IsMatch(value, @"\A[A-Z0-9][A-Z0-9._/-]{2,79}\z"))
+            throw new InvalidOperationException("Mã máy chưa hợp lệ. Quét IMEI/serial gồm 3–80 ký tự.");
         return value;
     }
 
     public void Unregister(string code)
     {
-        store.Update("StockUnits.xml", "StockUnits", root =>
+        lock (MongoDbContext.SyncLock)
         {
-            var unit = Find(root, Normalize(code)) ?? throw new InvalidOperationException("Mã máy không còn tồn tại.");
-            if ((string?)unit.Attribute("status") != "Available" || !string.IsNullOrEmpty((string?)unit.Element("Reference")))
+            var unit = FindByCode(db, Normalize(code)) ?? throw new InvalidOperationException("Mã máy không còn tồn tại.");
+            if (unit.Status != "Available" || !string.IsNullOrEmpty(unit.Reference))
                 throw new InvalidOperationException("Chỉ được gỡ mã chưa bán và chưa giữ cho đơn hàng.");
-            unit.Remove();
-            return true;
-        });
-    }
-
-    public static XElement? Find(XElement root, string code) => root.Elements("Unit").FirstOrDefault(x =>
-        string.Equals((string?)x.Attribute("code"), code, StringComparison.OrdinalIgnoreCase) ||
-        (!string.IsNullOrEmpty((string?)x.Attribute("alternate")) && string.Equals((string?)x.Attribute("alternate"), code, StringComparison.OrdinalIgnoreCase)));
-
-    public static void ReserveForOrder(XElement root, string productId, int quantity, string orderId)
-    {
-        // Existing untracked stock remains usable; reserve every registered unit involved first.
-        foreach (var unit in root.Elements("Unit").Where(x => (string?)x.Attribute("productId") == productId && (string?)x.Attribute("status") == "Available").Take(quantity))
-        {
-            unit.SetAttributeValue("status", "Reserved"); unit.SetElementValue("Reference", orderId); unit.SetElementValue("Channel", "Online");
+            db.StockUnits.DeleteOne(x => x.Code == unit.Code);
         }
     }
-    public static void UpdateOrderUnits(XElement root, BuyerOrder order, string next)
+
+    internal static StockUnitDocument? FindByCode(MongoDbContext db, string normalizedCode)
     {
-        var remainders = order.Items.ToDictionary(x => x.ProductId, x => x.Total - decimal.Floor(x.Total / x.Quantity) * x.Quantity, StringComparer.OrdinalIgnoreCase);
-        foreach (var unit in root.Elements("Unit").Where(x => (string?)x.Element("Reference") == order.Id && (string?)x.Attribute("status") == "Reserved"))
+        return db.StockUnits.Find(x => x.Code == normalizedCode || x.AlternateCode == normalizedCode).FirstOrDefault();
+    }
+
+    internal static void ReserveForOrder(MongoDbContext db, string productId, int quantity, string orderId)
+    {
+        var available = db.StockUnits
+            .Find(x => x.ProductId == productId && x.Status == "Available")
+            .Limit(quantity)
+            .ToList();
+
+        foreach (var unit in available)
+        {
+            db.StockUnits.UpdateOne(x => x.Code == unit.Code, Builders<StockUnitDocument>.Update
+                .Set(x => x.Status, "Reserved")
+                .Set(x => x.Reference, orderId)
+                .Set(x => x.Channel, "Online"));
+        }
+    }
+
+    internal static void UpdateOrderUnits(MongoDbContext db, BuyerOrder order, string next)
+    {
+        var reserved = db.StockUnits.Find(x => x.Reference == order.Id && x.Status == "Reserved").ToList();
+        if (reserved.Count == 0) return;
+
+        var remainders = order.Items.ToDictionary(
+            x => x.ProductId,
+            x => x.Total - decimal.Floor(x.Total / x.Quantity) * x.Quantity,
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var unit in reserved)
         {
             if (next == "Cancelled")
             {
-                unit.SetAttributeValue("status", "Available"); unit.Element("Reference")?.Remove(); unit.Element("Channel")?.Remove();
+                db.StockUnits.UpdateOne(x => x.Code == unit.Code, Builders<StockUnitDocument>.Update
+                    .Set(x => x.Status, "Available")
+                    .Set(x => x.Reference, "")
+                    .Set(x => x.Channel, ""));
             }
             else if (next == "Delivered")
             {
-                var item = order.Items.First(x => x.ProductId == (string?)unit.Attribute("productId"));
+                var item = order.Items.First(x => string.Equals(x.ProductId, unit.ProductId, StringComparison.OrdinalIgnoreCase));
                 var extra = Math.Min(1, remainders[item.ProductId]);
                 remainders[item.ProductId] -= extra;
-                MarkSold(unit, order.Id, "Online", decimal.Floor(item.Total / item.Quantity) + extra, "Đơn trực tuyến");
+                MarkSold(db, unit.Code, order.Id, "Online", decimal.Floor(item.Total / item.Quantity) + extra, "Đơn trực tuyến");
             }
         }
     }
-    public static void MarkSold(XElement unit, string reference, string channel, decimal price, string employee)
+
+    internal static void MarkSold(MongoDbContext db, string canonicalCode, string reference, string channel, decimal price, string employee)
     {
-        unit.SetAttributeValue("status", "Sold"); unit.SetElementValue("Reference", reference); unit.SetElementValue("Channel", channel);
-        unit.SetElementValue("SoldAt", DateTimeOffset.UtcNow.ToString("O")); unit.SetElementValue("SalePrice", price); unit.SetElementValue("Employee", employee);
+        db.StockUnits.UpdateOne(x => x.Code == canonicalCode, Builders<StockUnitDocument>.Update
+            .Set(x => x.Status, "Sold")
+            .Set(x => x.Reference, reference)
+            .Set(x => x.Channel, channel)
+            .Set(x => x.SoldAt, DateTime.UtcNow)
+            .Set(x => x.SalePrice, price)
+            .Set(x => x.Employee, employee));
     }
-    private static StockUnit Map(XElement unit) => new((string)unit.Attribute("code")!, (string?)unit.Attribute("alternate"),
-        (string)unit.Attribute("productId")!, (string?)unit.Element("ProductName") ?? "", (string?)unit.Attribute("status") ?? "Available",
-        DateTimeOffset.Parse((string)unit.Attribute("registeredAt")!), (string?)unit.Element("Reference") ?? "", (string?)unit.Element("Channel") ?? "",
-        DateTimeOffset.TryParse((string?)unit.Element("SoldAt"), out var at) ? at : null, (decimal?)unit.Element("SalePrice") ?? 0, (string?)unit.Element("Employee") ?? "");
+
+    private static StockUnit Map(StockUnitDocument d) => new(
+        d.Code,
+        d.AlternateCode,
+        d.ProductId,
+        d.ProductName,
+        d.Status,
+        new DateTimeOffset(DateTime.SpecifyKind(d.RegisteredAt, DateTimeKind.Utc)),
+        d.Reference,
+        d.Channel,
+        d.SoldAt.HasValue ? new DateTimeOffset(DateTime.SpecifyKind(d.SoldAt.Value, DateTimeKind.Utc)) : null,
+        d.SalePrice,
+        d.Employee);
 }

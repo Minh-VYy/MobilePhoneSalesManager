@@ -1,6 +1,6 @@
 @model CustomerOrderRequestModel
 @inject QuanLyBanDienThoai.Services.CustomerOrderService Orders
-@inject QuanLyBanDienThoai.Services.BankAccountXmlService BankAccounts
+@inject QuanLyBanDienThoai.Services.BankAccountService BankAccounts
 @inject Microsoft.Extensions.Options.IOptions<QuanLyBanDienThoai.Services.Payments.VnPayOptions> VnPay
 @{
     ViewData["Title"] = "Giỏ hàng";

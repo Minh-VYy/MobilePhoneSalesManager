@@ -1,8 +1,106 @@
 @model HoaDonModel
-@{ ViewData["Title"] = "Hóa đơn " + Model.MaHD; }
+@using System.Globalization
+@{
+    ViewData["Title"] = "Hóa đơn " + Model.MaHD;
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var payLabel = Model.PaymentMethod switch
+    {
+        "Cash" => "Tiền mặt",
+        "BankTransfer" => "Chuyển khoản VietQR",
+        _ => Model.PaymentMethod
+    };
+}
 <header class="overview-heading no-print">
-    <div><p class="overview-eyebrow">Hóa đơn tại quầy</p><h1>@Model.MaHD</h1><p>Đối chiếu thông tin và in hóa đơn bán hàng cho khách.</p></div>
-    <div class="overview-heading-actions"><a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách hóa đơn</a><button type="button" onclick="window.print()" class="btn-saas btn-saas-primary"><i class="fa-solid fa-print" aria-hidden="true"></i> In hóa đơn</button></div>
+    <div>
+        <p class="overview-eyebrow">Hóa đơn tại quầy · MongoDB <code>invoices</code></p>
+        <h1>@Model.MaHD</h1>
+        <p>Đối chiếu thông tin chứng từ lưu trong MongoDB và in hóa đơn bán hàng cho khách.</p>
+    </div>
+    <div class="overview-heading-actions">
+        <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách hóa đơn</a>
+        <button type="button" onclick="window.print()" class="btn-saas btn-saas-primary"><i class="fa-solid fa-print" aria-hidden="true"></i> In hóa đơn</button>
+    </div>
 </header>
-@Html.Raw(ViewBag.HtmlContent)
 
+<section class="admin-card" style="max-width: 860px; margin: 0 auto; padding: 32px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; border-bottom:2px solid #173453; padding-bottom:16px; margin-bottom:20px;">
+        <div>
+            <h2 style="margin:0; font-size:22px; color:#173453;">PHONESTORE VIỆT NAM</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--text-muted);">Hệ thống Quản lý Bán Điện thoại Di động (MongoDB NoSQL)</p>
+            <p style="margin:2px 0 0; font-size:12.5px; color:var(--text-muted);">Hotline: 0901.176.222 · Đà Nẵng</p>
+        </div>
+        <div style="text-align:right;">
+            <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:#e6f2f2; color:#086962; font-weight:700; font-size:12px;">HÓA ĐƠN BÁN LẺ POS</span>
+            <p style="margin:8px 0 2px; font-size:18px; font-weight:800; font-family:var(--font-family-mono);">@Model.MaHD</p>
+            <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Ngày lập: @Model.NgayLap.ToString("dd/MM/yyyy HH:mm", vi)</p>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; font-size:13.5px;">
+        <div>
+            <p style="margin:0 0 4px; color:var(--text-muted); font-size:12px; text-transform:uppercase; font-weight:700;">Thông tin khách hàng</p>
+            <p style="margin:2px 0;"><strong>@Model.KhachHang.TenKH</strong></p>
+            <p style="margin:2px 0;">SĐT: @Model.KhachHang.SoDienThoai</p>
+            @if (!string.IsNullOrWhiteSpace(Model.KhachHang.DiaChi))
+            {
+                <p style="margin:2px 0;">Địa chỉ: @Model.KhachHang.DiaChi</p>
+            }
+        </div>
+        <div style="text-align:right;">
+            <p style="margin:0 0 4px; color:var(--text-muted); font-size:12px; text-transform:uppercase; font-weight:700;">Thông tin giao dịch</p>
+            <p style="margin:2px 0;">Nhân viên: <strong>@Model.NhanVien</strong></p>
+            <p style="margin:2px 0;">Thanh toán: <strong>@payLabel</strong></p>
+            @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+            {
+                <p style="margin:2px 0;">Ghi chú: @Model.GhiChu</p>
+            }
+        </div>
+    </div>
+
+    <div class="admin-table-scroll">
+        <table class="admin-data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sản phẩm &amp; IMEI / Serial</th>
+                    <th style="text-align:center;">SL</th>
+                    <th style="text-align:right;">Đơn giá</th>
+                    <th style="text-align:right;">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.ChiTiet.Count; i++)
+                {
+                    var item = Model.ChiTiet[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>
+                            <strong>@item.TenSP</strong><br />
+                            <small class="admin-muted" style="font-family:var(--font-family-mono);">SKU: @item.MaSP</small>
+                            @if (item.UnitCodes.Count > 0)
+                            {
+                                <div style="margin-top:4px; font-size:12px; color:#086962; font-family:var(--font-family-mono);">
+                                    IMEI/Serial: @string.Join(", ", item.UnitCodes)
+                                </div>
+                            }
+                        </td>
+                        <td style="text-align:center;">@item.SoLuong</td>
+                        <td style="text-align:right;">@item.DonGia.ToString("N0", vi) ₫</td>
+                        <td style="text-align:right; font-weight:600;">@item.ThanhTien.ToString("N0", vi) ₫</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" style="text-align:right; font-weight:700; font-size:15px;">TỔNG CỘNG THANH TOÁN</td>
+                    <td style="text-align:right; font-weight:800; font-size:17px; color:#173453;">@Model.TongTien.ToString("N0", vi) ₫</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; margin-top:28px; padding-top:16px; border-top:1px dashed var(--border-default); font-size:12.5px; color:var(--text-muted);">
+        <span>Cảm ơn Quý khách đã tin tưởng lựa chọn PhoneStore!</span>
+        <span>Lưu trữ tại MongoDB · Collection <code>invoices</code></span>
+    </div>
+</section>

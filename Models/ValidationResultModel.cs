@@ -1,19 +1,18 @@
 namespace QuanLyBanDienThoai.Models
 {
-    public class XmlValidationError
+    public class SchemaValidationError
     {
-        public int LineNumber { get; set; }
-        public int LinePosition { get; set; }
-        public string Severity { get; set; } = string.Empty;
+        public string Field { get; set; } = string.Empty;
+        public string Severity { get; set; } = "Error";
         public string Message { get; set; } = string.Empty;
     }
 
     public class ValidationResultModel
     {
-        public string FileName { get; set; } = string.Empty;
-        public string SchemaName { get; set; } = string.Empty;
-        public bool IsValid { get; set; }
-        public List<XmlValidationError> Errors { get; set; } = new List<XmlValidationError>();
+        public string CollectionName { get; set; } = string.Empty;
+        public string SchemaName { get; set; } = "$jsonSchema";
+        public bool IsValid { get; set; } = true;
+        public List<SchemaValidationError> Errors { get; set; } = new();
     }
 
     public class ThongKeViewModel
@@ -22,8 +21,8 @@ namespace QuanLyBanDienThoai.Models
         public int TongSoHoaDon { get; set; }
         public decimal TongDoanhThu { get; set; }
         public int SoSanPhamSapHetHang { get; set; }
-        public List<DienThoaiModel> SanPhamSapHetHang { get; set; } = new List<DienThoaiModel>();
-        public List<ThongKeTheoHangModel> DoanhThuTheoHang { get; set; } = new List<ThongKeTheoHangModel>();
+        public List<DienThoaiModel> SanPhamSapHetHang { get; set; } = new();
+        public List<ThongKeTheoHangModel> DoanhThuTheoHang { get; set; } = new();
         public int SoNgay { get; set; }
         public DateOnly TuNgay { get; set; }
         public DateOnly DenNgay { get; set; }
@@ -42,7 +41,7 @@ namespace QuanLyBanDienThoai.Models
         public int SoTinChuaDoc { get; set; }
         public decimal DoanhThuPos { get; set; }
         public decimal DoanhThuOnline { get; set; }
-        /// <summary>Phần doanh thu online (đã giao) của các đơn thanh toán qua VNPay; phần còn lại là COD.</summary>
+        /// <summary>Phần doanh thu online (đã giao) của các đơn thanh toán online; phần còn lại là COD.</summary>
         public decimal DoanhThuOnlineVnPay { get; set; }
         public int SoDonDaGiao { get; set; }
         public int SoMayDaBan { get; set; }

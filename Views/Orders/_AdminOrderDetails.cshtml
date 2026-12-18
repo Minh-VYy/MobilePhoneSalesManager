@@ -2,7 +2,7 @@
 @using System.Globalization
 @inject QuanLyBanDienThoai.Services.SupportChatService Chat
 @inject QuanLyBanDienThoai.Services.StockUnitService Units
-@inject QuanLyBanDienThoai.Services.BankAccountXmlService BankAccounts
+@inject QuanLyBanDienThoai.Services.BankAccountService BankAccounts
 @{ var vi = CultureInfo.GetCultureInfo("vi-VN"); var assignedUnits = Units.GetAll().Where(x => x.Reference == Model.Id && x.Channel == "Online").ToList(); var qrBank = Model.Payment.IsBankTransfer ? BankAccounts.GetById(Model.Payment.BankAccountId) : null; }
 <header class="overview-heading">
     <div><p class="overview-eyebrow">Đơn hàng trực tuyến</p><h1>@Model.Id</h1><p>Đặt lúc @Model.CreatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm · dd/MM/yyyy") · @Model.Items.Sum(x => x.Quantity) sản phẩm</p></div>

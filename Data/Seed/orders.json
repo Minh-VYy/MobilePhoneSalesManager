@@ -1,0 +1,938 @@
+[
+  {
+    "id": "DH-20261019-89AB12CD34",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5501",
+    "createdAt": "2026-10-18T08:30:00.0000000+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16PM-100-256-DES",
+        "name": "iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 34990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-18T08:30:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-18T08:30:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-18T08:30:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-19T14:20:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 34990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261018-FE5678DC12",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5502",
+    "createdAt": "2026-10-17T09:15:00.0000000+00:00",
+    "customerName": "Trần Thị Thu",
+    "phone": "0987654321",
+    "address": "456 Đường Nguyễn Huệ, Quận 3, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "SS-S24U-100-256-GRY",
+        "name": "Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Galaxy AI)",
+        "image": "/images/products/SS-S24U-100-256-GRY.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 26990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-17T09:15:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-17T09:15:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-17T09:15:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-18T16:00:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 26990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261017-CC44332211",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5503",
+    "createdAt": "2026-10-15T11:00:00.0000000+00:00",
+    "customerName": "Lê Hoàng Long",
+    "phone": "0905123456",
+    "address": "78 Quang Trung, Hải Châu, Đà Nẵng",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "MI-14U-100-512-BLK",
+        "name": "Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)",
+        "image": "/images/products/MI-14U-100-512-BLK.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 27990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-15T11:00:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-15T11:00:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-15T11:00:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-17T10:30:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 27990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261015-BB11223344",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5504",
+    "createdAt": "2026-10-13T14:20:00.0000000+00:00",
+    "customerName": "Võ Thị Bích Ngọc",
+    "phone": "0978123456",
+    "address": "89 Nguyễn Văn Linh, Đà Nẵng",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16-100-128-TEA",
+        "name": "iPhone 16 128GB - Xanh Mòng Két Teal (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16-100-128-TEA.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 21990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-13T14:20:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-13T14:20:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-13T14:20:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-15T15:45:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 21990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261014-AA99887766",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5505",
+    "createdAt": "2026-10-12T16:10:00.0000000+00:00",
+    "customerName": "Đỗ Quốc Huy",
+    "phone": "0989012345",
+    "address": "34 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "OP-FX7U-100-256-BRN",
+        "name": "OPPO Find X7 Ultra 256GB - Nâu Da Sepia (Dual Periscope Camera)",
+        "image": "/images/products/OP-FX7U-100-256-BRN.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 21890000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-12T16:10:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-12T16:10:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-12T16:10:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-14T11:20:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 21890000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261011-9988776655",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5506",
+    "createdAt": "2026-10-09T10:00:00.0000000+00:00",
+    "customerName": "Hoàng Kim Ngân",
+    "phone": "0918765432",
+    "address": "56 Hai Bà Trưng, Quận 1, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "SS-A55-100-128-BLU",
+        "name": "Samsung Galaxy A55 5G 128GB - Xanh Băng Lilac (Chính Hãng VN/A)",
+        "image": "/images/products/SS-A55-100-128-BLU.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 8490000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-09T10:00:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-09T10:00:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-09T10:00:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-11T13:30:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 8490000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261008-8877665544",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5507",
+    "createdAt": "2026-10-06T15:30:00.0000000+00:00",
+    "customerName": "Ngô Văn Hùng",
+    "phone": "0908123789",
+    "address": "90 Cầu Giấy, Cầu Giấy, Hà Nội",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Delivered",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "GG-PX9PXL-100-256-BLK",
+        "name": "Google Pixel 9 Pro XL 256GB - Đen Obsidian (Google Tensor G4)",
+        "image": "/images/products/GG-PX9PXL-100-256-BLK.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 25990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-06T15:30:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-06T15:30:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-06T15:30:00.0000000+00:00"
+      },
+      {
+        "status": "Delivered",
+        "at": "2026-10-08T17:15:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 25990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261020-1122334455",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5508",
+    "createdAt": "2026-10-19T10:00:00.0000000+00:00",
+    "customerName": "Bùi Thanh Trúc",
+    "phone": "0933456789",
+    "address": "15 Lê Duẩn, Hải Châu, Đà Nẵng",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Shipping",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16P-100-256-WHT",
+        "name": "iPhone 16 Pro 256GB - Titan Trắng (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16P-100-256-WHT.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 31490000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-19T10:00:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-19T10:00:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-19T10:00:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 31490000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261020-2233445566",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5509",
+    "createdAt": "2026-10-19T16:30:00.0000000+00:00",
+    "customerName": "Đinh Tấn Phát",
+    "phone": "0976543210",
+    "address": "102 Pasteur, Quận 3, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Shipping",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "SS-S24P-100-256-BLK",
+        "name": "Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)",
+        "image": "/images/products/SS-S24P-100-256-BLK.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 21990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-19T16:30:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-10-19T16:30:00.0000000+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-10-19T16:30:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 21990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261020-9900112233",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5510",
+    "createdAt": "2026-10-20T09:30:00.0000000+00:00",
+    "customerName": "Lương Mỹ Duyên",
+    "phone": "0982345678",
+    "address": "45 Nguyễn Thị Minh Khai, Quận 1, TP.HCM",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Pending",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16PM-100-256-DES",
+        "name": "iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 34990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-20T09:30:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 34990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261020-8899001122",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5511",
+    "createdAt": "2026-10-20T11:15:00.0000000+00:00",
+    "customerName": "Vũ Minh Quân",
+    "phone": "0909876543",
+    "address": "67 Hoàng Diệu, Hải Châu, Đà Nẵng",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Shipping",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "MI-14-100-256-GRN",
+        "name": "Xiaomi 14 256GB - Xanh Ngọc Lục Bảo (Leica Summilux)",
+        "image": "/images/products/MI-14-100-256-GRN.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 18990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-20T11:15:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-11-27T13:17:13.0328296+00:00"
+      },
+      {
+        "status": "Shipping",
+        "at": "2026-11-27T13:17:19.6061145+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 18990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261020-7788990011",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "7826ce26a9e74a2bbea6ecf7efbf5512",
+    "createdAt": "2026-10-20T14:45:00.0000000+00:00",
+    "customerName": "Phạm Minh Tuấn",
+    "phone": "0934567890",
+    "address": "12 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+    "note": "Giao hàng giờ hành chính, gọi trước khi giao.",
+    "status": "Pending",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "AS-ROG8P-100-512-BLK",
+        "name": "ASUS ROG Phone 8 Pro 512GB - Gaming Phone (165Hz)",
+        "image": "/images/products/AS-ROG8P-100-512-BLK.png",
+        "options": "Chính hãng · Bảo hành 12 tháng",
+        "unitPrice": 29990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-10-20T14:45:00.0000000+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 29990000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261127-984864D158",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "56e867b3eb8c47449477fa2e8fde9f2a",
+    "createdAt": "2026-11-27T13:11:11.6620757+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Cancelled",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16P-100-128-BLK",
+        "name": "iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16P-100-128-BLK.png",
+        "options": "Titan Đen · 128GB · Bảo hành 12 tháng",
+        "unitPrice": 28490000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-11-27T13:11:11.6620757+00:00"
+      },
+      {
+        "status": "Cancelled",
+        "at": "2026-11-27T13:11:20.3200938+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 28490000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261210-F00465B409",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "29d5d58eff234d51aacfe2e214377114",
+    "createdAt": "2026-12-10T15:47:10.4701693+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Pending",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16PM-100-512-NAT",
+        "name": "iPhone 16 Pro Max 512GB - Titan Tự Nhiên (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16PM-100-512-NAT.png",
+        "options": "Titan Tự Nhiên · 512GB · Bảo hành 12 tháng",
+        "unitPrice": 40490000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-10T15:47:10.4701693+00:00"
+      }
+    ],
+    "payment": {
+      "method": "COD",
+      "status": "Unpaid",
+      "bankAccountId": null,
+      "amount": 40490000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261217-DEMOQR0001",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "demoqr20261217000100010001000101",
+    "createdAt": "2026-12-17T14:15:00.0000000+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Hải Châu, Đà Nẵng",
+    "note": "Đơn mẫu demo thanh toán VietQR qua Postman (MB Bank 0343671496)",
+    "status": "Confirmed",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16PM-100-256-DES",
+        "name": "iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Titan Sa Mạc · 256GB · Bảo hành 12 tháng",
+        "unitPrice": 34990000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-17T14:15:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-12-17T14:23:39.3375730+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Paid",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 34990000.0,
+      "expiresAt": null,
+      "paidAt": "2026-12-17T14:23:39.3278072+00:00",
+      "attempts": [
+        {
+          "txnRef": "QR-FT26351999001",
+          "createdAt": "2026-12-17T14:23:39.3278072+00:00",
+          "responseCode": "",
+          "transactionStatus": "",
+          "transactionNo": "",
+          "bankCode": "",
+          "payDate": "",
+          "source": "",
+          "processedAt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "DH-20261217-E14D376218",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "5042cfac3f1249949cdcda8fa7014fd4",
+    "createdAt": "2026-12-17T14:25:27.3181809+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Cancelled",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "IPH-16P-100-128-BLK",
+        "name": "iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)",
+        "image": "/images/products/IPH-16P-100-128-BLK.png",
+        "options": "Titan Đen · 128GB · Bảo hành 12 tháng",
+        "unitPrice": 28490000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-17T14:25:27.3181809+00:00"
+      },
+      {
+        "status": "Cancelled",
+        "at": "2026-12-17T14:25:54.3181679+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Cancelled",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 28490000.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261217-TEST1DONG1",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "demo1dong20261217000100010001001",
+    "createdAt": "2026-12-17T14:35:00.0000000+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Hải Châu, Đà Nẵng",
+    "note": "Đơn test thanh toán 1đ qua VietQR MB Bank 0343671496 & Postman",
+    "status": "Confirmed",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "DEMO-TEST-1D",
+        "name": "Sản phẩm Demo Thanh toán VietQR (Test 1₫)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Titan Sa Mạc (Demo 1₫) · 256GB · Bảo hành 12 tháng",
+        "unitPrice": 1.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-17T14:35:00.0000000+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-12-17T15:37:13.8130696+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Paid",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 1.0,
+      "expiresAt": null,
+      "paidAt": "2026-12-17T15:37:13.8128162+00:00",
+      "attempts": [
+        {
+          "txnRef": "QR-FT26351999101",
+          "createdAt": "2026-12-17T15:37:13.8128162+00:00",
+          "responseCode": "",
+          "transactionStatus": "",
+          "transactionNo": "",
+          "bankCode": "",
+          "payDate": "",
+          "source": "",
+          "processedAt": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "DH-20261217-6D0106B30E",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "cd006618a6284ad6a7d25c59b6f1a657",
+    "createdAt": "2026-12-17T15:38:31.3991507+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Pending",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "DEMO-TEST-1D",
+        "name": "Sản phẩm Demo Thanh toán VietQR (Test 1₫)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Titan Sa Mạc (Demo 1₫) · 256GB · Bảo hành 12 tháng",
+        "unitPrice": 1.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-17T15:38:31.3991507+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Unpaid",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 1.0,
+      "expiresAt": null,
+      "paidAt": null,
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261217-1F48D6EF14",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "b8a7f5c4743241428f77b5530feb698b",
+    "createdAt": "2026-12-17T15:42:04.6348029+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Confirmed",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "DEMO-TEST-1D",
+        "name": "Sản phẩm Demo Thanh toán VietQR (Test 1₫)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Titan Sa Mạc (Demo 1₫) · 256GB · Bảo hành 12 tháng",
+        "unitPrice": 2000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-17T15:42:04.6348029+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-12-17T15:43:10.3279578+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Paid",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 2000.0,
+      "expiresAt": null,
+      "paidAt": "2026-12-17T15:43:10.3279070+00:00",
+      "attempts": []
+    }
+  },
+  {
+    "id": "DH-20261218-B9B520032A",
+    "accountId": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    "checkoutToken": "3e7c591d1b64499d9a4de6cec352d7a5",
+    "createdAt": "2026-12-18T01:29:17.8444211+00:00",
+    "customerName": "Nguyễn Văn An",
+    "phone": "0912345678",
+    "address": "123 Đường Lê Lợi, Quận 1, TP.HCM",
+    "note": "",
+    "status": "Confirmed",
+    "voucherCode": "",
+    "voucherTitle": "",
+    "items": [
+      {
+        "productId": "DEMO-TEST-1D",
+        "name": "Sản phẩm Demo Thanh toán VietQR (Test 2000₫)",
+        "image": "/images/products/IPH-16PM-100-256-DES.png",
+        "options": "Titan Sa Mạc (Demo 1₫) · 256GB · Bảo hành 12 tháng",
+        "unitPrice": 2000.0,
+        "quantity": 1,
+        "discountAmount": 0.0
+      }
+    ],
+    "history": [
+      {
+        "status": "Pending",
+        "at": "2026-12-18T01:29:17.8444211+00:00"
+      },
+      {
+        "status": "Confirmed",
+        "at": "2026-12-18T01:30:09.1092981+00:00"
+      }
+    ],
+    "payment": {
+      "method": "VIETQR",
+      "status": "Paid",
+      "bankAccountId": "BANK-MB-01",
+      "amount": 2000.0,
+      "expiresAt": null,
+      "paidAt": "2026-12-18T01:30:09.1037377+00:00",
+      "attempts": []
+    }
+  }
+]

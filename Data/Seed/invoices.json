@@ -1,0 +1,626 @@
+[
+  {
+    "maHD": "HD001",
+    "ngayLap": "2026-10-20T11:08:00",
+    "khachHang": {
+      "tenKH": "Nguyễn Văn An",
+      "soDienThoai": "0987654321",
+      "diaChi": "123 Đường Lê Lợi, Quận 1, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "IPH-15PM-100-256-NAT",
+        "tenSP": "iPhone 15 Pro Max 256GB - Titan Tự Nhiên (VN/A Mới 100%)",
+        "soLuong": 1,
+        "donGia": 28990000.0,
+        "thanhTien": 28990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 28990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD002",
+    "ngayLap": "2026-10-20T10:00:00",
+    "khachHang": {
+      "tenKH": "Trần Thị Thu",
+      "soDienThoai": "0912345678",
+      "diaChi": "456 Đường Nguyễn Huệ, Quận 3, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "SS-A55-100-128-BLU",
+        "tenSP": "Samsung Galaxy A55 5G 128GB - Xanh Băng Lilac (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 8490000.0,
+        "thanhTien": 8490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 8490000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD003",
+    "ngayLap": "2026-10-19T10:47:00",
+    "khachHang": {
+      "tenKH": "Lê Hoàng Long",
+      "soDienThoai": "0905123456",
+      "diaChi": "78 Quang Trung, Quận Hải Châu, TP. Đà Nẵng"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "MI-RN13PP-100-256-PUR",
+        "tenSP": "Redmi Note 13 Pro+ 5G 256GB - Tím Cực Quang (Camera 200MP)",
+        "soLuong": 1,
+        "donGia": 8690000.0,
+        "thanhTien": 8690000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 8690000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD004",
+    "ngayLap": "2026-10-19T08:49:00",
+    "khachHang": {
+      "tenKH": "Phạm Minh Tuấn",
+      "soDienThoai": "0934567890",
+      "diaChi": "12 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "GG-PX9PXL-100-256-BLK",
+        "tenSP": "Google Pixel 9 Pro XL 256GB - Đen Obsidian (Google Tensor G4)",
+        "soLuong": 1,
+        "donGia": 25990000.0,
+        "thanhTien": 25990000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "IPH-15PM-100-256-NAT",
+        "tenSP": "iPhone 15 Pro Max 256GB - Titan Tự Nhiên (VN/A Mới 100%)",
+        "soLuong": 1,
+        "donGia": 28990000.0,
+        "thanhTien": 28990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 54980000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD005",
+    "ngayLap": "2026-10-18T12:56:00",
+    "khachHang": {
+      "tenKH": "Võ Thị Bích Ngọc",
+      "soDienThoai": "0978123456",
+      "diaChi": "89 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "IPH-16-100-128-TEA",
+        "tenSP": "iPhone 16 128GB - Xanh Mòng Két Teal (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 21990000.0,
+        "thanhTien": 21990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 21990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD006",
+    "ngayLap": "2026-10-18T12:06:00",
+    "khachHang": {
+      "tenKH": "Đỗ Quốc Huy",
+      "soDienThoai": "0989012345",
+      "diaChi": "34 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "SS-S24P-100-256-BLK",
+        "tenSP": "Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)",
+        "soLuong": 1,
+        "donGia": 21990000.0,
+        "thanhTien": 21990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 21990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD007",
+    "ngayLap": "2026-10-17T12:24:00",
+    "khachHang": {
+      "tenKH": "Hoàng Kim Ngân",
+      "soDienThoai": "0918765432",
+      "diaChi": "56 Hai Bà Trưng, Quận 1, TP.HCM"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "MI-14-100-256-GRN",
+        "tenSP": "Xiaomi 14 256GB - Xanh Ngọc Lục Bảo (Leica Summilux)",
+        "soLuong": 1,
+        "donGia": 18990000.0,
+        "thanhTien": 18990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 18990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD008",
+    "ngayLap": "2026-10-16T08:58:00",
+    "khachHang": {
+      "tenKH": "Ngô Văn Hùng",
+      "soDienThoai": "0908123789",
+      "diaChi": "90 Cầu Giấy, Quận Cầu Giấy, Hà Nội"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "OP-RN12P-100-512-SLV",
+        "tenSP": "OPPO Reno12 Pro 5G 512GB - Bạc Vũ Trụ (OPPO AI)",
+        "soLuong": 1,
+        "donGia": 15490000.0,
+        "thanhTien": 15490000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "SS-S24P-100-256-BLK",
+        "tenSP": "Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)",
+        "soLuong": 1,
+        "donGia": 21990000.0,
+        "thanhTien": 21990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 37480000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD009",
+    "ngayLap": "2026-10-15T08:54:00",
+    "khachHang": {
+      "tenKH": "Bùi Thanh Trúc",
+      "soDienThoai": "0933456789",
+      "diaChi": "15 Lê Duẩn, Hải Châu, Đà Nẵng"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "IPH-16P-100-128-BLK",
+        "tenSP": "iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 28490000.0,
+        "thanhTien": 28490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 28490000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD010",
+    "ngayLap": "2026-10-14T08:43:00",
+    "khachHang": {
+      "tenKH": "Đinh Tấn Phát",
+      "soDienThoai": "0976543210",
+      "diaChi": "102 Pasteur, Quận 3, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "SS-S24U-100-256-GRY",
+        "tenSP": "Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Galaxy AI)",
+        "soLuong": 1,
+        "donGia": 26990000.0,
+        "thanhTien": 26990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 26990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD011",
+    "ngayLap": "2026-10-13T11:17:00",
+    "khachHang": {
+      "tenKH": "Lương Mỹ Duyên",
+      "soDienThoai": "0982345678",
+      "diaChi": "45 Nguyễn Thị Minh Khai, Quận 1, TP.HCM"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "MI-14U-100-512-BLK",
+        "tenSP": "Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)",
+        "soLuong": 1,
+        "donGia": 27990000.0,
+        "thanhTien": 27990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 27990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD012",
+    "ngayLap": "2026-10-12T09:10:00",
+    "khachHang": {
+      "tenKH": "Vũ Minh Quân",
+      "soDienThoai": "0909876543",
+      "diaChi": "67 Hoàng Diệu, Hải Châu, Đà Nẵng"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "OP-FX7U-100-256-BRN",
+        "tenSP": "OPPO Find X7 Ultra 256GB - Nâu Da Sepia (Dual Periscope Camera)",
+        "soLuong": 1,
+        "donGia": 21890000.0,
+        "thanhTien": 21890000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "MI-14U-100-512-BLK",
+        "tenSP": "Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)",
+        "soLuong": 1,
+        "donGia": 27990000.0,
+        "thanhTien": 27990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 49880000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD013",
+    "ngayLap": "2026-10-11T10:59:00",
+    "khachHang": {
+      "tenKH": "Nguyễn Văn An",
+      "soDienThoai": "0987654321",
+      "diaChi": "123 Đường Lê Lợi, Quận 1, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "IPH-16PM-100-256-DES",
+        "tenSP": "iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 34990000.0,
+        "thanhTien": 34990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 34990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD014",
+    "ngayLap": "2026-10-10T14:18:00",
+    "khachHang": {
+      "tenKH": "Trần Thị Thu",
+      "soDienThoai": "0912345678",
+      "diaChi": "456 Đường Nguyễn Huệ, Quận 3, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "IPH-15PM-100-256-NAT",
+        "tenSP": "iPhone 15 Pro Max 256GB - Titan Tự Nhiên (VN/A Mới 100%)",
+        "soLuong": 1,
+        "donGia": 28990000.0,
+        "thanhTien": 28990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 28990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD015",
+    "ngayLap": "2026-10-09T12:20:00",
+    "khachHang": {
+      "tenKH": "Lê Hoàng Long",
+      "soDienThoai": "0905123456",
+      "diaChi": "78 Quang Trung, Quận Hải Châu, TP. Đà Nẵng"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "SS-A55-100-128-BLU",
+        "tenSP": "Samsung Galaxy A55 5G 128GB - Xanh Băng Lilac (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 8490000.0,
+        "thanhTien": 8490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 8490000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD016",
+    "ngayLap": "2026-10-08T08:59:00",
+    "khachHang": {
+      "tenKH": "Phạm Minh Tuấn",
+      "soDienThoai": "0934567890",
+      "diaChi": "12 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "MI-RN13PP-100-256-PUR",
+        "tenSP": "Redmi Note 13 Pro+ 5G 256GB - Tím Cực Quang (Camera 200MP)",
+        "soLuong": 1,
+        "donGia": 8690000.0,
+        "thanhTien": 8690000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "MI-RN13PP-100-256-PUR",
+        "tenSP": "Redmi Note 13 Pro+ 5G 256GB - Tím Cực Quang (Camera 200MP)",
+        "soLuong": 1,
+        "donGia": 8690000.0,
+        "thanhTien": 8690000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 17380000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD017",
+    "ngayLap": "2026-10-07T10:00:00",
+    "khachHang": {
+      "tenKH": "Võ Thị Bích Ngọc",
+      "soDienThoai": "0978123456",
+      "diaChi": "89 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "GG-PX9PXL-100-256-BLK",
+        "tenSP": "Google Pixel 9 Pro XL 256GB - Đen Obsidian (Google Tensor G4)",
+        "soLuong": 1,
+        "donGia": 25990000.0,
+        "thanhTien": 25990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 25990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD018",
+    "ngayLap": "2026-10-06T11:21:00",
+    "khachHang": {
+      "tenKH": "Đỗ Quốc Huy",
+      "soDienThoai": "0989012345",
+      "diaChi": "34 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "IPH-16-100-128-TEA",
+        "tenSP": "iPhone 16 128GB - Xanh Mòng Két Teal (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 21990000.0,
+        "thanhTien": 21990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 21990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD019",
+    "ngayLap": "2026-10-05T09:17:00",
+    "khachHang": {
+      "tenKH": "Hoàng Kim Ngân",
+      "soDienThoai": "0918765432",
+      "diaChi": "56 Hai Bà Trưng, Quận 1, TP.HCM"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "SS-S24P-100-256-BLK",
+        "tenSP": "Samsung Galaxy S24+ 5G 256GB - Đen Onyx (Galaxy AI)",
+        "soLuong": 1,
+        "donGia": 21990000.0,
+        "thanhTien": 21990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 21990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD020",
+    "ngayLap": "2026-10-04T11:02:00",
+    "khachHang": {
+      "tenKH": "Ngô Văn Hùng",
+      "soDienThoai": "0908123789",
+      "diaChi": "90 Cầu Giấy, Quận Cầu Giấy, Hà Nội"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "MI-14-100-256-GRN",
+        "tenSP": "Xiaomi 14 256GB - Xanh Ngọc Lục Bảo (Leica Summilux)",
+        "soLuong": 1,
+        "donGia": 18990000.0,
+        "thanhTien": 18990000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "OP-RN12P-100-512-SLV",
+        "tenSP": "OPPO Reno12 Pro 5G 512GB - Bạc Vũ Trụ (OPPO AI)",
+        "soLuong": 1,
+        "donGia": 15490000.0,
+        "thanhTien": 15490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 34480000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD021",
+    "ngayLap": "2026-10-03T13:56:00",
+    "khachHang": {
+      "tenKH": "Bùi Thanh Trúc",
+      "soDienThoai": "0933456789",
+      "diaChi": "15 Lê Duẩn, Hải Châu, Đà Nẵng"
+    },
+    "nhanVien": "Phạm Thị Minh",
+    "chiTiet": [
+      {
+        "maSP": "OP-RN12P-100-512-SLV",
+        "tenSP": "OPPO Reno12 Pro 5G 512GB - Bạc Vũ Trụ (OPPO AI)",
+        "soLuong": 1,
+        "donGia": 15490000.0,
+        "thanhTien": 15490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 15490000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  },
+  {
+    "maHD": "HD022",
+    "ngayLap": "2026-10-02T12:21:00",
+    "khachHang": {
+      "tenKH": "Đinh Tấn Phát",
+      "soDienThoai": "0976543210",
+      "diaChi": "102 Pasteur, Quận 3, TP. Hồ Chí Minh"
+    },
+    "nhanVien": "Lê Hoàng Nam",
+    "chiTiet": [
+      {
+        "maSP": "IPH-16P-100-128-BLK",
+        "tenSP": "iPhone 16 Pro 128GB - Titan Đen (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 28490000.0,
+        "thanhTien": 28490000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 28490000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD023",
+    "ngayLap": "2026-10-01T09:20:00",
+    "khachHang": {
+      "tenKH": "Lương Mỹ Duyên",
+      "soDienThoai": "0982345678",
+      "diaChi": "45 Nguyễn Thị Minh Khai, Quận 1, TP.HCM"
+    },
+    "nhanVien": "Nguyễn Thanh Tùng",
+    "chiTiet": [
+      {
+        "maSP": "SS-S24U-100-256-GRY",
+        "tenSP": "Samsung Galaxy S24 Ultra 5G 256GB - Xám Titan (Galaxy AI)",
+        "soLuong": 1,
+        "donGia": 26990000.0,
+        "thanhTien": 26990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 26990000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "Cash"
+  },
+  {
+    "maHD": "HD024",
+    "ngayLap": "2026-09-30T09:56:00",
+    "khachHang": {
+      "tenKH": "Vũ Minh Quân",
+      "soDienThoai": "0909876543",
+      "diaChi": "67 Hoàng Diệu, Hải Châu, Đà Nẵng"
+    },
+    "nhanVien": "Trần Thu Hà",
+    "chiTiet": [
+      {
+        "maSP": "MI-14U-100-512-BLK",
+        "tenSP": "Xiaomi 14 Ultra 512GB - Ống Kính Leica Huyền Thoại (Mới 100%)",
+        "soLuong": 1,
+        "donGia": 27990000.0,
+        "thanhTien": 27990000.0,
+        "unitCodes": []
+      },
+      {
+        "maSP": "IPH-16PM-100-256-DES",
+        "tenSP": "iPhone 16 Pro Max 256GB - Titan Sa Mạc (Chính Hãng VN/A)",
+        "soLuong": 1,
+        "donGia": 34990000.0,
+        "thanhTien": 34990000.0,
+        "unitCodes": []
+      }
+    ],
+    "tongTien": 62980000.0,
+    "ghiChu": "Thanh toán thành công tại quầy POS.",
+    "checkoutToken": "",
+    "paymentMethod": "BankTransfer"
+  }
+]

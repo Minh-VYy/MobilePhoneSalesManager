@@ -8,27 +8,22 @@ namespace QuanLyBanDienThoai.Controllers
 {
     public class DienThoaiController : Controller
     {
-        private readonly DienThoaiXmlService _dienThoaiService;
-        private readonly AccountXmlService _accounts;
-        private readonly PhoneDetailXmlService _phoneDetailService;
-        private readonly XmlValidationService _validationService;
-        private readonly XsltTransformService _xsltService;
+        private readonly DienThoaiService _dienThoaiService;
+        private readonly AccountService _accounts;
+        private readonly PhoneDetailService _phoneDetailService;
         private readonly CustomerOrderService _orders;
         private readonly VoucherService _vouchers;
 
         public DienThoaiController(
-            DienThoaiXmlService dienThoaiService,
-            AccountXmlService accounts,
-            PhoneDetailXmlService phoneDetailService,
-            XmlValidationService validationService,
-            XsltTransformService xsltService,
-            CustomerOrderService orders, VoucherService vouchers)
+            DienThoaiService dienThoaiService,
+            AccountService accounts,
+            PhoneDetailService phoneDetailService,
+            CustomerOrderService orders,
+            VoucherService vouchers)
         {
             _dienThoaiService = dienThoaiService;
             _accounts = accounts;
             _phoneDetailService = phoneDetailService;
-            _validationService = validationService;
-            _xsltService = xsltService;
             _orders = orders;
             _vouchers = vouchers;
         }
@@ -233,7 +228,7 @@ namespace QuanLyBanDienThoai.Controllers
                 return RedirectToAction(nameof(Details), new { id });
             }
 
-            lock (PrivateXmlStore.Gate)
+            lock (MongoDbContext.SyncLock)
             {
                 var accountId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
                 var purchase = _orders.DeliveredPurchase(accountId, id);
@@ -359,21 +354,25 @@ namespace QuanLyBanDienThoai.Controllers
                 Storage = storage
             };
         }
-        // View hiển thị chuyển đổi XSLT thuần (hỗ trợ truyền tham số lọc <xsl:param>)
+        // Danh mục bảng báo cáo sản phẩm lọc động trực tiếp từ MongoDB
         [Authorize(Roles = "Admin")]
-        public IActionResult XsltView(string? maHang = null, string? tuKhoa = null)
+        public IActionResult Catalogue(string? maHang = null, string? tuKhoa = null)
         {
-            var parameters = new Dictionary<string, object>
-            {
-                ["MaHang"] = (maHang ?? "").Trim().ToUpperInvariant(),
-                ["TuKhoa"] = (tuKhoa ?? "").Trim()
-            };
-            string htmlContent = _xsltService.TransformXmlToHtml("Data/DienThoai.xml", "XSLT/DienThoaiCatalogue.xslt", parameters);
-            ViewBag.HtmlContent = htmlContent;
-            ViewBag.MaHang = parameters["MaHang"];
-            ViewBag.TuKhoa = parameters["TuKhoa"];
-            return View();
+            var brand = (maHang ?? "").Trim().ToUpperInvariant();
+            var keyword = (tuKhoa ?? "").Trim();
+            var items = _dienThoaiService.SearchAndFilter(keyword, string.IsNullOrEmpty(brand) ? "ALL" : brand, null, null)
+                .OrderBy(x => x.MaHang)
+                .ThenBy(x => x.TenSP)
+                .ToList();
+
+            ViewBag.MaHang = brand;
+            ViewBag.TuKhoa = keyword;
+            return View("Catalogue", items);
         }
+
+        [Authorize(Roles = "Admin")]
+        public IActionResult XsltView(string? maHang = null, string? tuKhoa = null) =>
+            RedirectToAction(nameof(Catalogue), new { maHang, tuKhoa });
 
         // Trang Quản lý CRUD dành cho Admin/Quản lý
         [Authorize(Roles = "Admin")]
@@ -532,55 +531,31 @@ namespace QuanLyBanDienThoai.Controllers
             return RedirectToAction(nameof(Manage));
         }
 
-        // Kiểm tra tính hợp lệ XML với XSD Schema
-        [Authorize(Roles = "Admin")]
-        public IActionResult ValidateXsd()
-        {
-            string xmlPath = _dienThoaiService.GetXmlPath();
-            string xsdPath = _dienThoaiService.GetXsdPath();
-
-            var result = _validationService.ValidateXml(xmlPath, xsdPath);
-            return View(result);
-        }
-
-        // 1. XML Web Service Endpoint (Trả về dữ liệu Web Service XML thô)
+        // JSON REST API (Trả về danh sách sản phẩm trực tiếp từ MongoDB collection products)
         [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public IActionResult XmlApi()
+        [Route("DienThoai/JsonApi")]
+        [Route("api/products")]
+        public IActionResult JsonApi(string? maHang = null, string? keyword = null, decimal? minGia = null, decimal? maxGia = null)
         {
-            string xmlPath = _dienThoaiService.GetXmlPath();
-            string xmlContent = System.IO.File.ReadAllText(xmlPath);
-            return Content(xmlContent, "application/xml", System.Text.Encoding.UTF8);
-        }
-
-        // 2. RSS 2.0 Feed Generator Endpoint (Mô tả ứng dụng RSS XML Feed)
-        [HttpGet]
-        public IActionResult RssFeed()
-        {
-            var items = _dienThoaiService.GetAll();
-            var sb = new System.Text.StringBuilder();
-            sb.AppendLine("<?xml version=\"1.0\" encoding=\"utf-8\"?>");
-            sb.AppendLine("<rss version=\"2.0\">");
-            sb.AppendLine("  <channel>");
-            sb.AppendLine("    <title>PhoneStore 3D — RSS Feed Sản Phẩm Điện Thoại XML</title>");
-            sb.AppendLine("    <link>https://phonestore3d.xml</link>");
-            sb.AppendLine("    <description>Kênh tin RSS XML cập nhật danh mục điện thoại di động NoSQL XML mới nhất</description>");
-            sb.AppendLine("    <language>vi-vn</language>");
-
-            foreach (var item in items)
+            var items = _dienThoaiService.SearchAndFilter(keyword, string.IsNullOrWhiteSpace(maHang) ? "ALL" : maHang, minGia, maxGia);
+            return Json(new
             {
-                sb.AppendLine("    <item>");
-                sb.AppendLine($"      <title><![CDATA[{item.TenSP} ({item.TenHang})]]></title>");
-                sb.AppendLine($"      <description><![CDATA[Giá bán: {item.GiaBan.ToString("N0", AppCulture.Display)} VNĐ | RAM: {item.ThongSo?.RAM}, ROM: {item.ThongSo?.BoNhoTrong}, Chip: {item.ThongSo?.Chip}. Số lượng tồn kho: {item.SoLuongTon} chiếc.]]></description>");
-                sb.AppendLine($"      <link>/DienThoai/Index?keyword={item.MaSP}</link>");
-                sb.AppendLine($"      <guid>{item.MaSP}</guid>");
-                sb.AppendLine("    </item>");
-            }
-
-            sb.AppendLine("  </channel>");
-            sb.AppendLine("</rss>");
-
-            return Content(sb.ToString(), "application/xml", System.Text.Encoding.UTF8);
+                database = "MongoDB (NoSQL)",
+                collection = MongoSchemaCatalog.Products,
+                count = items.Count,
+                totalStock = items.Sum(x => x.SoLuongTon),
+                items = items.Select(x => new
+                {
+                    id = x.MaSP,
+                    name = x.TenSP,
+                    brandCode = x.MaHang,
+                    brandName = x.TenHang,
+                    price = x.GiaBan,
+                    stock = x.SoLuongTon,
+                    specs = x.ThongSo,
+                    image = x.HinhAnh
+                })
+            });
         }
 
         private string GetTenHangByMa(string maHang)

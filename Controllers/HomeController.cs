@@ -8,15 +8,15 @@ namespace QuanLyBanDienThoai.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-    private readonly QuangCaoXmlService _quangCaoService;
-    private readonly DienThoaiXmlService _dienThoaiService;
-    private readonly TinTucXmlService _tinTucService;
+    private readonly QuangCaoService _quangCaoService;
+    private readonly DienThoaiService _dienThoaiService;
+    private readonly TinTucService _tinTucService;
 
     public HomeController(
         ILogger<HomeController> logger,
-        QuangCaoXmlService quangCaoService,
-        DienThoaiXmlService dienThoaiService,
-        TinTucXmlService tinTucService)
+        QuangCaoService quangCaoService,
+        DienThoaiService dienThoaiService,
+        TinTucService tinTucService)
     {
         _logger = logger;
         _quangCaoService = quangCaoService;

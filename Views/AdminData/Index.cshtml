@@ -1,61 +1,70 @@
-@model List<DataFileStatus>
+@model List<MongoCollectionStatus>
 @{
-    ViewData["Title"] = "Dữ liệu hệ thống";
-    var validCount = Model.Count(x => x.Validation.IsValid);
+    ViewData["Title"] = "Cơ sở dữ liệu MongoDB";
+    var conn = ViewBag.ConnectionResult as MongoActionResult;
+    var dbName = (string)(ViewBag.DatabaseName ?? "PhoneStoreNoSQL");
+    var connUri = (string)(ViewBag.ConnectionUri ?? "mongodb://localhost:27017");
+    var validatorCount = Model.Count(x => x.HasJsonSchemaValidator);
+    var totalDocs = Model.Sum(x => x.DocumentCount);
+    var totalIndexes = Model.Sum(x => x.IndexCount);
 }
 <header class="overview-heading">
     <div>
-        <p class="overview-eyebrow">Vận hành cửa hàng · Công nghệ XML</p>
-        <h1>Dữ liệu hệ thống (@validCount/@Model.Count đạt chuẩn XSD)</h1>
-        <p>Kiểm tra tính hợp lệ XSD cho toàn bộ @Model.Count tệp XML nghiệp vụ, truy vấn XPath, đồng bộ SQL Server và xem kênh XML/RSS.</p>
+        <p class="overview-eyebrow">Học phần Cơ sở dữ liệu Phi quan hệ · MongoDB</p>
+        <h1>Cơ sở dữ liệu MongoDB (@Model.Count Collections · @totalDocs.ToString("N0") documents)</h1>
+        <p>CSDL <code>@dbName</code> tại <code>@connUri</code> · <strong>@validatorCount/@Model.Count</strong> gắn <code>$jsonSchema</code> Validator · <strong>@totalIndexes</strong> Indexes đang hoạt động.</p>
     </div>
-    <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Kiểm tra lại</a>
+    <div class="overview-heading-actions">
+        <a asp-action="QueryExplorer" class="btn-saas btn-saas-primary"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Query &amp; Aggregation</a>
+        <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Làm mới</a>
+    </div>
 </header>
 
-<div class="admin-notice">
-    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-    <div>
-        <b>Kiểm tra lược đồ XSD phủ 100% dữ liệu XML của hệ thống.</b>
-        <p>Đối chiếu số bản ghi, thời điểm cập nhật và kết quả XSD dưới đây. Tệp tài khoản (<code>Accounts.xml</code>) chỉ kiểm tra XSD và không cho tải thô để bảo vệ mật khẩu băm.</p>
+@if (conn != null && !conn.Success)
+{
+    <div class="admin-feedback admin-feedback--error" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span>@conn.Message</span>
     </div>
-</div>
+}
+else
+{
+    <div class="admin-notice">
+        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+        <div>
+            <b>Kết nối MongoDB sẵn sàng (@(conn?.ServerInfo ?? dbName)).</b>
+            <p>Toàn bộ dữ liệu cửa hàng được thiết kế theo mô hình hướng tài liệu (Embedded Documents, Embedded Arrays, Reference Pattern). Collection <code>accounts</code> và <code>support_chats</code> khóa tải JSON thô để bảo mật.</p>
+        </div>
+    </div>
+}
 
 <div class="admin-data-grid">
-    @foreach (var file in Model)
+    @foreach (var col in Model)
     {
         <section class="admin-card">
             <header class="overview-section-heading">
                 <div>
-                    <h2>@file.Name</h2>
-                    <p>@file.Validation.FileName · @file.Validation.SchemaName</p>
+                    <h2>@col.DisplayName</h2>
+                    <p><code>db.@col.CollectionName</code></p>
                 </div>
-                <span class="inventory-stock @(file.Validation.IsValid ? "" : "is-empty")">@(file.Validation.IsValid ? "Hợp lệ" : "Cần kiểm tra")</span>
+                <span class="inventory-stock @(col.HasJsonSchemaValidator ? "" : "is-empty")">@(col.HasJsonSchemaValidator ? "$jsonSchema OK" : "Chưa có Schema")</span>
             </header>
+            <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px;">@col.ModelingNote</p>
             <dl class="admin-info-list">
-                <div><dt>Số bản ghi</dt><dd>@file.Count.ToString("N0")</dd></div>
-                <div><dt>Dung lượng tệp</dt><dd>@((file.Bytes / 1024m).ToString("N1")) KB</dd></div>
-                <div><dt>Cập nhật gần nhất</dt><dd>@(file.UpdatedAt?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm:ss") ?? "Chưa có tệp")</dd></div>
-                <div><dt>Kết quả kiểm tra</dt><dd>@(file.Validation.IsValid ? "Không phát hiện vi phạm" : $"{file.Validation.Errors.Count} thông báo cần xem")</dd></div>
+                <div><dt>Số Documents</dt><dd>@col.DocumentCount.ToString("N0")</dd></div>
+                <div><dt>Dung lượng BSON</dt><dd>@((col.StorageBytes / 1024m).ToString("N1")) KB</dd></div>
+                <div><dt>Số Indexes</dt><dd>@col.IndexCount (@string.Join(", ", col.IndexNames.Take(3))@(col.IndexNames.Count > 3 ? "…" : ""))</dd></div>
             </dl>
-            @if (!file.Validation.IsValid)
-            {
-                <ul class="admin-validation-list">
-                    @foreach (var error in file.Validation.Errors.Take(5))
-                    {
-                        <li><b>Dòng @error.LineNumber:</b> @error.Message</li>
-                    }
-                </ul>
-            }
             <footer class="admin-panel-footer">
-                @if (file.AllowDownload)
+                @if (col.AllowDownload)
                 {
-                    <a asp-action="Download" asp-route-id="@file.Key" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-download" aria-hidden="true"></i> Tải xuống</a>
+                    <a asp-action="Download" asp-route-id="@col.CollectionName" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-download" aria-hidden="true"></i> Tải JSON</a>
                 }
                 else
                 {
-                    <span style="font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-lock" aria-hidden="true"></i> Bảo mật · Chỉ kiểm tra XSD</span>
+                    <span style="font-size:12px; color:var(--text-muted);"><i class="fa-solid fa-lock" aria-hidden="true"></i> Bảo mật · Chỉ kiểm tra Schema</span>
                 }
-                <a asp-action="Validation" asp-route-id="@file.Key" class="admin-row-link">Chi tiết kiểm tra</a>
+                <a asp-action="Validation" asp-route-id="@col.CollectionName" class="admin-row-link">Xem $jsonSchema &amp; Index</a>
             </footer>
         </section>
     }
@@ -64,48 +73,40 @@
 <section class="admin-card">
     <header class="overview-section-heading">
         <div>
-            <h2>Công cụ Công nghệ XML</h2>
-            <p>Các chức năng trình diễn kỹ thuật XML cốt lõi: đồng bộ SQL Server ⇄ XML, truy vấn XPath, kết xuất XSLT động, XML Web Service và RSS 2.0.</p>
+            <h2>Công cụ Cơ sở dữ liệu Phi quan hệ (MongoDB)</h2>
+            <p>Các chức năng trình diễn kỹ thuật NoSQL cốt lõi: truy vấn Find/Aggregation Pipeline, kiểm định <code>$jsonSchema</code>, xuất/nhập JSON, kịch bản <code>mongosh</code> và REST JSON API.</p>
         </div>
     </header>
     <div class="admin-function-grid">
-        <a asp-action="SqlConverter" class="admin-function-link">
-            <i class="fa-solid fa-right-left" aria-hidden="true"></i>
-            <span>
-                <b>Đồng bộ &amp; Chuyển đổi XML ⇄ SQL Server</b>
-                <small>Kết nối trực tiếp SQL Server (LocalDB / SSMS) dùng FOR XML PATH, hoặc xuất/nhập kịch bản T-SQL cho 6 tập dữ liệu.</small>
-            </span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a asp-action="XPathExplorer" class="admin-function-link">
+        <a asp-action="QueryExplorer" class="admin-function-link">
             <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
             <span>
-                <b>Trình truy vấn XPath trực tiếp</b>
-                <small>Chạy thử 8 câu truy vấn mẫu trong <code>XPathQueries.xml</code> hoặc gõ biểu thức XPath tùy ý (gồm <code>count</code>, <code>sum</code>).</small>
+                <b>MongoDB Query &amp; Aggregation Explorer</b>
+                <small>Chạy trực tiếp 10 truy vấn mẫu (<code>$gte</code>, <code>$regex</code>, <code>$group</code>, <code>$unwind</code>, <code>$lookup</code>) hoặc viết JSON Pipeline tùy chỉnh.</small>
             </span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <a asp-controller="DienThoai" asp-action="XsltView" class="admin-function-link">
+        <a asp-action="MongoTools" class="admin-function-link">
+            <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+            <span>
+                <b>Xuất/Nhập JSON, Seed &amp; Kịch bản <code>mongosh</code></b>
+                <small>Ping MongoDB, nạp dữ liệu mẫu từ JSON, tải kịch bản <code>PhoneStore_MongoDB.js</code> chạy trên MongoDB Compass.</small>
+            </span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a asp-controller="DienThoai" asp-action="Catalogue" class="admin-function-link">
             <i class="fa-solid fa-table" aria-hidden="true"></i>
             <span>
-                <b>Danh mục XSLT động (<code>&lt;xsl:param&gt;</code>)</b>
-                <small>Kết xuất <code>DienThoai.xml</code> thành bảng HTML bằng <code>XslCompiledTransform</code> có lọc theo hãng &amp; từ khóa.</small>
+                <b>Báo cáo danh mục lọc động (MongoDB)</b>
+                <small>Lọc theo <code>maHang</code> và từ khóa <code>$regex</code> trực tiếp từ collection <code>products</code> kèm tổng hợp tồn kho.</small>
             </span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <a asp-controller="DienThoai" asp-action="XmlApi" target="_blank" rel="noopener" class="admin-function-link">
+        <a asp-controller="DienThoai" asp-action="JsonApi" target="_blank" rel="noopener" class="admin-function-link">
             <i class="fa-solid fa-code" aria-hidden="true"></i>
             <span>
-                <b>XML Web Service API</b>
-                <small>Mở endpoint <code>/DienThoai/XmlApi</code> trả về dữ liệu <code>application/xml</code> thô trên trình duyệt.</small>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
-        <a asp-controller="DienThoai" asp-action="RssFeed" target="_blank" rel="noopener" class="admin-function-link">
-            <i class="fa-solid fa-rss" aria-hidden="true"></i>
-            <span>
-                <b>Kênh RSS 2.0 Feed</b>
-                <small>Mở kênh tin <code>/DienThoai/RssFeed</code> chuẩn RSS 2.0 XML cập nhật danh mục điện thoại mới nhất.</small>
+                <b>JSON REST API (<code>/api/products</code>)</b>
+                <small>Trả về JSON trực tiếp từ collection <code>products</code> phục vụ tích hợp và kiểm thử bằng Postman.</small>
             </span>
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
         </a>

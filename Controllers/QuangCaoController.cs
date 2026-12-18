@@ -8,9 +8,9 @@ namespace QuanLyBanDienThoai.Controllers;
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class QuangCaoController : Controller
 {
-    private readonly QuangCaoXmlService _service;
+    private readonly QuangCaoService _service;
     private readonly VoucherService _vouchers;
-    public QuangCaoController(QuangCaoXmlService service, VoucherService vouchers) { _service = service; _vouchers = vouchers; }
+    public QuangCaoController(QuangCaoService service, VoucherService vouchers) { _service = service; _vouchers = vouchers; }
 
     public IActionResult Index()
     {

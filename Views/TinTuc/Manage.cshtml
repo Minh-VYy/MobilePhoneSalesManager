@@ -8,13 +8,13 @@
     <div>
         <p class="overview-eyebrow">Nội dung cửa hàng</p>
         <h1>Tin tức công nghệ</h1>
-        <p>Quản lý bài viết lưu trong <code>Data/TinTuc.xml</code> và kiểm tra hợp lệ tự động theo <code>TinTuc.xsd</code>.</p>
+        <p>Quản lý bài viết lưu trong MongoDB collection <code>news</code> (có Text Index tìm kiếm toàn văn và kiểm định <code>$jsonSchema</code>).</p>
     </div>
     <a asp-action="Create" class="btn-saas btn-saas-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm bài viết</a>
 </header>
 
 <section class="overview-metrics overview-metrics--three" aria-label="Tổng quan tin tức">
-    <article class="overview-metric"><span>Tổng bài viết</span><strong>@Model.Count</strong><p>Bài viết đã lưu trong TinTuc.xml</p><i class="fa-regular fa-newspaper" aria-hidden="true"></i></article>
+    <article class="overview-metric"><span>Tổng bài viết</span><strong>@Model.Count</strong><p>Document đã lưu trong db.news</p><i class="fa-regular fa-newspaper" aria-hidden="true"></i></article>
     <article class="overview-metric"><span>Tin nổi bật</span><strong>@Model.Count(x => x.NoiBat)</strong><p>Ưu tiên hiển thị ở mục Điểm nổi bật</p><i class="fa-solid fa-star" aria-hidden="true"></i></article>
     <article class="overview-metric"><span>Tổng lượt xem</span><strong>@Model.Sum(x => x.LuotXem).ToString("N0")</strong><p>Tổng lượt đọc trên toàn bộ bài viết</p><i class="fa-regular fa-eye" aria-hidden="true"></i></article>
 </section>

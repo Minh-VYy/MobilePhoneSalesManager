@@ -7,7 +7,7 @@ using System.Globalization;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class ThongKeController(DienThoaiXmlService phones, HoaDonXmlService invoices, CustomerOrderService orders, SupportChatService chat, AccountXmlService accounts) : Controller
+public class ThongKeController(DienThoaiService phones, HoaDonService invoices, CustomerOrderService orders, SupportChatService chat, AccountService accounts) : Controller
 {
     public IActionResult Index(int days = 30, string? from = null, string? to = null)
     {
@@ -39,7 +39,7 @@ public class ThongKeController(DienThoaiXmlService phones, HoaDonXmlService invo
         List<SupportConversation> messages;
         int customerCount;
         // Read one snapshot, including recovery of interrupted commerce writes.
-        lock (PrivateXmlStore.Gate)
+        lock (MongoDbContext.SyncLock)
         {
             allInvoices = invoices.GetAll();
             products = phones.GetAll();

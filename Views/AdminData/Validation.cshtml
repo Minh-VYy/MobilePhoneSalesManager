@@ -1,6 +1,63 @@
-@model ValidationResultModel
-@{ ViewData["Title"] = "Kết quả kiểm tra XSD"; }
-<header class="overview-heading"><div><p class="overview-eyebrow">Dữ liệu hệ thống</p><h1>Kết quả kiểm tra XSD</h1><p>@Model.FileName · @Model.SchemaName</p></div><a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Dữ liệu hệ thống</a></header>
-<section class="admin-card"><header class="overview-section-heading"><div><h2>@(Model.IsValid ? "Dữ liệu đáp ứng schema" : "Có thông báo cần xử lý")</h2><p>@(Model.IsValid ? "Không phát hiện vi phạm cấu trúc hoặc kiểu dữ liệu trong lần kiểm tra này." : "Đối chiếu dòng và cột để chỉnh dữ liệu theo schema.")</p></div><span class="inventory-stock @(Model.IsValid ? "" : "is-empty")">@(Model.IsValid ? "Hợp lệ" : $"{Model.Errors.Count} thông báo")</span></header>
-@if (!Model.IsValid) { <div class="admin-table-scroll"><table class="admin-data-table admin-validation-table"><thead><tr><th>Dòng / cột</th><th>Mức độ</th><th>Nội dung</th></tr></thead><tbody>@foreach (var error in Model.Errors) { <tr><td>@error.LineNumber / @error.LinePosition</td><td>@error.Severity</td><td>@error.Message</td></tr> }</tbody></table></div> }
+@model MongoCollectionValidationViewModel
+@{
+    ViewData["Title"] = $"Schema & Index · {Model.CollectionName}";
+}
+<header class="overview-heading">
+    <div>
+        <p class="overview-eyebrow">MongoDB · <code>$jsonSchema</code> Validator &amp; Indexes</p>
+        <h1>@Model.DisplayName (<code>db.@Model.CollectionName</code>)</h1>
+        <p>@Model.ModelingNote</p>
+    </div>
+    <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> CSDL MongoDB</a>
+</header>
+
+<section class="admin-card" style="margin-bottom: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>@(Model.IsValid ? "100% Document hợp lệ theo $jsonSchema" : $"Phát hiện {Model.InvalidDocumentCount} document chưa khớp $jsonSchema")</h2>
+            <p>Tổng số document trong <code>@Model.CollectionName</code>: <strong>@Model.DocumentCount.ToString("N0")</strong> · Kiểm tra trực tiếp bằng toán tử <code>$nor: [{ "$jsonSchema": ... }]</code> trên MongoDB Server.</p>
+        </div>
+        <span class="inventory-stock @(Model.IsValid ? "" : "is-empty")">@(Model.IsValid ? "Hợp lệ 100%" : $"{Model.InvalidDocumentCount} vi phạm")</span>
+    </header>
+    @if (Model.SampleInvalidIds.Count > 0)
+    {
+        <p style="font-size:13px; color:#b91c1c;">Mã <code>_id</code> không hợp lệ: <code>@string.Join(", ", Model.SampleInvalidIds)</code></p>
+    }
+
+    <h3 style="font-size:14px; margin: 12px 0 8px;">Danh sách Indexes đang hoạt động (@Model.Indexes.Count)</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        @foreach (var ix in Model.Indexes)
+        {
+            <span class="inventory-stock" style="font-family:var(--font-family-mono); font-size:12px;">@ix</span>
+        }
+    </div>
 </section>
+
+<div class="admin-data-grid">
+    <section class="admin-card">
+        <header class="overview-section-heading">
+            <div>
+                <h2>Cấu trúc ràng buộc <code>$jsonSchema</code></h2>
+                <p>Áp dụng ở mức Collection (<code>validationLevel: "moderate"</code>, <code>validationAction: "error"</code>).</p>
+            </div>
+        </header>
+        <textarea class="form-textarea" rows="18" readonly style="font-family:var(--font-family-mono); font-size:12px; white-space:pre; overflow-x:auto;">@Model.JsonSchemaText</textarea>
+    </section>
+
+    <section class="admin-card">
+        <header class="overview-section-heading">
+            <div>
+                <h2>Document mẫu trong MongoDB (tối đa 3 bản ghi)</h2>
+                <p>Định dạng Relaxed Extended JSON đọc trực tiếp từ <code>db.@Model.CollectionName</code>.</p>
+            </div>
+        </header>
+        @if (Model.SampleDocumentsJson.Count == 0)
+        {
+            <p class="admin-muted">Collection hiện chưa có document nào.</p>
+        }
+        else
+        {
+            <textarea class="form-textarea" rows="18" readonly style="font-family:var(--font-family-mono); font-size:12px; white-space:pre; overflow-x:auto;">@string.Join("\n\n// ────────────────────────────────────────\n\n", Model.SampleDocumentsJson)</textarea>
+        }
+    </section>
+</div>

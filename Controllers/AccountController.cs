@@ -10,7 +10,7 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class AccountController(AccountXmlService accounts) : Controller
+public class AccountController(AccountService accounts) : Controller
 {
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)

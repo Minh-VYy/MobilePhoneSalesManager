@@ -26,7 +26,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     options.SlidingExpiration = true;
     options.Events.OnValidatePrincipal = async context =>
     {
-        var account = context.HttpContext.RequestServices.GetRequiredService<AccountXmlService>()
+        var account = context.HttpContext.RequestServices.GetRequiredService<AccountService>()
             .Find(context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier));
         if (account == null || account.SecurityStamp != context.Principal?.FindFirstValue("SecurityStamp") || account.Role != context.Principal?.FindFirstValue(ClaimTypes.Role))
         { context.RejectPrincipal(); await context.HttpContext.SignOutAsync(); }
@@ -53,25 +53,22 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("chat", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "guest", _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
-builder.Services.AddSingleton<PrivateXmlStore>();
-builder.Services.AddSingleton<AccountXmlService>();
-builder.Services.AddSingleton<SupportChatService>();
-builder.Services.AddTransient<CustomerOrderService>();
 
-// Register XML & XSLT Services
-builder.Services.AddSingleton<XmlValidationService>();
-builder.Services.AddSingleton<XmlSqlConverterService>();
-builder.Services.AddTransient<DienThoaiXmlService>();
-builder.Services.AddTransient<HoaDonXmlService>();
-builder.Services.AddTransient<XsltTransformService>();
-builder.Services.AddTransient<QuangCaoXmlService>();
-builder.Services.AddSingleton<PhoneDetailXmlService>();
+// Register MongoDB NoSQL Core & Domain Services
+builder.Services.AddSingleton<MongoDbContext>();
+builder.Services.AddSingleton<AccountService>();
+builder.Services.AddSingleton<SupportChatService>();
+builder.Services.AddSingleton<BankAccountService>();
+builder.Services.AddSingleton<PhoneDetailService>();
+builder.Services.AddTransient<DienThoaiService>();
+builder.Services.AddTransient<HoaDonService>();
+builder.Services.AddTransient<QuangCaoService>();
 builder.Services.AddTransient<StockUnitService>();
 builder.Services.AddTransient<VoucherService>();
-builder.Services.AddTransient<TinTucXmlService>();
-builder.Services.AddSingleton<BankAccountXmlService>();
+builder.Services.AddTransient<TinTucService>();
+builder.Services.AddTransient<CustomerOrderService>();
 
-// Thanh toán online VNPay (TmnCode/HashSecret lấy từ user-secrets, không lưu trong appsettings.json)
+// Thanh toán online VNPay & VietQR Bank Webhook
 builder.Services.Configure<VnPayOptions>(builder.Configuration.GetSection(VnPayOptions.SectionName));
 builder.Services.Configure<BankWebhookOptions>(builder.Configuration.GetSection(BankWebhookOptions.SectionName));
 builder.Services.AddSingleton<IPaymentGateway, VnPayGateway>();
@@ -103,8 +100,17 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 
-// Generate a local, one-time setup key only when no real administrator exists.
-_ = app.Services.GetRequiredService<AccountXmlService>();
+// Khởi tạo Collections kèm $jsonSchema Validator, Indexes và Seed dữ liệu JSON mẫu khi kết nối MongoDB sẵn sàng.
+try
+{
+    var mongo = app.Services.GetRequiredService<MongoDbContext>();
+    mongo.EnsureInitialized();
+    _ = app.Services.GetRequiredService<AccountService>();
+}
+catch (Exception ex)
+{
+    app.Logger.LogWarning(ex, "Chưa thể khởi tạo MongoDB lúc mở ứng dụng. Hãy chạy `docker compose up -d` để bật MongoDB tại localhost:27017.");
+}
 
 app.MapControllerRoute(
     name: "default",

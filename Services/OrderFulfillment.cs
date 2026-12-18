@@ -1,49 +1,62 @@
-using System.Xml.Linq;
+using MongoDB.Driver;
 using QuanLyBanDienThoai.Models;
 
 namespace QuanLyBanDienThoai.Services;
 
 /// <summary>
-/// Áp dụng chuyển trạng thái đơn online lên dữ liệu thương mại (đơn, tồn kho, mã máy) trong cùng một giao dịch
-/// <see cref="PrivateXmlStore.UpdateCommerce"/>. Dùng chung cho Admin duyệt đơn COD và VNPay tự xác nhận.
+/// Áp dụng chuyển trạng thái đơn online lên các collection MongoDB (orders, products, stock_units) trong cùng khóa đồng bộ.
 /// </summary>
 public static class OrderFulfillment
 {
-    /// <summary>Kho còn đủ để xác nhận toàn bộ đơn hay không (kiểm tra trước, không thay đổi dữ liệu).</summary>
-    public static bool HasStockFor(BuyerOrder order, XElement products) => order.Items
-        .GroupBy(x => x.ProductId, StringComparer.OrdinalIgnoreCase)
-        .All(group => FindProduct(products, group.Key) is { } product && ((int?)product.Element("SoLuongTon") ?? 0) >= group.Sum(x => x.Quantity));
+    public static bool HasStockFor(MongoDbContext db, BuyerOrder order)
+    {
+        foreach (var group in order.Items.GroupBy(x => x.ProductId, StringComparer.OrdinalIgnoreCase))
+        {
+            var prod = db.Products.Find(x => x.MaSP == group.Key).FirstOrDefault();
+            if (prod == null || prod.SoLuongTon < group.Sum(x => x.Quantity)) return false;
+        }
+        return true;
+    }
 
-    /// <summary>
-    /// Xác nhận: trừ tồn và giữ mã máy. Hủy đơn đã xác nhận: hoàn tồn và giải phóng mã máy.
-    /// Ném <see cref="InvalidOperationException"/> nếu không đủ tồn – giao dịch gọi phía ngoài sẽ không được lưu.
-    /// </summary>
-    public static void Apply(XElement element, BuyerOrder order, string next, XElement products, XElement units)
+    public static void Apply(MongoDbContext db, OrderDocument doc, BuyerOrder order, string next)
     {
         if (next == "Confirmed" || (order.Status == "Confirmed" && next == "Cancelled"))
         {
+            // Kiểm tra trước toàn bộ dòng sản phẩm để không trừ dở dang nếu thiếu tồn
+            if (next == "Confirmed")
+            {
+                foreach (var group in order.Items.GroupBy(x => x.ProductId, StringComparer.OrdinalIgnoreCase))
+                {
+                    var product = db.Products.Find(x => x.MaSP == group.Key).FirstOrDefault()
+                        ?? throw new InvalidOperationException("Sản phẩm trong đơn không còn tồn tại.");
+                    if (product.SoLuongTon < group.Sum(x => x.Quantity))
+                        throw new InvalidOperationException("Kho không đủ hàng để xác nhận đơn. Hãy kiểm tra lại tồn kho.");
+                }
+            }
+
             foreach (var item in order.Items)
             {
-                var product = FindProduct(products, item.ProductId) ?? throw new InvalidOperationException("Sản phẩm trong đơn không còn tồn tại.");
-                var stock = (int?)product.Element("SoLuongTon") ?? 0;
-                var remaining = checked(stock - (next == "Confirmed" ? item.Quantity : -item.Quantity));
-                if (remaining < 0) throw new InvalidOperationException("Kho không đủ hàng để xác nhận đơn. Hãy kiểm tra lại tồn kho.");
-                product.SetElementValue("SoLuongTon", remaining);
-                if (next == "Confirmed") StockUnitService.ReserveForOrder(units, item.ProductId, item.Quantity, order.Id);
+                var delta = next == "Confirmed" ? -item.Quantity : item.Quantity;
+                var res = db.Products.UpdateOne(
+                    Builders<ProductDocument>.Filter.Eq(x => x.MaSP, item.ProductId),
+                    Builders<ProductDocument>.Update
+                        .Inc(x => x.SoLuongTon, delta)
+                        .Set(x => x.UpdatedAt, DateTime.UtcNow));
+                if (res.MatchedCount == 0)
+                    throw new InvalidOperationException("Sản phẩm trong đơn không còn tồn tại.");
+
+                if (next == "Confirmed")
+                    StockUnitService.ReserveForOrder(db, item.ProductId, item.Quantity, order.Id);
             }
         }
-        StockUnitService.UpdateOrderUnits(units, order, next);
-        AppendStatus(element, next);
+
+        StockUnitService.UpdateOrderUnits(db, order, next);
+        AppendStatus(doc, next);
     }
 
-    /// <summary>Đặt trạng thái mới và ghi mốc vào lịch sử đơn.</summary>
-    public static void AppendStatus(XElement element, string next)
+    public static void AppendStatus(OrderDocument doc, string next)
     {
-        element.SetElementValue("Status", next);
-        element.Element("History")!.Add(new XElement("Event", new XAttribute("status", next), new XAttribute("at", DateTimeOffset.UtcNow.ToString("O"))));
+        doc.Status = next;
+        doc.History.Add(new OrderHistoryDoc { Status = next, At = DateTime.UtcNow });
     }
-
-    private static XElement? FindProduct(XElement products, string productId) =>
-        products.Elements("DienThoai").FirstOrDefault(x => (string?)x.Element("MaSP") == productId);
 }
-

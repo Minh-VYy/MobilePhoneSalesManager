@@ -6,7 +6,7 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class VouchersController(VoucherService vouchers, DienThoaiXmlService phones) : Controller
+public class VouchersController(VoucherService vouchers, DienThoaiService phones) : Controller
 {
     public IActionResult Index() => View(vouchers.GetAll());
     public IActionResult Create() => View("Form", Page(new VoucherInput(), false));

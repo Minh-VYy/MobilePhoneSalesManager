@@ -1,0 +1,32 @@
+[
+  {
+    "maQC": "hero-phone-design",
+    "tieuDe": "Thiết kế flagship, trải nghiệm khác biệt",
+    "moTa": "Khám phá những mẫu điện thoại nổi bật với màn hình sống động, camera giàu chi tiết và thiết kế cao cấp.",
+    "hinhAnh": "/images/phone_hero_3d.png",
+    "thuTu": 1,
+    "thoiGianChuyenGiay": 6,
+    "dangHienThi": true,
+    "promotionCode": ""
+  },
+  {
+    "maQC": "hero-next-gen-chip",
+    "tieuDe": "Sức mạnh xử lý thế hệ mới",
+    "moTa": "Tìm hiểu công nghệ chip 3 nm, hiệu năng AI và khả năng tiết kiệm năng lượng trên smartphone hiện đại.",
+    "hinhAnh": "/images/phone_exploded_chipset.png",
+    "thuTu": 2,
+    "thoiGianChuyenGiay": 6,
+    "dangHienThi": true,
+    "promotionCode": ""
+  },
+  {
+    "maQC": "hero-color-stories",
+    "tieuDe": "Mỗi sắc màu, một cá tính",
+    "moTa": "Cùng xem những lựa chọn màu sắc và vật liệu đang tạo nên xu hướng thiết kế điện thoại mới.",
+    "hinhAnh": "/images/phone_color_variants.png",
+    "thuTu": 3,
+    "thoiGianChuyenGiay": 7,
+    "dangHienThi": true,
+    "promotionCode": ""
+  }
+]

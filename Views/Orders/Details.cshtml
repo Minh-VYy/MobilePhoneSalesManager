@@ -1,7 +1,7 @@
 @model BuyerOrder
 @using System.Globalization
 @using System.Text.Json
-@inject QuanLyBanDienThoai.Services.BankAccountXmlService BankAccounts
+@inject QuanLyBanDienThoai.Services.BankAccountService BankAccounts
 @{
     var admin = User.IsInRole("Admin");
     ViewData["Title"] = "Đơn hàng " + Model.Id;

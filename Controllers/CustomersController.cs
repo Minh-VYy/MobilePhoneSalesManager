@@ -6,7 +6,7 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class CustomersController(AccountXmlService accounts, CustomerOrderService orders, SupportChatService chat) : Controller
+public class CustomersController(AccountService accounts, CustomerOrderService orders, SupportChatService chat) : Controller
 {
     public IActionResult Index()
     {

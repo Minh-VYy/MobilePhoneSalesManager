@@ -8,7 +8,7 @@ using QuanLyBanDienThoai.Services.Payments;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class BankAccountsController(BankAccountXmlService bankAccounts, IOptions<BankWebhookOptions> webhookOptions, IWebHostEnvironment env) : Controller
+public class BankAccountsController(BankAccountService bankAccounts, IOptions<BankWebhookOptions> webhookOptions, IWebHostEnvironment env) : Controller
 {
     public IActionResult Index()
     {
@@ -29,7 +29,7 @@ public class BankAccountsController(BankAccountXmlService bankAccounts, IOptions
     public IActionResult Create()
     {
         ViewBag.IsEdit = false;
-        ViewBag.Banks = BankAccountXmlService.SupportedBanks;
+        ViewBag.Banks = BankAccountService.SupportedBanks;
         return View("Form", new BankAccountInput
         {
             BankCode = "MB",
@@ -46,7 +46,7 @@ public class BankAccountsController(BankAccountXmlService bankAccounts, IOptions
         if (item == null) return NotFound();
 
         ViewBag.IsEdit = true;
-        ViewBag.Banks = BankAccountXmlService.SupportedBanks;
+        ViewBag.Banks = BankAccountService.SupportedBanks;
         return View("Form", new BankAccountInput
         {
             Id = item.Id,
@@ -68,7 +68,7 @@ public class BankAccountsController(BankAccountXmlService bankAccounts, IOptions
     {
         bool isEdit = !string.IsNullOrWhiteSpace(input.Id);
         ViewBag.IsEdit = isEdit;
-        ViewBag.Banks = BankAccountXmlService.SupportedBanks;
+        ViewBag.Banks = BankAccountService.SupportedBanks;
 
         if (!ModelState.IsValid)
         {

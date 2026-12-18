@@ -1,0 +1,32 @@
+[
+  {
+    "id": "BANK-MB-01",
+    "bankCode": "MB",
+    "bankName": "MB Bank (Ngân hàng Quân đội)",
+    "bin": "970422",
+    "accountNumber": "0343671496",
+    "accountName": "PHONESTORE VIET NAM",
+    "branch": "Chi nhánh Đà Nẵng",
+    "label": "Tài khoản MB Bank chính nhận thanh toán QR",
+    "qrTemplate": "compact2",
+    "customQrImage": "",
+    "isDefault": true,
+    "isActive": true,
+    "createdAt": "2026-12-17T14:08:00.0000000+00:00"
+  },
+  {
+    "id": "BANK-VCB-02",
+    "bankCode": "VCB",
+    "bankName": "Vietcombank (Ngoại thương Việt Nam)",
+    "bin": "970436",
+    "accountNumber": "1012345678",
+    "accountName": "PHONESTORE VIET NAM",
+    "branch": "Chi nhánh Hải Châu",
+    "label": "Tài khoản dự phòng Vietcombank",
+    "qrTemplate": "compact2",
+    "customQrImage": "",
+    "isDefault": false,
+    "isActive": true,
+    "createdAt": "2026-12-17T14:09:00.0000000+00:00"
+  }
+]

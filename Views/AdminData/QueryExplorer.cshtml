@@ -1,0 +1,112 @@
+@model MongoQueryExplorerViewModel
+@{
+    ViewData["Title"] = "MongoDB Query & Aggregation Explorer";
+}
+<header class="overview-heading">
+    <div>
+        <p class="overview-eyebrow">CSDL Phi quan hệ · MongoDB Query &amp; Aggregation Pipeline Engine</p>
+        <h1>Trình truy vấn MongoDB trực tiếp</h1>
+        <p>Thực thi câu truy vấn <code>find()</code> (<code>$gte</code>, <code>$lt</code>, <code>$regex</code>, dot notation) và <code>aggregate()</code> (<code>$match</code>, <code>$group</code>, <code>$unwind</code>, <code>$lookup</code>, <code>$sort</code>, <code>$project</code>) trực tiếp trên MongoDB.</p>
+    </div>
+    <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> CSDL MongoDB</a>
+</header>
+
+<section class="admin-card" style="margin-bottom: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>1. Bộ 10 câu truy vấn &amp; Aggregation Pipeline mẫu</h2>
+            <p>Nhấn chọn bất kỳ truy vấn nào bên dưới để chạy ngay trực tiếp trên MongoDB và xem kết quả JSON.</p>
+        </div>
+    </header>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:10px;">
+        @foreach (var p in Model.Presets)
+        {
+            var isCurrent = string.Equals(Model.CollectionName, p.CollectionName, StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(Model.Mode, p.Mode, StringComparison.OrdinalIgnoreCase)
+                            && string.Equals(Model.QueryJson.Trim(), p.QueryJson.Trim(), StringComparison.Ordinal);
+            <a asp-action="QueryExplorer" asp-route-preset="@p.Id"
+               class="admin-function-link" style="@(isCurrent ? "border-color: var(--accent-primary, #2563EB); box-shadow: 0 0 0 1px var(--accent-primary, #2563EB);" : "")">
+                <i class="fa-solid @(p.Mode == "aggregate" ? "fa-layer-group" : "fa-bolt")" aria-hidden="true"></i>
+                <span>
+                    <b>@p.Id · [@p.Mode.ToUpperInvariant()] @p.Purpose</b>
+                    <small style="font-family: var(--font-family-mono);">db.@p.CollectionName.@(p.Mode)(...)</small>
+                </span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="admin-card" style="margin-bottom: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>2. Soạn truy vấn MongoDB tùy chỉnh</h2>
+            <p>Chọn Collection, chế độ <code>find</code> (JSON object <code>{ ... }</code>) hoặc <code>aggregate</code> (JSON array <code>[ ... ]</code>) và bấm thực thi.</p>
+        </div>
+    </header>
+    <form asp-action="QueryExplorer" method="get" class="admin-form-grid">
+        <div class="admin-form-field">
+            <label for="mqCollection">Collection nguồn</label>
+            <select id="mqCollection" name="collection" class="form-input">
+                @foreach (var col in Model.Collections)
+                {
+                    if (string.Equals(Model.CollectionName, col.CollectionName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        <option value="@col.CollectionName" selected>@col.DisplayName (db.@col.CollectionName)</option>
+                    }
+                    else
+                    {
+                        <option value="@col.CollectionName">@col.DisplayName (db.@col.CollectionName)</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="admin-form-field">
+            <label for="mqMode">Chế độ thực thi</label>
+            <select id="mqMode" name="mode" class="form-input">
+                @if (Model.Mode == "aggregate")
+                {
+                    <option value="find">Find Filter — db.col.find({ ... })</option>
+                    <option value="aggregate" selected>Aggregation Pipeline — db.col.aggregate([ ... ])</option>
+                }
+                else
+                {
+                    <option value="find" selected>Find Filter — db.col.find({ ... })</option>
+                    <option value="aggregate">Aggregation Pipeline — db.col.aggregate([ ... ])</option>
+                }
+            </select>
+        </div>
+        <div class="admin-form-field admin-form-field--full">
+            <label for="mqQuery">Nội dung JSON (Filter hoặc Pipeline Stages)</label>
+            <textarea id="mqQuery" name="query" rows="7" class="form-textarea" style="font-family:var(--font-family-mono); font-size:13px;">@Model.QueryJson</textarea>
+        </div>
+        <div class="admin-form-field admin-form-field--full">
+            <button type="submit" class="btn-saas btn-saas-primary"><i class="fa-solid fa-play" aria-hidden="true"></i> Thực thi truy vấn MongoDB</button>
+        </div>
+    </form>
+</section>
+
+<section class="admin-card">
+    <header class="overview-section-heading">
+        <div>
+            <h2>3. Kết quả từ <code>db.@Model.CollectionName.@(Model.Mode)(...)</code></h2>
+            <p>@(Model.Success ? Model.ResultSummary : "Không thể thực thi truy vấn MongoDB.")</p>
+        </div>
+        <span class="inventory-stock @(Model.Success ? "" : "is-empty")">@(Model.Success ? $"{Model.ResultCount} docs · {Model.ElapsedMs} ms" : "Lỗi truy vấn")</span>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="admin-feedback admin-feedback--error" role="alert">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+            <span>@Model.ErrorMessage</span>
+        </div>
+    }
+    else if (Model.ResultDocumentsJson.Count == 0)
+    {
+        <p class="admin-muted">Không tìm thấy document nào khớp với điều kiện truy vấn.</p>
+    }
+    else
+    {
+        <textarea class="form-textarea" rows="18" readonly style="font-family:var(--font-family-mono); font-size:12.5px; white-space:pre; overflow-x:auto;">[@("\n" + string.Join(",\n", Model.ResultDocumentsJson) + "\n")]</textarea>
+    }
+</section>

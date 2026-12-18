@@ -3,27 +3,7 @@
     ViewData["Title"] = !string.IsNullOrWhiteSpace(Model.Keyword) ? "Kết quả tìm kiếm" : Model.Category == "IPHONE" ? "Điện thoại iPhone" : Model.Category == "ANDROID" ? "Điện thoại Android đề xuất" : "Tìm sản phẩm";
     Layout = ViewBag.IsAdmin == true ? "_Layout" : "_LayoutUser";
     
-    // Dynamic XPath expression query preview
-    string xpathQuery = "//DienThoai";
-    List<string> xpathConditions = new List<string>();
-
-    if (!string.IsNullOrEmpty(Model.Keyword))
-    {
-        xpathConditions.Add($"contains(translate(TenSP, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '{Model.Keyword.ToLower()}')");
-    }
-    if (!string.IsNullOrEmpty(Model.MaHang) && Model.MaHang != "ALL")
-    {
-        xpathConditions.Add($"MaHang='{Model.MaHang}'");
-    }
-    if (Model.MaxGia.HasValue)
-    {
-        xpathConditions.Add($"GiaBan <= {Model.MaxGia.Value}");
-    }
-    if (Model.MinGia.HasValue)
-    {
-        xpathConditions.Add($"GiaBan >= {Model.MinGia.Value}");
-    }
-
+    // Bộ lọc MongoDB Find động theo hãng, khoảng giá và từ khóa
     string currentBrand = string.IsNullOrWhiteSpace(Model.MaHang) ? "ALL" : Model.MaHang.ToUpperInvariant();
     var catalogBrands = (ViewBag.AllItems as List<QuanLyBanDienThoai.Models.DienThoaiModel> ?? new List<QuanLyBanDienThoai.Models.DienThoaiModel>())
         .Where(phone => Model.Category == "ALL" || (Model.Category == "IPHONE"
@@ -33,11 +13,6 @@
         .Select(group => new { Id = group.Key, Name = group.First().TenHang })
         .OrderBy(brand => brand.Name)
         .ToList();
-
-    if (xpathConditions.Count > 0)
-    {
-        xpathQuery += "[" + string.Join(" and ", xpathConditions) + "]";
-    }
 
 
 }

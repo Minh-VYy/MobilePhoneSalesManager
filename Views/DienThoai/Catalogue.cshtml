@@ -1,0 +1,107 @@
+@model List<QuanLyBanDienThoai.Models.DienThoaiModel>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Báo cáo danh mục MongoDB";
+    var selectedBrand = (string)(ViewBag.MaHang ?? "");
+    var keyword = (string)(ViewBag.TuKhoa ?? "");
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var brands = new (string Code, string Name)[]
+    {
+        ("", "Tất cả thương hiệu"),
+        ("APPLE", "Apple (iPhone)"),
+        ("SAMSUNG", "Samsung"),
+        ("XIAOMI", "Xiaomi"),
+        ("OPPO", "OPPO"),
+        ("GOOGLE", "Google Pixel"),
+        ("GAMING", "ASUS / Gaming"),
+        ("SONY", "Sony")
+    };
+    var totalStock = Model.Sum(x => x.SoLuongTon);
+    var totalValue = Model.Sum(x => x.GiaBan * x.SoLuongTon);
+}
+<header class="overview-heading no-print">
+    <div>
+        <p class="overview-eyebrow">CSDL Phi quan hệ · MongoDB Collection <code>products</code></p>
+        <h1>Báo cáo danh mục sản phẩm</h1>
+        <p>Truy vấn trực tiếp từ collection <code>products</code> bằng bộ lọc động MongoDB (<code>FilterDefinition</code> + <code>$regex</code>) kèm tổng hợp tồn kho.</p>
+    </div>
+    <div class="overview-heading-actions">
+        <a asp-controller="AdminData" asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> CSDL MongoDB</a>
+        <button type="button" onclick="window.print()" class="btn-saas btn-saas-primary"><i class="fa-solid fa-print" aria-hidden="true"></i> In danh mục</button>
+    </div>
+</header>
+
+<section class="admin-card no-print" style="margin-bottom: 16px;">
+    <form asp-action="Catalogue" method="get" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+        <div style="min-width:200px;">
+            <label for="catMaHang" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Lọc theo <code>maHang</code></label>
+            <select id="catMaHang" name="maHang" class="form-input">
+                @foreach (var b in brands)
+                {
+                    if (string.Equals(selectedBrand, b.Code, StringComparison.OrdinalIgnoreCase))
+                    {
+                        <option value="@b.Code" selected>@b.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@b.Code">@b.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div style="flex:1; min-width:240px;">
+            <label for="catTuKhoa" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Tìm kiếm <code>$regex</code> (tên máy, mã SP, chip…)</label>
+            <input id="catTuKhoa" name="tuKhoa" type="search" value="@keyword" class="form-input" placeholder="Ví dụ: Pro Max, Snapdragon, Titan…" />
+        </div>
+        <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn-saas btn-saas-primary"><i class="fa-solid fa-filter" aria-hidden="true"></i> Lọc MongoDB</button>
+            @if (!string.IsNullOrEmpty(selectedBrand) || !string.IsNullOrEmpty(keyword))
+            {
+                <a asp-action="Catalogue" class="btn-saas btn-saas-secondary">Đặt lại</a>
+            }
+        </div>
+    </form>
+</section>
+
+<section class="admin-card">
+    <header class="overview-section-heading">
+        <div>
+            <h2>Danh mục sản phẩm PhoneStore (@Model.Count phiên bản)</h2>
+            <p>Tổng tồn kho: <strong>@totalStock.ToString("N0", vi) máy</strong> · Tổng giá trị kho: <strong>@totalValue.ToString("N0", vi) ₫</strong></p>
+        </div>
+    </header>
+    <div class="admin-table-scroll">
+        <table class="admin-data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sản phẩm &amp; Mã SKU</th>
+                    <th>Hãng</th>
+                    <th>Cấu hình (Embedded <code>thongSo</code>)</th>
+                    <th style="text-align:right;">Giá bán</th>
+                    <th style="text-align:center;">Tồn kho</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    var p = Model[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>
+                            <strong>@p.TenSP</strong><br />
+                            <small class="admin-muted" style="font-family:var(--font-family-mono);">@p.MaSP</small>
+                        </td>
+                        <td>@p.TenHang</td>
+                        <td>
+                            <small>@p.ThongSo.RAM · @p.ThongSo.BoNhoTrong</small><br />
+                            <small class="admin-muted">@p.ThongSo.Chip · @p.ThongSo.ManHinh</small>
+                        </td>
+                        <td style="text-align:right; font-weight:600;">@p.GiaBan.ToString("N0", vi) ₫</td>
+                        <td style="text-align:center;"><span class="inventory-stock @(p.SoLuongTon <= 0 ? "is-empty" : "")">@p.SoLuongTon</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

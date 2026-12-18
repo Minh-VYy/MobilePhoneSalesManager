@@ -14,7 +14,7 @@ namespace QuanLyBanDienThoai.Controllers;
 public class PaymentController(
     PaymentService payments,
     CustomerOrderService orders,
-    BankAccountXmlService bankAccounts,
+    BankAccountService bankAccounts,
     IOptions<VnPayOptions> vnPay) : Controller
 {
     /// <summary>VNPay yêu cầu phản hồi IPN đúng tên thuộc tính "RspCode"/"Message" (không đổi sang camelCase).</summary>

@@ -6,7 +6,7 @@
 
 <header class="overview-heading">
     <div>
-        <p class="overview-eyebrow">Thanh toán chuyển khoản · VietQR XML</p>
+        <p class="overview-eyebrow">Thanh toán chuyển khoản · VietQR MongoDB</p>
         <h1>Tài khoản QR nhận thanh toán (@activeCount/@Model.Count đang bật)</h1>
         <p>Thêm nhiều tài khoản ngân hàng của riêng bạn để tự động sinh mã <strong>VietQR động</strong> (tự điền số tiền &amp; nội dung) hoặc dùng ảnh QR cá nhân cho cả <strong>Đơn hàng Online</strong> và <strong>Bán hàng tại quầy POS</strong>.</p>
     </div>
@@ -16,7 +16,7 @@
 <div class="admin-notice">
     <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
     <div>
-        <b>Dữ liệu lưu chuẩn XML (<code>Data/BankAccounts.xml</code> · kiểm định <code>BankAccounts.xsd</code>).</b>
+        <b>Dữ liệu lưu trong MongoDB (collection <code>bank_accounts</code> · kiểm định <code>$jsonSchema</code>).</b>
         <p>Mọi tài khoản đang bật sẽ xuất hiện để khách hàng (khi đặt đơn online) và thu ngân (tại quầy POS) chọn nhanh khi chuyển khoản. Bạn có thể bấm <strong>Sửa</strong> tài khoản mẫu hoặc <strong>Thêm tài khoản mới</strong> nhập đúng STK ngân hàng thật của mình để quét thử ngay trên app ngân hàng.</p>
     </div>
 </div>

@@ -1,0 +1,136 @@
+@model MongoToolsViewModel
+@{
+    ViewData["Title"] = "Công cụ MongoDB · Seed, JSON & mongosh";
+}
+<header class="overview-heading">
+    <div>
+        <p class="overview-eyebrow">CSDL Phi quan hệ · Quản trị &amp; Chuyển đổi JSON / mongosh</p>
+        <h1>Công cụ MongoDB · Seed, JSON &amp; Script <code>mongosh</code></h1>
+        <p>Kiểm tra kết nối trực tiếp MongoDB (<code>@Model.ConnectionUri</code>), áp dụng <code>$jsonSchema</code> + Indexes, nạp dữ liệu mẫu từ JSON và tải kịch bản <code>.js</code> chạy trên <strong>MongoDB Compass</strong>.</p>
+    </div>
+    <div class="overview-heading-actions">
+        <a asp-action="DownloadMongoshScript" class="btn-saas btn-saas-primary"><i class="fa-solid fa-file-code" aria-hidden="true"></i> Tải script mongosh (.js)</a>
+        <a asp-action="Index" class="btn-saas btn-saas-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> CSDL MongoDB</a>
+    </div>
+</header>
+
+<section class="admin-card" style="margin-bottom: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>1. Kết nối trực tiếp, Khởi tạo <code>$jsonSchema</code> &amp; Seed dữ liệu</h2>
+            <p>Database đang kết nối: <code>@Model.DatabaseName</code> · Chuỗi kết nối: <code>@Model.ConnectionUri</code></p>
+        </div>
+        @if (Model.ActionResult != null)
+        {
+            <span class="inventory-stock @(Model.ActionResult.Success ? "" : "is-empty")">@(Model.ActionResult.Success ? "Thành công" : "Có lỗi")</span>
+        }
+    </header>
+
+    <form method="post" style="display:flex; flex-wrap:wrap; gap:10px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="collection" value="@Model.SelectedCollection" />
+        <button type="submit" formaction="@Url.Action("TestConnection")" class="btn-saas btn-saas-secondary">
+            <i class="fa-solid fa-plug" aria-hidden="true"></i> Kiểm tra kết nối (Ping MongoDB)
+        </button>
+        <button type="submit" formaction="@Url.Action("ApplySchemasAndSeed", new { overwrite = false })" class="btn-saas btn-saas-primary">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Áp dụng $jsonSchema + Indexes &amp; Seed nếu trống
+        </button>
+        <button type="submit" formaction="@Url.Action("ApplySchemasAndSeed", new { overwrite = true })" class="btn-saas btn-saas-secondary"
+                onclick="return confirm('Khôi phục toàn bộ dữ liệu mẫu từ Data/Seed/*.json vào MongoDB? Dữ liệu tài khoản vẫn được giữ nguyên.')">
+            <i class="fa-solid fa-rotate" aria-hidden="true"></i> Nạp lại dữ liệu mẫu từ JSON
+        </button>
+    </form>
+
+    @if (Model.ActionResult != null)
+    {
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-default);">
+            <p style="font-size: 13.5px; margin: 0 0 8px;">
+                <strong>[@Model.ActionResult.ActionName]</strong> @Model.ActionResult.Message
+            </p>
+            @if (!string.IsNullOrWhiteSpace(Model.ActionResult.ServerInfo))
+            {
+                <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 10px;"><code>@Model.ActionResult.ServerInfo</code></p>
+            }
+            @if (Model.ActionResult.Collections is { Count: > 0 })
+            {
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    @foreach (var item in Model.ActionResult.Collections)
+                    {
+                        <span class="inventory-stock" style="font-family:var(--font-family-mono); font-size:12px;">db.@item.CollectionName: @item.DocumentCount docs</span>
+                    }
+                </div>
+            }
+        </div>
+    }
+</section>
+
+<section class="admin-card" style="margin-bottom: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>2. Chọn Collection để Xem trước / Export / Import JSON</h2>
+            <p>Dữ liệu Import sẽ được MongoDB kiểm định trực tiếp bằng <code>$jsonSchema</code> Validator.</p>
+        </div>
+    </header>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        @foreach (var c in Model.Collections.Where(x => x.AllowDownload))
+        {
+            var active = string.Equals(Model.SelectedCollection, c.CollectionName, StringComparison.OrdinalIgnoreCase);
+            <a asp-action="MongoTools" asp-route-collection="@c.CollectionName" class="btn-saas @(active ? "btn-saas-primary" : "btn-saas-secondary")">
+                <i class="fa-solid fa-database" aria-hidden="true"></i> @c.DisplayName (<code>@c.CollectionName</code>)
+            </a>
+        }
+    </div>
+</section>
+
+<div class="admin-data-grid">
+    <section class="admin-card">
+        <header class="overview-section-heading">
+            <div>
+                <h2>3. Xem trước JSON (<code>db.@Model.SelectedCollection</code> · 5 docs đầu)</h2>
+                <p>Tải toàn bộ Collection dưới dạng tệp JSON chuẩn MongoDB Compass.</p>
+            </div>
+        </header>
+        <textarea class="form-textarea" rows="15" readonly style="font-family:var(--font-family-mono); font-size:12px; white-space:pre; overflow-x:auto;">@Model.CollectionJsonPreview</textarea>
+        <footer class="admin-panel-footer" style="margin-top:12px;">
+            <a asp-action="Download" asp-route-id="@Model.SelectedCollection" class="btn-saas btn-saas-primary"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Tải toàn bộ @(Model.SelectedCollection).json</a>
+        </footer>
+    </section>
+
+    <section class="admin-card">
+        <header class="overview-section-heading">
+            <div>
+                <h2>4. Nạp JSON vào <code>db.@Model.SelectedCollection</code></h2>
+                <p>Tải tệp <code>.json</code> (mảng <code>[ { ... } ]</code>) hoặc dán trực tiếp để upsert / thay thế.</p>
+            </div>
+        </header>
+        <form asp-action="ImportJson" method="post" enctype="multipart/form-data" class="admin-form-grid">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="collection" value="@Model.SelectedCollection" />
+            <div class="admin-form-field admin-form-field--full">
+                <label for="jsonFileInput">Chọn tệp .json (tùy chọn)</label>
+                <input id="jsonFileInput" name="jsonFile" type="file" accept=".json" class="form-input" />
+            </div>
+            <div class="admin-form-field admin-form-field--full">
+                <label for="jsonPasteInput">Hoặc dán mảng JSON Documents</label>
+                <textarea id="jsonPasteInput" name="jsonContent" rows="8" class="form-textarea" style="font-family:var(--font-family-mono); font-size:12px;" placeholder='[ { "_id": "...", ... } ]'></textarea>
+            </div>
+            <label class="admin-check-field admin-form-field--full">
+                <input type="checkbox" name="replaceExisting" value="true" />
+                Xóa dữ liệu cũ trong <code>@Model.SelectedCollection</code> trước khi nạp (mặc định là Upsert theo <code>_id</code>)
+            </label>
+            <div class="admin-form-field admin-form-field--full">
+                <button type="submit" class="btn-saas btn-saas-primary"><i class="fa-solid fa-upload" aria-hidden="true"></i> Nạp JSON vào MongoDB</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<section class="admin-card" style="margin-top: 18px;">
+    <header class="overview-section-heading">
+        <div>
+            <h2>5. Kịch bản <code>mongosh</code> / MongoDB Compass (<code>PhoneStore_MongoDB.js</code>)</h2>
+            <p>Chứa toàn bộ lệnh <code>createCollection</code> kèm <code>$jsonSchema</code>, <code>createIndex</code> và 10 câu lệnh truy vấn/Aggregation để chạy demo trực tiếp trên MongoDB Compass.</p>
+        </div>
+    </header>
+    <textarea class="form-textarea" rows="16" readonly style="font-family:var(--font-family-mono); font-size:12px; white-space:pre; overflow-x:auto;">@Model.GeneratedMongoshScript</textarea>
+</section>

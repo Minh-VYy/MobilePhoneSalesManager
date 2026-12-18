@@ -1,6 +1,6 @@
 @inject QuanLyBanDienThoai.Services.CustomerOrderService AdminOrders
 @inject QuanLyBanDienThoai.Services.SupportChatService AdminChat
-@inject QuanLyBanDienThoai.Services.DienThoaiXmlService AdminPhones
+@inject QuanLyBanDienThoai.Services.DienThoaiService AdminPhones
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
@@ -26,7 +26,7 @@
         new { Group = "Cửa hàng", Controller = "TinTuc", Action = "Manage", Text = "Tin tức công nghệ", Icon = "fa-newspaper", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Vouchers", Action = "Index", Text = "Mã & thẻ giảm giá", Icon = "fa-ticket", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "BankAccounts", Action = "Index", Text = "Tài khoản QR ngân hàng", Icon = "fa-qrcode", Badge = 0 },
-        new { Group = "Cửa hàng", Controller = "AdminData", Action = "Index", Text = "Dữ liệu hệ thống", Icon = "fa-database", Badge = 0 },
+        new { Group = "Cửa hàng", Controller = "AdminData", Action = "Index", Text = "CSDL MongoDB", Icon = "fa-database", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Account", Action = "Profile", Text = "Tài khoản quản trị", Icon = "fa-user", Badge = 0 },
         new { Group = "Cửa hàng", Controller = "Account", Action = "ChangePassword", Text = "Đổi mật khẩu", Icon = "fa-key", Badge = 0 }
     };

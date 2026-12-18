@@ -6,7 +6,7 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize(Roles = "Admin"), ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class StockUnitsController(StockUnitService units, DienThoaiXmlService phones) : Controller
+public class StockUnitsController(StockUnitService units, DienThoaiService phones) : Controller
 {
     public IActionResult Index(string? productId = null) => View(Page(new RegisterStockUnitInput { ProductId = productId ?? "" }));
     [HttpPost, ValidateAntiForgeryToken]

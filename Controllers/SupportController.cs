@@ -11,7 +11,7 @@ using QuanLyBanDienThoai.Services;
 namespace QuanLyBanDienThoai.Controllers;
 
 [Authorize, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class SupportController(SupportChatService chat, AccountXmlService accounts, DienThoaiXmlService phones, PhoneDetailXmlService details, CustomerOrderService orders) : Controller
+public class SupportController(SupportChatService chat, AccountService accounts, DienThoaiService phones, PhoneDetailService details, CustomerOrderService orders) : Controller
 {
     private bool IsAdmin => User.IsInRole("Admin");
     private string AccountId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -30,7 +30,7 @@ public class SupportController(SupportChatService chat, AccountXmlService accoun
         var id = ConversationId(conversationId);
         if (string.IsNullOrEmpty(id) || after < 0 || before <= 0) return BadRequest();
         if (IsAdmin && !chat.Exists(id)) return NotFound();
-        lock (PrivateXmlStore.Gate)
+        lock (MongoDbContext.SyncLock)
         {
             var state = chat.State(id);
             var ownerOrders = orders.GetAll(id);
@@ -49,7 +49,7 @@ public class SupportController(SupportChatService chat, AccountXmlService accoun
             return BadRequest(new { error = "Chọn cuộc trò chuyện và nhập tin nhắn từ 1 đến 2.000 ký tự." });
         try
         {
-            lock (PrivateXmlStore.Gate)
+            lock (MongoDbContext.SyncLock)
             {
                 var message = chat.Send(id, User.FindFirstValue("DisplayName") ?? User.Identity!.Name!, IsAdmin, text, clientId, CurrentContext(chat.State(id), id), contextVersion);
                 return Json(new { conversationId = id, message = message with { Context = VisibleMessageContext(message.Context, orders.GetAll(id)) } });
@@ -65,7 +65,7 @@ public class SupportController(SupportChatService chat, AccountXmlService accoun
         if (string.IsNullOrEmpty(id) || (IsAdmin && !chat.Exists(id)) || kind is not ("Product" or "Order")) return BadRequest();
         keyword = (keyword ?? "").Trim();
         if (keyword.Length > 100) return BadRequest();
-        lock (PrivateXmlStore.Gate)
+        lock (MongoDbContext.SyncLock)
         {
             var items = kind == "Product"
                 ? phones.GetAll().Where(x => string.IsNullOrEmpty(keyword) || (x.TenSP + " " + x.MaSP + " " + x.TenHang).Contains(keyword, StringComparison.OrdinalIgnoreCase))
@@ -82,7 +82,7 @@ public class SupportController(SupportChatService chat, AccountXmlService accoun
     {
         var id = ConversationId(conversationId);
         if (string.IsNullOrEmpty(id) || (IsAdmin && !chat.Exists(id)) || kind is not ("Product" or "Order" or "Clear") || !Guid.TryParse(clientId, out _) || referenceId?.Length > 100) return BadRequest();
-        lock (PrivateXmlStore.Gate)
+        lock (MongoDbContext.SyncLock)
         {
             var context = kind == "Clear" ? null : ResolveContext(kind, referenceId ?? "", id);
             if (kind != "Clear" && context == null) return NotFound(new { error = "Không tìm thấy sản phẩm hoặc đơn hàng đang xử lý của khách trong cuộc trò chuyện này. Không thể chọn đơn đã giao hoặc đã hủy." });

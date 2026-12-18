@@ -7,9 +7,9 @@ namespace QuanLyBanDienThoai.Controllers
 {
     public class TinTucController : Controller
     {
-        private readonly TinTucXmlService _tinTucService;
+        private readonly TinTucService _tinTucService;
 
-        public TinTucController(TinTucXmlService tinTucService)
+        public TinTucController(TinTucService tinTucService)
         {
             _tinTucService = tinTucService;
         }

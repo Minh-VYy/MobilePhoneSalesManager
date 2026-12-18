@@ -2,7 +2,7 @@
 @using System.Text.Json
 @{
     var isEdit = (bool)(ViewBag.IsEdit ?? false);
-    var banks = ViewBag.Banks as IReadOnlyList<BankCatalogItem> ?? QuanLyBanDienThoai.Services.BankAccountXmlService.SupportedBanks;
+    var banks = ViewBag.Banks as IReadOnlyList<BankCatalogItem> ?? QuanLyBanDienThoai.Services.BankAccountService.SupportedBanks;
     ViewData["Title"] = isEdit ? "Chỉnh sửa tài khoản QR" : "Thêm tài khoản QR ngân hàng";
 }
 
@@ -20,7 +20,7 @@
         <header class="overview-section-heading">
             <div>
                 <h2>Thông tin tài khoản nhận tiền</h2>
-                <p>Hệ thống lưu vào <code>Data/BankAccounts.xml</code> và kiểm chuẩn XSD trước khi lưu.</p>
+                <p>Hệ thống lưu trực tiếp vào MongoDB collection <code>bank_accounts</code> và kiểm chuẩn <code>$jsonSchema</code> trước khi lưu.</p>
             </div>
         </header>
 
