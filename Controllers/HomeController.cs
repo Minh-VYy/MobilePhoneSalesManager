@@ -27,7 +27,11 @@ public class HomeController : Controller
     public IActionResult Index()
     {
         var ads = _quangCaoService.GetActive();
-        var viewModel = new HomeIndexViewModel(_dienThoaiService.GetAll())
+        // Keep payment test SKUs accessible by direct link, outside the public showcase and its filters.
+        var products = _dienThoaiService.GetAll()
+            .Where(p => !p.MaSP.StartsWith("DEMO-", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        var viewModel = new HomeIndexViewModel(products)
         {
             QuangCao = ads,
             Promotions = ads.Any(ad => !string.IsNullOrWhiteSpace(ad.PromotionCode))

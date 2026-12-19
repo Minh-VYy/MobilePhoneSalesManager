@@ -156,13 +156,14 @@
         img.addEventListener('error', replace, { once: true });
         if (img.complete && !img.naturalWidth) replace();
     });
-    document.querySelectorAll('.show-picture img, .brand-row img, .fd-mega img').forEach(img => {
+    document.querySelectorAll('.show-picture img, .ink-parchment-frame img, .brand-row img, .fd-mega img').forEach(img => {
         function sizeImage() {
             if (img.naturalWidth === 300 && img.naturalHeight === 169) img.classList.add('is-padded');
         }
         function unavailable() {
+            if (img.hidden) return;
             img.hidden = true;
-            if (img.closest('.show-picture')) {
+            if (img.closest('.show-picture, .ink-parchment-frame')) {
                 const notice = document.createElement('small');
                 notice.textContent = 'Đang cập nhật ảnh';
                 img.parentElement.append(notice);

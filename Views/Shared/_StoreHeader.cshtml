@@ -2,148 +2,108 @@
     var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
     var act = ViewContext.RouteData.Values["action"]?.ToString();
 }
-    <header class="atd-modern-wrapper" id="site-header">
-        <div class="atd-modern__aurora" aria-hidden="true"></div>
-        <nav class="atd-modern__bar" aria-label="Điều hướng chính">
-            <!-- Brand Left (PhoneStore Ink Edition SVG Wordmark) -->
-            <a asp-controller="Home" asp-action="Index" class="atd-modern__brand ps-ink-wordmark" title="PhoneStore — Trang chủ">
-                <svg viewBox="0 0 42 42" aria-hidden="true" fill="currentColor"><path d="M1 36 14 6h17c13 0 11 20-2 20h-9l3-7h5c5 0 6-6 2-6H19L9 36Z"/><path class="logo-seal" fill="#b83221" d="M13 36 22 16h5l-9 20Z"/></svg>
-                <span>Phone<b>Store</b></span>
-            </a>
+<header class="ink-store-header" id="site-header">
+    <nav class="ink-store-menu" aria-label="Điều hướng cửa hàng">
+        <a asp-controller="Home" asp-action="Index" class="ink-store-logo" aria-label="PhoneStore — Trang chủ">
+            <partial name="_BrandLogo" model="@((string?)null)" />
+        </a>
 
-            <!-- Streamlined Flagship Navigation Dock -->
-            <div class="atd-modern__dock ps-nav-new ps-nav-flagship" aria-label="Danh mục và công cụ">
-                <button type="button" class="ps-nav-item ps-nav-pill fd-trigger" id="fd-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="fd-mega">
-                    <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
-                    <span>Danh mục</span>
-                    <i class="fa-solid fa-chevron-down ps-nav-caret" aria-hidden="true"></i>
-                </button>
+        <button type="button" class="ink-nav-trigger fd-trigger" id="fd-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="fd-mega">
+            <span>Danh mục</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
 
-                <form class="ps-nav-search" method="get" asp-controller="DienThoai" asp-action="Index" role="search">
-                    <input type="hidden" name="category" value="ALL" />
-                    <input type="search" name="keyword" placeholder="Tìm iPhone, Samsung, chip..." aria-label="Tìm sản phẩm" />
-                    <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+        <a asp-controller="Promotions" asp-action="Index" class="ink-nav-link ink-wide @(ctrl == "Promotions" ? "is-active" : "")" aria-current="@(ctrl == "Promotions" ? "page" : null)">Ưu đãi</a>
+        <a asp-controller="TinTuc" asp-action="Index" class="ink-nav-link ink-wide @(ctrl == "TinTuc" ? "is-active" : "")" aria-current="@(ctrl == "TinTuc" ? "page" : null)">Tin tức</a>
+        <a asp-controller="Home" asp-action="Policies" class="ink-nav-link ink-wide @(ctrl == "Home" && act == "Policies" ? "is-active" : "")" aria-current="@(ctrl == "Home" && act == "Policies" ? "page" : null)">Bảo hành</a>
+        <a asp-controller="Orders" asp-action="Index" class="ink-nav-link ink-wide @(ctrl == "Orders" ? "is-active" : "")" aria-current="@(ctrl == "Orders" ? "page" : null)">Đơn hàng</a>
+
+        <form class="ink-store-search" method="get" asp-controller="DienThoai" asp-action="Index" role="search">
+            <input type="hidden" name="category" value="ALL" />
+            <input type="search" name="keyword" placeholder="Tìm điện thoại, chip..." aria-label="Tìm sản phẩm" />
+            <button type="submit" aria-label="Tìm kiếm">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            </button>
+        </form>
+
+        <button type="button" class="ink-theme-switch" id="theme-toggle" aria-label="Chuyển giữa Thủy Mặc và Bản Tối" title="Đổi giao diện Thủy Mặc / Bản tối">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+            <span class="ink-theme-label" data-theme-label>Bản tối</span>
+        </button>
+
+        <a asp-controller="DienThoai" asp-action="Cart" class="ink-store-cart @(ctrl == "DienThoai" && act == "Cart" ? "is-active" : "")" aria-label="Giỏ hàng" aria-current="@(ctrl == "DienThoai" && act == "Cart" ? "page" : null)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Zm4 3V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Giỏ hàng</span>
+            <b data-cart-badge hidden>0</b>
+        </a>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="ThongKe" asp-action="Index" class="ink-nav-pill ink-wide" title="Vào trang quản trị">Quản trị <span aria-hidden="true">↗</span></a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Profile" class="ink-nav-pill ink-wide" title="Thông tin tài khoản">@User.Identity?.Name</a>
+            }
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="ink-nav-pill ink-wide">Đăng nhập <span aria-hidden="true">↗</span></a>
+        }
+
+        <button type="button" class="ink-mobile-btn" id="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer-menu">
+            <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+            <svg class="icon-close" style="display:none" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+    </nav>
+
+    <div class="ink-scroll-bar" aria-hidden="true"><span id="ink-scroll-progress"></span></div>
+
+    <div class="fd-mega" id="fd-mega" aria-hidden="true">
+        <partial name="_FilterDock" model="new QuanLyBanDienThoai.Models.SearchFilterViewModel()" />
+    </div>
+
+    <!-- Mobile & Account Drawer -->
+    <div class="atd-mobile-drawer ink-store-drawer" id="mobile-drawer-menu" aria-hidden="true" inert>
+        <div class="atd-mobile-drawer__content">
+            <div class="atd-drawer-header">
+                <a asp-controller="Home" asp-action="Index" class="ink-store-logo">
+                    <partial name="_BrandLogo" model="@((string?)null)" />
+                </a>
+            </div>
+            <form class="atd-mobile-search" method="get" asp-controller="DienThoai" asp-action="Index" role="search">
+                <input type="hidden" name="category" value="ALL" />
+                <input type="search" name="keyword" placeholder="Tìm điện thoại..." aria-label="Tìm sản phẩm" />
+                <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+            </form>
+            <a asp-controller="Home" asp-action="Index" class="atd-mobile-item @(ctrl == "Home" && act == "Index" ? "active" : "")"><i class="fa-solid fa-house" aria-hidden="true"></i> Trang chủ</a>
+            <a asp-controller="DienThoai" asp-action="Index" class="atd-mobile-item @(ctrl == "DienThoai" && act == "Index" ? "active" : "")"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Sản phẩm điện thoại</a>
+            <a asp-controller="Promotions" asp-action="Index" class="atd-mobile-item @(ctrl == "Promotions" ? "active" : "")"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Ưu đãi &amp; Voucher</a>
+            <a asp-controller="TinTuc" asp-action="Index" class="atd-mobile-item @(ctrl == "TinTuc" ? "active" : "")"><i class="fa-regular fa-newspaper" aria-hidden="true"></i> Tin tức công nghệ</a>
+            <a asp-controller="Home" asp-action="Policies" class="atd-mobile-item @(ctrl == "Home" && act == "Policies" ? "active" : "")"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Chính sách bảo hành</a>
+            <a asp-controller="DienThoai" asp-action="Cart" class="atd-mobile-item @(ctrl == "DienThoai" && act == "Cart" ? "active" : "")"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Giỏ hàng</a>
+            <a asp-controller="Orders" asp-action="Index" class="atd-mobile-item @(ctrl == "Orders" ? "active" : "")"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Tra cứu đơn hàng</a>
+            <a href="tel:0901176222" class="atd-mobile-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Hotline 0901.176.222</a>
+            <div class="atd-mobile-drawer__divider"></div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Account" asp-action="Profile" class="atd-mobile-item"><i class="fa-solid fa-user" aria-hidden="true"></i> @User.Identity?.Name</a>
+                if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="ThongKe" asp-action="Index" class="atd-mobile-item"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Quản trị hệ thống</a>
+                    <a asp-controller="AdminData" asp-action="Index" class="atd-mobile-item"><i class="fa-solid fa-database" aria-hidden="true"></i> MongoDB Workbench</a>
+                }
+                <form asp-controller="Account" asp-action="Logout" method="post" class="nav-logout">
+                    <button type="submit" class="store-action store-action--drawer"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất</button>
                 </form>
-
-                <a asp-controller="Promotions" asp-action="Index" class="ps-nav-item ps-nav-link @(ctrl == "Promotions" ? "is-active" : "")" aria-current="@(ctrl == "Promotions" ? "page" : null)">
-                    <i class="fa-solid fa-ticket" aria-hidden="true"></i>
-                    <span>Ưu đãi</span>
-                </a>
-
-                <a asp-controller="TinTuc" asp-action="Index" class="ps-nav-item ps-nav-link @(ctrl == "TinTuc" ? "is-active" : "")" aria-current="@(ctrl == "TinTuc" ? "page" : null)">
-                    <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
-                    <span>Tin tức</span>
-                </a>
-
-                <a asp-controller="Home" asp-action="Policies" class="ps-nav-item ps-nav-link @(ctrl == "Home" && act == "Policies" ? "is-active" : "")" aria-current="@(ctrl == "Home" && act == "Policies" ? "page" : null)">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                    <span>Bảo hành</span>
-                </a>
-
-                <a asp-controller="Orders" asp-action="Index" class="ps-nav-item ps-nav-link @(ctrl == "Orders" ? "is-active" : "")" aria-current="@(ctrl == "Orders" ? "page" : null)">
-                    <i class="fa-solid fa-box-open" aria-hidden="true"></i>
-                    <span>Đơn hàng</span>
-                </a>
-
-                <a asp-controller="DienThoai" asp-action="Cart" class="ps-nav-item ps-nav-link ps-nav-cart-link @(ctrl == "DienThoai" && act == "Cart" ? "is-active" : "")" aria-label="Mở giỏ hàng" aria-current="@(ctrl == "DienThoai" && act == "Cart" ? "page" : null)">
-                    <span class="ps-nav-cart">
-                        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-                        <span class="ps-cart-badge" data-cart-badge hidden>0</span>
-                    </span>
-                    <span>Giỏ hàng</span>
-                </a>
-            </div>
-
-            <!-- Actions Right (Theme Toggle, Auth & Mobile Toggle) -->
-            <div class="atd-modern__actions">
-                <button type="button" class="icon-btn ps-theme-btn" id="theme-toggle" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
-                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
-                </button>
-
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <a asp-controller="Account" asp-action="Profile" class="atd-modern__ghost desktop-only" title="Thông tin tài khoản">@User.Identity?.Name</a>
-                    <form asp-controller="Account" asp-action="Logout" method="post" class="nav-logout desktop-only">
-                        <button type="submit" class="store-action store-action--compact store-action--quiet">
-                            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span>Đăng xuất</span>
-                        </button>
-                    </form>
-                }
-                else
-                {
-                    <a asp-controller="Account" asp-action="Login" class="store-action store-action--compact desktop-only">
-                        <i class="fa-regular fa-user" aria-hidden="true"></i><span>Đăng nhập</span>
-                    </a>
-                }
-
-                <button type="button" class="atd-mobile-toggle" id="mobile-menu-toggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer-menu">
-                    <i class="fa-solid fa-bars icon-open" aria-hidden="true"></i>
-                    <i class="fa-solid fa-xmark icon-close" style="display: none;" aria-hidden="true"></i>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Mobile Drawer Glass Menu Card -->
-        <div class="atd-mobile-drawer" id="mobile-drawer-menu" aria-hidden="true" inert>
-            <div class="atd-mobile-drawer__content">
-                <div class="atd-drawer-header">
-                    <div class="atd-drawer-brand">
-                        <img src="~/images/logo.png" alt="PhoneStore" class="site-logo-img" />
-                    </div>
-                </div>
-                <form class="atd-mobile-search" method="get" asp-controller="DienThoai" asp-action="Index" role="search">
-                    <input type="hidden" name="category" value="ALL" />
-                    <input type="search" name="keyword" placeholder="Tìm điện thoại..." aria-label="Tìm sản phẩm" />
-                    <button type="submit" aria-label="Tìm kiếm"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-                </form>
-                <a asp-controller="Home" asp-action="Index" class="atd-mobile-item @(ctrl == "Home" && act == "Index" ? "active" : "")">
-                    <i class="fa-solid fa-house" aria-hidden="true"></i> Trang chủ
-                </a>
-                <a asp-controller="DienThoai" asp-action="Index" class="atd-mobile-item @(ctrl == "DienThoai" && act == "Index" ? "active" : "")">
-                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Sản phẩm điện thoại
-                </a>
-                <a asp-controller="Promotions" asp-action="Index" class="atd-mobile-item @(ctrl == "Promotions" ? "active" : "")">
-                    <i class="fa-solid fa-ticket" aria-hidden="true"></i> Ưu đãi &amp; Voucher
-                </a>
-                <a asp-controller="TinTuc" asp-action="Index" class="atd-mobile-item @(ctrl == "TinTuc" ? "active" : "")">
-                    <i class="fa-regular fa-newspaper" aria-hidden="true"></i> Tin tức công nghệ
-                </a>
-                <a asp-controller="Home" asp-action="Policies" class="atd-mobile-item @(ctrl == "Home" && act == "Policies" ? "active" : "")">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Chính sách bảo hành
-                </a>
-                <a asp-controller="DienThoai" asp-action="Cart" class="atd-mobile-item @(ctrl == "DienThoai" && act == "Cart" ? "active" : "")">
-                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Giỏ hàng
-                </a>
-                <a asp-controller="Orders" asp-action="Index" class="atd-mobile-item @(ctrl == "Orders" ? "active" : "")">
-                    <i class="fa-solid fa-box-open" aria-hidden="true"></i> Tra cứu đơn hàng
-                </a>
-                <a href="tel:0901176222" class="atd-mobile-item">
-                    <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> Hotline 0901.176.222
-                </a>
-                <div class="atd-mobile-drawer__divider"></div>
-
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <a asp-controller="Account" asp-action="Profile" class="atd-mobile-item">
-                        <i class="fa-solid fa-user" aria-hidden="true"></i> @User.Identity?.Name
-                    </a>
-                    <form asp-controller="Account" asp-action="Logout" method="post" class="nav-logout">
-                        <button type="submit" class="store-action store-action--drawer">
-                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất
-                        </button>
-                    </form>
-                }
-                else
-                {
-                    <a asp-controller="Account" asp-action="Login" class="store-action store-action--drawer">
-                        <span>Đăng nhập</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                }
-            </div>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="store-action store-action--drawer"><span>Đăng nhập</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            }
         </div>
-
-        <div class="fd-mega" id="fd-mega" aria-hidden="true">
-            <partial name="_FilterDock" model="new QuanLyBanDienThoai.Models.SearchFilterViewModel()" />
-        </div>
-        <div class="ink-scroll-bar" aria-hidden="true"><span id="ink-scroll-progress"></span></div>
-    </header>
+    </div>
+</header>

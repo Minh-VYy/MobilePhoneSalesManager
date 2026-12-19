@@ -2,7 +2,8 @@
 @{
     ViewData["Title"] = "PhoneStore — Điện thoại Flagship · Ink Edition";
     Layout = "_LayoutHome";
-    var brands = Model.ApplePhones.Concat(Model.AndroidPhones)
+    var phones = Model.ApplePhones.Concat(Model.AndroidPhones).ToList();
+    var brands = phones
         .Where(p => !string.IsNullOrWhiteSpace(p.MaHang))
         .DistinctBy(p => p.MaHang, StringComparer.OrdinalIgnoreCase).ToList();
     var collections = new[] {
@@ -13,7 +14,6 @@
     var ads = Model.QuangCao;
     var spotlights = Model.Featured.Take(2).ToList();
     var restFeatured = Model.Featured.Skip(2).ToList();
-    var totalStock = Model.Catalogue.Sum(p => Math.Max(0, p.SoLuongTon));
 }
 
 <main id="showroom">
@@ -63,13 +63,13 @@
                     {
                         <article data-ad-copy class="is-active">
                             <h2>Flagship chính hãng, minh bạch từng phiên bản</h2>
-                            <p>Tìm điện thoại theo hãng, dung lượng và mức giá bạn muốn trên hệ thống dữ liệu MongoDB thời gian thực.</p>
+                            <p>Tìm điện thoại theo hãng, dung lượng và mức giá bạn muốn.</p>
                         </article>
                     }
                 </div>
                 <div class="orbit-actions">
                     <a href="#sec-flash" class="ink-cta-primary">
-                        Khám phá bộ sưu tập <span class="ink-arrow" aria-hidden="true">↗</span>
+                        Xem sản phẩm nổi bật <span class="ink-arrow" aria-hidden="true">↗</span>
                     </a>
                     <a asp-controller="DienThoai" asp-action="Index" class="ink-cta-ghost">
                         Tất cả sản phẩm <span class="ink-arrow" aria-hidden="true">↗</span>
@@ -122,7 +122,7 @@
             </div>
         </div>
 
-        <a href="#sec-brands" class="ink-scroll-pill">
+        <a href="@(brands.Count > 0 ? "#sec-brands" : "#sec-craft")" class="ink-scroll-pill">
             <span aria-hidden="true">↓</span> Cuộn để khám phá
         </a>
     </section>
@@ -182,30 +182,30 @@
                             <circle cx="210" cy="110" r="3.5" fill="#b83221"/>
                         </svg>
                     </div>
-                    <p class="ink-eyebrow"><span></span>KIẾN TRÚC DỮ LIỆU</p>
-                    <h3>Vận hành mượt mà trên <em>MongoDB 7</em></h3>
-                    <p class="ink-craft-lead">Mỗi phiên bản điện thoại lưu trọn thông số và cấu hình trong một Document BSON nguyên tử — tra cứu tức thì không cần nối bảng.</p>
+                    <p class="ink-eyebrow"><span></span>GỢI Ý CHỌN MÁY</p>
+                    <h3>Chọn máy theo <em>nhu cầu</em></h3>
+                    <p class="ink-craft-lead">Lọc theo hãng và ngân sách, rồi chọn màu, dung lượng và tình trạng máy. Giá và số lượng còn lại sẽ thay đổi theo phiên bản bạn chọn.</p>
                     <dl class="ink-craft-metrics">
                         <div>
-                            <dt>Phiên bản SKU</dt>
-                            <dd>@Model.Catalogue.Count</dd>
+                            <dt>Hãng điện thoại</dt>
+                            <dd>@brands.Count</dd>
                         </div>
                         <div>
-                            <dt>Máy sẵn kho</dt>
-                            <dd>@totalStock.ToString("#,##0", AppCulture.Display)</dd>
+                            <dt>Phiên bản điện thoại</dt>
+                            <dd>@phones.Count</dd>
                         </div>
                         <div>
-                            <dt>Collections</dt>
-                            <dd>11</dd>
+                            <dt>Phiên bản còn hàng</dt>
+                            <dd>@phones.Count(p => p.SoLuongTon > 0)</dd>
                         </div>
                         <div>
-                            <dt>Kiểm định</dt>
-                            <dd>$jsonSchema</dd>
+                            <dt>Phụ kiện</dt>
+                            <dd>@Model.Phukien.Count</dd>
                         </div>
                     </dl>
                     <div class="ink-craft-links">
-                        <a asp-controller="DienThoai" asp-action="Catalogue" class="ink-cta-ghost">
-                            Báo cáo Catalogue động <span class="ink-arrow" aria-hidden="true">↗</span>
+                        <a asp-controller="DienThoai" asp-action="Index" class="ink-cta-ghost">
+                            Lọc điện thoại <span class="ink-arrow" aria-hidden="true">↗</span>
                         </a>
                         <a asp-controller="Promotions" asp-action="Index" class="ink-cta-ghost">
                             Xem ưu đãi hiện hành <span class="ink-arrow" aria-hidden="true">↗</span>
@@ -226,7 +226,7 @@
                             <span class="ink-acc-toggle" aria-hidden="true">−</span>
                         </button>
                         <div class="ink-acc-panel">
-                            <p class="ink-acc-tags">Embedded Document · Thông số chuẩn · Giá &amp; Tồn kho thực</p>
+                            <p class="ink-acc-tags">Thông số · Giá bán · Tình trạng còn hàng</p>
                             <p>Mọi sản phẩm hiển thị rõ tình trạng máy, dung lượng, chip xử lý, thời hạn bảo hành và số lượng còn lại trực tiếp từ cơ sở dữ liệu.</p>
                         </div>
                     </div>
@@ -238,7 +238,7 @@
                             <span class="ink-acc-toggle" aria-hidden="true">+</span>
                         </button>
                         <div class="ink-acc-panel" hidden>
-                            <p class="ink-acc-tags">Stock Units · IMEI / Serial · Hóa đơn POS &amp; Online</p>
+                            <p class="ink-acc-tags">IMEI / Serial · Hóa đơn tại quầy và trực tuyến</p>
                             <p>Từng thiết bị vật lý được quản lý độc lập bằng mã IMEI/Serial, dễ dàng tra cứu nguồn gốc và quyền lợi bảo hành chính hãng.</p>
                         </div>
                     </div>
@@ -250,8 +250,8 @@
                             <span class="ink-acc-toggle" aria-hidden="true">+</span>
                         </button>
                         <div class="ink-acc-panel" hidden>
-                            <p class="ink-acc-tags">VietQR MB Bank · Đối soát Webhook · Trừ kho nguyên tử</p>
-                            <p>Mã QR động điền sẵn chính xác số tiền và mã đơn hàng. Ngay khi chuyển khoản thành công, hệ thống tự xác nhận trong 2–3 giây.</p>
+                            <p class="ink-acc-tags">Quét mã QR · Kiểm tra số tiền · Xác nhận thanh toán</p>
+                            <p>Quét mã VietQR để điền sẵn số tiền và nội dung chuyển khoản. Trang thanh toán tự cập nhật sau khi cửa hàng đối soát được giao dịch.</p>
                         </div>
                     </div>
 
@@ -433,7 +433,7 @@
                 </svg>
                 <div class="ink-seal-stamp">
                     <span>PHONESTORE</span>
-                    <small>MONGODB · 2026</small>
+                    <small>INK EDITION</small>
                 </div>
             </div>
         </div>

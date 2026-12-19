@@ -36,10 +36,11 @@
 <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>@ViewData["Title"] · PhoneStore Admin</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" />
-    <script>(function(){try{var t=localStorage.getItem('admin-theme')||'light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-theme.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-workspace.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/visual-polish.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" />
+    <script>(function(){try{var t=localStorage.getItem('phonestore-theme')||localStorage.getItem('admin-theme')||'light';document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(_){}})();</script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/commerce.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-theme.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-workspace.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/visual-polish.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/admin-ink-theme.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body class="admin-body">
@@ -48,8 +49,7 @@
     <aside class="admin-sidebar" id="adminSidebar" aria-label="Điều hướng quản trị">
         <div class="admin-sidebar-brand">
             <a asp-controller="ThongKe" asp-action="Index" class="admin-sidebar-header" aria-label="Trang quản trị PhoneStore">
-                <img src="~/images/logo.png" asp-append-version="true" class="admin-brand-logo" width="56" height="56" alt="PhoneStore" />
-                <span class="admin-brand-title"><strong>PhoneStore</strong><small>Quản trị hệ thống</small></span>
+                <partial name="_BrandLogo" model="@("Quản trị hệ thống")" />
             </a>
             <button type="button" class="admin-icon-btn admin-menu-toggle" data-admin-close aria-label="Đóng điều hướng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         </div>
@@ -84,8 +84,12 @@
                 </form>
                 <a asp-controller="Home" asp-action="Index" class="admin-storefront-btn"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Xem cửa hàng</span></a>
                 <details class="admin-notifications"><summary class="admin-icon-btn" aria-label="Việc cần xử lý"><i class="fa-regular fa-bell" aria-hidden="true"></i>@if (pending + unread + stockAlerts > 0) { <b class="admin-notification-count">@(pending + unread + stockAlerts)</b> }</summary><div class="admin-notifications-panel"><h2>Việc cần xử lý</h2><a asp-controller="Orders" asp-action="Manage" asp-route-status="Pending"><span>Đơn chờ xác nhận</span><b>@pending</b></a><a asp-controller="Support" asp-action="Index"><span>Tin nhắn chưa đọc</span><b>@unread</b></a><a asp-controller="DienThoai" asp-action="Manage" asp-route-stock="OUT"><span>Sản phẩm đã hết hàng</span><b style="color:#EF4444">@outOfStock</b></a><a asp-controller="DienThoai" asp-action="Manage" asp-route-stock="LOW"><span>Sắp hết hàng (&lt; 5 máy)</span><b style="color:#F59E0B">@lowStock</b></a></div></details>
-                <button type="button" class="admin-icon-btn" id="theme-toggle" aria-label="Đổi giao diện sáng/tối"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+                <button type="button" class="admin-theme-switch" id="theme-toggle" aria-label="Chuyển giữa Thủy Mặc và Bản Tối" title="Đổi giao diện Thủy Mặc / Bản tối">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <span data-theme-label>Bản tối</span>
+                </button>
             </div>
+            <div class="ink-scroll-bar" aria-hidden="true"><span id="ink-scroll-progress"></span></div>
         </header>
         <main role="main" class="admin-content-view" id="admin-content">
             @if (TempData["SuccessMessage"] != null) { <div class="admin-feedback admin-feedback--success" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>@TempData["SuccessMessage"]</span></div> }

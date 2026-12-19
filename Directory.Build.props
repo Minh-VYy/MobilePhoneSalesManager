@@ -1,0 +1,9 @@
+<Project>
+  <!-- C# Dev Kit injects a cache task that requires .NET 10 into VS Code terminals.
+       Scope this workaround to that import on older MSBuild hosts, including test builds. -->
+  <PropertyGroup Condition="'$(EnableProjectDataOnBuild)' == 'true'
+                         and $(CustomAfterMicrosoftCommonTargets.EndsWith('Microsoft.NET.ProjectData.targets'))
+                         and $([System.Environment]::Version.Major) &lt; 10">
+    <EnableProjectDataOnBuild>false</EnableProjectDataOnBuild>
+  </PropertyGroup>
+</Project>

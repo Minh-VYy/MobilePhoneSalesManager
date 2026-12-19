@@ -1,35 +1,45 @@
-// Theme Toggle & Dark/Light Mode Preference (scoped separately for Storefront vs Admin)
+// Unified Theme Toggle (Thủy Mặc Ink Edition <-> Bản Tối Showroom) synced across BOTH Storefront & Admin
 (function () {
     document.addEventListener('DOMContentLoaded', function () {
-        const isAdmin = document.body.classList.contains('admin-body');
-        const storageKey = isAdmin ? 'admin-theme' : 'storefront-theme';
+        const storageKey = 'phonestore-theme';
         const fallbackTheme = 'light';
-        const savedTheme = localStorage.getItem(storageKey) || (!isAdmin ? localStorage.getItem('theme') : null) || fallbackTheme;
-        document.documentElement.setAttribute('data-theme', savedTheme);
+        const savedTheme =
+            localStorage.getItem(storageKey) ||
+            localStorage.getItem('storefront-theme') ||
+            localStorage.getItem('admin-theme') ||
+            localStorage.getItem('theme') ||
+            fallbackTheme;
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
 
-        // Drive 2px vermilion scroll progress bar on inner storefront pages
-        const innerBar = document.body.classList.contains('storefront-body') ? document.getElementById('ink-scroll-progress') : null;
-        if (innerBar) {
+        // Drive 2px vermilion scroll progress bar on inner storefront pages AND Admin pages
+        const scrollBar = !document.body.classList.contains('show-home')
+            ? document.getElementById('ink-scroll-progress')
+            : null;
+        if (scrollBar) {
             let barRaf = 0;
-            const updateInnerBar = () => {
+            const updateBar = () => {
                 barRaf = 0;
                 const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-                innerBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
+                scrollBar.style.transform = `scaleX(${Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4)})`;
             };
-            window.addEventListener('scroll', () => { if (!barRaf) barRaf = requestAnimationFrame(updateInnerBar); }, { passive: true });
-            window.addEventListener('resize', updateInnerBar, { passive: true });
-            updateInnerBar();
+            window.addEventListener('scroll', () => { if (!barRaf) barRaf = requestAnimationFrame(updateBar); }, { passive: true });
+            window.addEventListener('resize', updateBar, { passive: true });
+            updateBar();
         }
 
         const themeBtn = document.getElementById('theme-toggle');
         if (themeBtn) {
-            const syncIcon = (theme) => {
+            const syncThemeUi = (theme) => {
                 const icon = themeBtn.querySelector('i');
                 if (icon) {
                     icon.className = theme === 'dark' ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
                 }
+                const lbl = themeBtn.querySelector('[data-theme-label]');
+                if (lbl) {
+                    lbl.textContent = theme === 'dark' ? 'Thủy Mặc' : 'Bản tối';
+                }
             };
-            syncIcon(savedTheme);
+            syncThemeUi(savedTheme);
             themeBtn.addEventListener('click', function () {
                 const currentTheme = document.documentElement.getAttribute('data-theme') || fallbackTheme;
                 const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
@@ -37,9 +47,11 @@
                 document.documentElement.setAttribute('data-theme', nextTheme);
                 try {
                     localStorage.setItem(storageKey, nextTheme);
-                    if (!isAdmin) localStorage.setItem('theme', nextTheme);
+                    localStorage.setItem('storefront-theme', nextTheme);
+                    localStorage.setItem('admin-theme', nextTheme);
+                    localStorage.setItem('theme', nextTheme);
                 } catch (_) { }
-                syncIcon(nextTheme);
+                syncThemeUi(nextTheme);
                 showToast(`Đã chuyển sang giao diện ${nextTheme === 'light' ? 'Thủy Mặc (Ink)' : 'Tối (Showroom)'}`);
             });
         }

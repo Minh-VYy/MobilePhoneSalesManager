@@ -203,17 +203,26 @@ html:has(.show-home) {
 .show-top :is(a, button):hover { color: var(--seal); }
 
 .show-logo {
-    display: flex; align-items: center; gap: 9px;
+    display: inline-flex; align-items: center;
     margin-right: auto;
+    color: var(--ink);
+}
+.show-home .ps-brand-mark { display: inline-flex; align-items: center; gap: 9px; line-height: 1; }
+.show-home .ps-brand-p { width: 34px; height: 34px; flex: none; display: block; }
+.show-home .ps-brand-text { display: flex; flex-direction: column; gap: 2px; }
+.show-home .ps-brand-word {
     font-family: var(--serif);
     font-size: 1.48rem;
     font-weight: 700;
     letter-spacing: -0.03em;
-    color: var(--ink);
+    color: currentColor;
+    line-height: 1.05;
 }
-.show-logo b { font-weight: 400; font-style: italic; color: var(--seal); }
-.show-logo svg { width: 34px; flex: none; }
-[data-theme="dark"] .show-logo .logo-seal { fill: #ff9c42; }
+.show-home .ps-brand-word b { font-weight: 400; font-style: italic; color: var(--seal); }
+.show-home .ps-brand-sub { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.76; }
+[data-theme="dark"] .show-home .ps-brand-seal { fill: #ff9c42; }
+.show-home .site-footer .ps-brand-word b { color: #ff9c42; }
+.show-home .site-footer .ps-brand-seal { fill: #ff9c42; }
 
 .show-menu :is(.show-wide, .fd-trigger, .show-cart) {
     font-size: 0.91rem;
@@ -227,7 +236,7 @@ html:has(.show-home) {
     gap: 7px;
     min-height: 40px;
 }
-.show-top svg:not(.show-logo svg),
+.show-top svg:not(.ps-brand-p),
 .orbit svg:not(.ink-horizon):not(.ink-enso-ring):not(.ink-gold-orbit) {
     width: 19px; height: 19px;
     fill: none; stroke: currentColor; stroke-width: 1.7;
@@ -997,8 +1006,8 @@ html:has(.show-home) {
     background: radial-gradient(circle at 50% 44%, #202327 0%, #15171a 86%);
 }
 .show-grid a:hover .show-picture { border-color: var(--seal); }
-.show-picture small { color: var(--ink-muted); text-align: center; }
-.show-picture small::before {
+:is(.show-picture, .ink-parchment-frame) small { color: var(--ink-muted); text-align: center; }
+:is(.show-picture, .ink-parchment-frame) small::before {
     content: ""; display: block; margin: 0 auto 14px;
     width: 38px; height: 68px; border: 2.5px solid; border-radius: 10px;
     background: radial-gradient(circle at 50% 9%, currentColor 2px, transparent 3px);

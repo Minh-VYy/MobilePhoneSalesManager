@@ -2,8 +2,7 @@
 <header class="show-top" id="site-header">
     <nav class="show-menu" aria-label="Điều hướng cửa hàng">
         <a class="show-logo" asp-controller="Home" asp-action="Index" aria-label="PhoneStore – Trang chủ">
-            <svg viewBox="0 0 42 42" aria-hidden="true" fill="currentColor"><path d="M1 36 14 6h17c13 0 11 20-2 20h-9l3-7h5c5 0 6-6 2-6H19L9 36Z"/><path class="logo-seal" fill="#b83221" d="M13 36 22 16h5l-9 20Z"/></svg>
-            <span>Phone<b>Store</b></span>
+            <partial name="_BrandLogo" model="@((string?)null)" />
         </a>
         <button id="fd-trigger" class="fd-trigger" aria-controls="fd-mega" aria-haspopup="true" aria-expanded="false" type="button">Danh mục
             <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
@@ -49,6 +48,7 @@
             {
                 <a asp-controller="ThongKe" asp-action="Index">Quản trị hệ thống</a>
                 <a asp-controller="AdminData" asp-action="Index">MongoDB Workbench</a>
+                <a asp-controller="DienThoai" asp-action="Catalogue">Báo cáo danh mục</a>
             }
         }
         else
@@ -60,7 +60,6 @@
         <a asp-controller="Promotions" asp-action="Index">Ưu đãi</a>
         <a asp-controller="Orders" asp-action="Index">Đơn hàng</a>
         <a asp-controller="TinTuc" asp-action="Index">Tin tức</a>
-        <a asp-controller="DienThoai" asp-action="Catalogue">Báo cáo Catalogue</a>
         <a asp-controller="Home" asp-action="Policies">Mua hàng và bảo hành</a>
         <a asp-controller="Support" asp-action="Index">Chat hỗ trợ</a>
         <a href="tel:0901176222">Gọi 0901.176.222</a>

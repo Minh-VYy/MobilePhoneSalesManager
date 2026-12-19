@@ -1,0 +1,341 @@
+/* ============================================================================
+   PHONESTORE · INK EDITION — UNIFIED ADMIN WORKSPACE THEME
+   Synchronizes the entire Admin Portal (Dashboard, Products, Orders, POS,
+   VietQR Banks, MongoDB Workbench, Query Explorer) with the exact PhoneStore
+   Ink Edition palette, P-logo typography, and Dark Showroom parity.
+   ============================================================================ */
+
+/* ==================== LIGHT MODE: THỦY MẶC (INK EDITION) ==================== */
+:root:has(.admin-body),
+:root[data-theme="light"]:has(.admin-body) {
+    --bg-page: #faf6ec;
+    --bg-surface: #fffdf8;
+    --bg-surface-subtle: #f3ecdc;
+    --bg-surface-hover: #f7f1e3;
+    --bg-active-pill: rgba(184, 50, 33, 0.10);
+
+    --border-light: rgba(172, 129, 60, 0.18);
+    --border-default: rgba(172, 129, 60, 0.30);
+    --border-strong: rgba(119, 83, 41, 0.44);
+    --border-focus: #b83221;
+
+    --text-title: #162f31;
+    --text-body: #274042;
+    --text-muted: #46534f;
+    --text-faint: #6c7773;
+
+    --primary-blue: #162f31;
+    --primary-blue-hover: #b83221;
+    --primary-blue-subtle: rgba(184, 50, 33, 0.09);
+    --primary-blue-ring: rgba(184, 50, 33, 0.18);
+
+    --status-success: #16794c;
+    --status-success-bg: #ebf7f0;
+    --status-success-border: rgba(22, 121, 76, 0.28);
+
+    --status-warning: #b56c12;
+    --status-warning-bg: #fdf5e6;
+    --status-warning-border: rgba(181, 108, 18, 0.30);
+
+    --status-danger: #b83221;
+    --status-danger-bg: #fdf0ee;
+    --status-danger-border: rgba(184, 50, 33, 0.30);
+
+    --status-purple: #8b5a2b;
+    --status-purple-bg: #f6efe4;
+
+    --shadow-xs: 0 2px 6px rgba(22, 47, 49, 0.04);
+    --shadow-card: 0 8px 24px rgba(22, 47, 49, 0.055);
+    --shadow-md: 0 12px 30px rgba(22, 47, 49, 0.08);
+    --shadow-dropdown: 0 18px 40px rgba(22, 47, 49, 0.12);
+
+    --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-family-sans: 'Be Vietnam Pro', 'Outfit', -apple-system, 'Segoe UI', sans-serif;
+    --font-family-mono: 'Fira Code', Consolas, monospace;
+
+    /* Backward aliases */
+    --primary: var(--primary-blue);
+    --primary-2: #b83221;
+    --admin-primary: #b83221;
+    --text: var(--text-title);
+    --bg-0: var(--bg-page);
+    --bg-1: var(--bg-surface);
+    --border: var(--border-default);
+}
+
+/* ==================== DARK MODE: BẢN TỐI (SHOWROOM PARITY) ==================== */
+:root[data-theme="dark"]:has(.admin-body) {
+    --bg-page: #0c0d0e;
+    --bg-surface: #151719;
+    --bg-surface-subtle: #1d2023;
+    --bg-surface-hover: #212529;
+    --bg-active-pill: rgba(255, 156, 66, 0.15);
+
+    --border-light: rgba(230, 191, 114, 0.10);
+    --border-default: rgba(230, 191, 114, 0.18);
+    --border-strong: rgba(230, 191, 114, 0.32);
+    --border-focus: #ff9c42;
+
+    --text-title: #f5f1e8;
+    --text-body: #dfd9cc;
+    --text-muted: #aba598;
+    --text-faint: #7a756b;
+
+    --primary-blue: #ff9c42;
+    --primary-blue-hover: #ffb76b;
+    --primary-blue-subtle: rgba(255, 156, 66, 0.14);
+    --primary-blue-ring: rgba(255, 156, 66, 0.24);
+
+    --status-success: #4ade80;
+    --status-success-bg: rgba(74, 222, 128, 0.14);
+    --status-success-border: rgba(74, 222, 128, 0.28);
+
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgba(251, 191, 36, 0.14);
+    --status-warning-border: rgba(251, 191, 36, 0.28);
+
+    --status-danger: #f87171;
+    --status-danger-bg: rgba(248, 113, 113, 0.14);
+    --status-danger-border: rgba(248, 113, 113, 0.28);
+
+    --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --primary: var(--primary-blue);
+    --primary-2: #e6bf72;
+    --admin-primary: #ff9c42;
+    --text: var(--text-title);
+    --bg-0: var(--bg-page);
+    --bg-1: var(--bg-surface);
+    --border: var(--border-default);
+}
+
+.admin-body {
+    background: var(--bg-page) !important;
+    color: var(--text-body);
+}
+:root[data-theme="light"] .admin-body {
+    background:
+        radial-gradient(ellipse 64% 38% at 92% 4%, rgba(230, 191, 114, 0.14), transparent 60%),
+        #faf6ec !important;
+}
+.admin-body ::selection {
+    background: #b83221;
+    color: #faf6ec;
+}
+
+/* ==================== UNIFIED BRAND P-LOGO IN ADMIN SIDEBAR ==================== */
+.admin-body .ps-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--text-title);
+    line-height: 1;
+}
+.admin-body .ps-brand-p {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: block;
+}
+.admin-body .ps-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.admin-body .ps-brand-word {
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-title);
+    line-height: 1.05;
+}
+.admin-body .ps-brand-word b {
+    font-weight: 400;
+    font-style: italic;
+    color: #b83221;
+}
+.admin-body .ps-brand-sub {
+    font-family: var(--font-family-sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+:root[data-theme="dark"] .admin-body .ps-brand-word b { color: #ff9c42; }
+:root[data-theme="dark"] .admin-body .ps-brand-seal { fill: #ff9c42; }
+
+/* ==================== SIDEBAR, TOPBAR & SCROLL PROGRESS BAR ==================== */
+.admin-body .admin-sidebar {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-default);
+}
+.admin-body .admin-nav-category {
+    color: #b83221;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+}
+:root[data-theme="dark"] .admin-body .admin-nav-category { color: #e6bf72; }
+
+.admin-body .admin-nav-item.active {
+    background: var(--bg-active-pill) !important;
+    color: #b83221 !important;
+    font-weight: 650;
+    border-left: 2.5px solid #b83221;
+    border-radius: 4px 8px 8px 4px;
+}
+.admin-body .admin-nav-item.active i { color: #b83221 !important; }
+:root[data-theme="dark"] .admin-body .admin-nav-item.active {
+    color: #ff9c42 !important;
+    border-left-color: #ff9c42;
+}
+:root[data-theme="dark"] .admin-body .admin-nav-item.active i { color: #ff9c42 !important; }
+
+.admin-body .admin-nav-count {
+    background: rgba(184, 50, 33, 0.12);
+    color: #b83221;
+    font-weight: 700;
+}
+:root[data-theme="dark"] .admin-body .admin-nav-count {
+    background: rgba(255, 156, 66, 0.16);
+    color: #ff9c42;
+}
+
+.admin-body .admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: rgba(250, 246, 236, 0.92);
+    border-bottom: 1px solid var(--border-default);
+    backdrop-filter: blur(14px);
+}
+:root[data-theme="dark"] .admin-body .admin-topbar {
+    background: rgba(12, 13, 14, 0.92);
+}
+
+.admin-body .ink-scroll-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    pointer-events: none;
+}
+.admin-body .ink-scroll-bar span {
+    display: block; width: 100%; height: 100%;
+    background: #b83221;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+}
+:root[data-theme="dark"] .admin-body .ink-scroll-bar span { background: #ff9c42; }
+
+/* Theme switch pill matching Storefront header */
+.admin-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg-surface);
+    color: var(--text-title);
+    font: 500 12.5px var(--font-family-sans);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s;
+}
+.admin-theme-switch:hover {
+    border-color: #b83221;
+    color: #b83221;
+}
+:root[data-theme="dark"] .admin-theme-switch:hover {
+    border-color: #ff9c42;
+    color: #ff9c42;
+}
+
+.admin-body .admin-storefront-btn {
+    border-radius: 999px !important;
+    border: 1px solid var(--border-strong) !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-title) !important;
+}
+.admin-body .admin-storefront-btn:hover {
+    border-color: #b83221 !important;
+    background: #b83221 !important;
+    color: #faf6ec !important;
+}
+:root[data-theme="dark"] .admin-body .admin-storefront-btn:hover {
+    border-color: #ff9c42 !important;
+    background: #ff9c42 !important;
+    color: #0c0d0e !important;
+}
+
+/* ==================== EDITORIAL HEADINGS, CARDS & BUTTONS ==================== */
+.admin-body :is(.overview-heading h1, .admin-page-title, .page-head h1) {
+    font-family: var(--font-serif) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.03em !important;
+    color: var(--text-title);
+}
+.admin-body .overview-eyebrow {
+    color: #b83221 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+}
+:root[data-theme="dark"] .admin-body .overview-eyebrow { color: #e6bf72 !important; }
+
+.admin-body :is(.admin-card, .overview-metric, .mongo-col-card, .admin-panel, .kpi-card) {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+}
+.admin-body .overview-metric:hover,
+.admin-body .mongo-col-card:hover {
+    border-color: #b83221;
+}
+:root[data-theme="dark"] .admin-body .overview-metric:hover,
+:root[data-theme="dark"] .admin-body .mongo-col-card:hover {
+    border-color: #ff9c42;
+}
+
+/* Primary Buttons across Admin & MongoDB Workbench */
+.admin-body :is(.admin-btn-primary, .btn-primary, .btn-admin-primary) {
+    background: #162f31 !important;
+    border-color: #162f31 !important;
+    color: #faf6ec !important;
+    border-radius: 999px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.admin-body :is(.admin-btn-primary, .btn-primary, .btn-admin-primary):hover {
+    background: #b83221 !important;
+    border-color: #b83221 !important;
+    color: #faf6ec !important;
+}
+:root[data-theme="dark"] .admin-body :is(.admin-btn-primary, .btn-primary, .btn-admin-primary) {
+    background: #f5f1e8 !important;
+    border-color: #f5f1e8 !important;
+    color: #0c0d0e !important;
+}
+:root[data-theme="dark"] .admin-body :is(.admin-btn-primary, .btn-primary, .btn-admin-primary):hover {
+    background: #ff9c42 !important;
+    border-color: #ff9c42 !important;
+    color: #0c0d0e !important;
+}
+
+.admin-body .admin-avatar {
+    background: rgba(184, 50, 33, 0.12);
+    color: #b83221;
+    font-family: var(--font-serif);
+    font-weight: 700;
+}
+:root[data-theme="dark"] .admin-body .admin-avatar {
+    background: rgba(255, 156, 66, 0.16);
+    color: #ff9c42;
+}
+
+@media (max-width: 720px) {
+    .admin-theme-switch span { display: none; }
+    .admin-theme-switch { padding: 0 10px; }
+}
